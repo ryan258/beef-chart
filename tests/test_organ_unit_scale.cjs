@@ -38,7 +38,7 @@ test('flag blocks comparison prices and native fallback regardless of stock or a
   for (const key of organs) {
     assert.equal(run(`validPrice(PRICES.ar.${key})`), false);
     const card = run(`priceLine(PRICES.ar.${key}, null)`);
-    assert.match(card, /Price withheld.*Unverified unit scale.*Out-of-stock/s);
+    assert.match(card, /Price withheld.*Unavailable at listed store/s);
     assert.doesNotMatch(card, /\$|ARS\/kg/);
     run(`PRICES.ar.${key}.usd_lb = null; PRICES.ar.${key}.availability = 'in_stock'; PRICES.ar.${key}.observation_status = 'retained_after_error'`);
     assert.doesNotMatch(run(`priceLine(PRICES.ar.${key}, null)`), /\$|ARS\/kg/);

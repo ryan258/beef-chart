@@ -76,6 +76,25 @@ class IpcvaIntegration(unittest.TestCase):
         self.assertEqual(self.data['carrefour_originals'], originals)
         validate_snapshot(self.data, as_of=ATTEMPT)
 
+    def test_newer_verified_shop_observation_does_not_replace_survey_or_alter_archive(self):
+        self.refresh()
+        archive = copy.deepcopy(self.data['carrefour_originals'])
+        base = {'source':'Example Butcher', 'period':'2026-10-15', 'ars_kg':19500, 'usd_lb':None}
+        rows = {
+            'lomo': {**base, 'label':'Lomo'},
+            'entrana': {**base, 'label':'Entraña fina'},
+            'rinon': {**base, 'label':'Riñón'},
+            'tapa': {**base, 'label':'Tapa de cuadril', 'unit_scale_unverified':True},
+        }
+        merge_records(self.data, 'ar', base['source'], rows, rows, ATTEMPT)
+        self.assertEqual(self.data['ar']['lomo']['source'], 'IPCVA')
+        self.assertEqual(self.data['ar']['entrana']['source'], base['source'])
+        self.assertEqual(self.data['ar']['rinon']['source'], base['source'])
+        self.assertEqual(self.data['ar']['tapa']['source'], 'Carrefour AR')
+        self.assertTrue(self.data['ar_sources']['Carrefour AR']['rinon']['unit_scale_unverified'])
+        self.assertEqual(self.data['carrefour_originals'], archive)
+        validate_snapshot(self.data, as_of=ATTEMPT)
+
     def test_no_match_and_old_response_retain_latest_ipcva_month(self):
         self.refresh()
         old = copy.deepcopy(self.data['ar']['lomo'])

@@ -97,6 +97,7 @@ SKIP = re.compile(r"cerdo|pollo|cordero|guanaco|congel|milanesa|etiqueta negra|h
 US_ITEMS = {
     "ribeye_bnls": ("Ribeye steak, boneless", "Ribeye Steak, Boneless,"),
     "strip_bnls": ("Strip steak, boneless", "Strip Steak, Boneless,"),
+    "bone_in_strip": ("Strip steak, bone-in", "Strip Steak, Bone-In,"),
     "tenderloin": ("Tenderloin", "Tenderloin,"),
     "brisket_whole": ("Brisket, whole", "Brisket, Whole,"),
     "chuck_roast": ("Chuck roast, boneless", "Chuck Roast, Boneless,"),

@@ -38,6 +38,7 @@ class UsdaRefresh(unittest.TestCase):
         pairs={
             'ribeye_bnls':[(2258,19.27),(18,14.98)],
             'strip_bnls':[(2257,13.73),(1988,12.12)],
+            'bone_in_strip':[(1644,13.40),(349,12.69)],
             'tenderloin':[(200,18.57)],'brisket_whole':[(470,4.86)],
             'chuck_roast':[(4019,7.64),(127,6.73)],'short_ribs':[(364,9.62),(80,7.76)],
             'skirt':[(151,12.17),(75,9.99)],'flank':[(36,12.10),(15,12.99)],
@@ -69,7 +70,7 @@ class UsdaRefresh(unittest.TestCase):
             records=retail.usda_prices()
         self.assertEqual(request.call_count,1)
         self.assertEqual(records['ribeye_bnls']['usd_lb'],19.24)
-        self.assertEqual(len(records),11)
+        self.assertEqual(set(records),set(retail.US_ITEMS))
 
     def test_reversed_pdf_window_fails_without_fetching_metadata(self):
         with self.assertRaisesRegex(ValueError,'Reversed USDA'):

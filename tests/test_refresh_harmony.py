@@ -105,6 +105,8 @@ class RefreshHarmony(unittest.TestCase):
         self.assertEqual(result['source_status']['USDA ad survey']['status'], 'no_match')
         self.assertEqual(result['ar']['lomo']['period'], '2026-10-13')
         for key in retail.US_ITEMS:
+            if key not in self.original['us']:
+                continue
             record = result['us'][key]
             self.assertEqual(record['observation_status'], 'retained_no_match')
             self.assertEqual(record['usd_lb'], self.original['us'][key]['usd_lb'])

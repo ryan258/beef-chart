@@ -74,9 +74,9 @@ test('loading and unavailable prices have distinct localized states and preserve
   run("priceLoadState = 'unavailable'; renderPrices()");
   assert.match(nodes.get('#data-note').textContent, /No se pudieron cargar/);
   assert.match(run('priceBlock(BY_ID.lomo)'), /No se pudieron validar o cargar.*recargá/s);
-  assert.doesNotMatch(run('priceBlock(BY_ID.lomo)'), /No hay un precio verificado/);
+  assert.doesNotMatch(run('priceBlock(BY_ID.lomo)'), /No hay una serie de precios conectada/);
   run('PRICES = validatePrices(snapshot)');
-  assert.match(run('priceBlock(BY_ID.cogote)'), /No hay un precio verificado/);
+  assert.match(run('priceBlock(BY_ID.cogote)'), /No hay una serie de precios conectada/);
   assert.equal(run("searchCuts('ojo de bife')[0].id"), 'bife-ancho');
 });
 

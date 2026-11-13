@@ -6,7 +6,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const snapshotText = fs.readFileSync(path.join(root, 'data/prices.json'), 'utf8');
+const snapshotText = fs.readFileSync(path.join(root, 'tests/fixtures/prices_coverage_2026_10_15.json'), 'utf8');
 const section = (start, end) => {
   const a = html.indexOf(start), b = html.indexOf(end, a);
   assert.ok(a >= 0 && b > a, `Missing test boundary ${start}`);

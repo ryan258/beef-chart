@@ -124,10 +124,9 @@ test('actual scatter callbacks draw retained markers hollow with text and dashed
 });
 test('visible illustration and source labels exist for every visual family and translate',()=>{
   const {run}=setup();
-  const labels=['Fig. 01 / Editorial illustration','Anatomical illustration','Sourced observations · stored',
+  const labels=['Editorial illustration','Anatomical illustration','Price table',
     'Illustrative model · fixed inputs','This illustration does not use the stored cut prices.',
-    'Cut images are illustrations, not photographs of the surveyed products. Prices retain their source, date and status.',
-    'Cut illustration · product specification unverified','Editorial trait illustration','Steak image: illustration.'];
+    'Cut illustration','Editorial trait illustration','≈ Estimate'];
   run("language='es-AR'");
   for(const label of labels) {
     assert.ok(html.includes(label),label);

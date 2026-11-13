@@ -5,9 +5,9 @@ const path = require('node:path');
 const vm = require('node:vm');
 const {summarize} = require('../assets/snapshot-summary.js');
 const ManualPrices = require('../assets/manual-prices.js');
-const snapshot = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/prices.json'), 'utf8'));
+const snapshot = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/prices_coverage_2026_10_15.json'), 'utf8'));
 
-test('the bundled snapshot distinguishes assembly, survey periods, ad-ending dates and retained prices', () => {
+test('the October fixture distinguishes assembly, survey periods, ad-ending dates and retained prices', () => {
   const text = summarize(snapshot);
   assert.match(text, /^Snapshot assembled 2026-10-15\./);
   assert.match(text, /Argentina IPCVA survey: 2026-09\./);

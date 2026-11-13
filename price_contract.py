@@ -11,7 +11,7 @@ from pathlib import Path
 ATTEMPT_STATUSES = ('legacy_unverified', 'unknown', 'not_attempted', 'ok', 'no_match', 'partial', 'error', 'partial_error')
 EVIDENCE_STATUSES = {
     'provenance_status': ('legacy_unverified', 'parsed_unverified', 'unknown'),
-    'observation_status': ('legacy_unverified', 'observed', 'reference_only', 'unverified_layout', 'retained_no_match', 'retained_after_error', 'unknown'),
+    'observation_status': ('legacy_unverified', 'observed', 'estimate', 'reference_only', 'unverified_layout', 'retained_no_match', 'retained_after_error', 'unknown'),
     'availability': ('unknown', 'in_stock', 'out_of_stock'),
     'fx_provenance': ('unknown', 'recorded', 'inferred_from_legacy_snapshot'),
     'adapter_status': ('unknown', 'unresolved_real_layout'),
@@ -352,15 +352,24 @@ def source_records(data, region, source):
 
 
 def select_ar_sources(data):
-    """IPCVA is the primary monthly benchmark; source priority is not date ordering."""
+    """Prefer monthly surveys, then retail references, then estimates."""
     if 'ar_sources' not in data:
         return
     selected = {}
-    priority = ('IPCVA', 'INDEC', 'Carrefour AR')
+    monthly = ('IPCVA', 'INDEC')
+    priority = (*monthly, 'Carrefour AR')
     order = list(priority) + sorted(set(data['ar_sources']) - set(priority))
     for source in order:
         for key, record in data['ar_sources'].get(source, {}).items():
-            selected.setdefault(key, copy.deepcopy(record))
+            current = selected.get(key)
+            replaces_estimate = (current is not None and current.get('observation_status') == 'estimate'
+                                 and record.get('observation_status') != 'estimate'
+                                 and not record.get('unit_scale_unverified'))
+            newer_retail = (current is not None and source not in monthly and current['source'] not in monthly
+                            and record.get('observation_status') == 'observed' and not record.get('unit_scale_unverified')
+                            and period_after(record['period'], current['period']))
+            if current is None or newer_retail or replaces_estimate:
+                selected[key] = copy.deepcopy(record)
     data['ar'] = selected
 
 
@@ -410,18 +419,32 @@ def merge_records(data, region, source, new, keys, attempted_at):
         select_ar_sources(data)
 
 
+def write_snapshot_text(path, content):
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=path.parent, delete=False) as handle:
+            temporary = Path(handle.name)
+            handle.write(content)
+        temporary.replace(path)
+    finally:
+        if temporary and temporary.exists():
+            temporary.unlink()
+
+
+def write_bundled_prices(path, data):
+    """Generate the same JSON as a classic script for direct local HTML opens."""
+    payload = json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(',', ':'))
+    script = '// Generated from data/prices.json by price_contract.py.\n'
+    script += f'globalThis.BeefChartSavedPrices = JSON.parse({json.dumps(payload)});\n'
+    write_snapshot_text(path, script)
+
+
 def write_snapshot(path, data):
     data = qualify_snapshot(data)
     data['generated_at'] = timestamp()
     validate_snapshot(data)
     path = Path(path)
-    temporary = None
-    try:
-        with tempfile.NamedTemporaryFile(mode='w', dir=path.parent, delete=False) as handle:
-            temporary = Path(handle.name)
-            json.dump(data, handle, indent=1, ensure_ascii=False, allow_nan=False)
-            handle.write('\n')
-        temporary.replace(path)
-    finally:
-        if temporary and temporary.exists():
-            temporary.unlink()
+    content = json.dumps(data, indent=1, ensure_ascii=False, allow_nan=False) + '\n'
+    write_snapshot_text(path, content)
+    if path.resolve() == Path(__file__).resolve().parent / 'data' / 'prices.json':
+        write_bundled_prices(path.with_suffix('.js'), data)

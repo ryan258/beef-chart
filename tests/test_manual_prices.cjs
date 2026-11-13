@@ -169,7 +169,47 @@ test('manual file cannot bypass rejection of an invalid automatic snapshot',asyn
   h.bodies.set('data/prices.json',JSON.stringify(bad));
   await h.run('loadPriceFiles()');
   assert.equal(h.run('PRICES'),null);assert.equal(h.run('priceLoadState'),'unavailable');
-  assert.match(h.cards[0].textContent,/Price data unavailable/);
+  assert.ok(h.cards.every(card => card.hidden));
+});
+test('opening the HTML file displays the generated snapshot for every cut without fetching JSON',async()=>{
+  const h=setup();
+  h.context.location=new URL('file:///beef-chart/index.html?lang=es-AR&cut=cuadril');
+  h.context.window={innerWidth:864,innerHeight:513};
+  const tooltip={style:{},getBoundingClientRect:()=>({width:215,height:208})};
+  h.nodes.set('#d3-floating-tooltip',tooltip);
+  h.nodes.set('.site-header',{getBoundingClientRect:()=>({bottom:125})});
+  vm.runInContext(section("const tooltip = $('#d3-floating-tooltip')",'// 7. CUT MODAL INSPECTOR'),h.context);
+  const document=h.context.document;
+  document.createElement=()=>({remove(){}});
+  document.head={append(script){
+    assert.equal(script.src,'data/prices.js');
+    vm.runInContext(fs.readFileSync(path.join(root,script.src),'utf8'),h.context);
+    script.onload();
+  }};
+  h.run("PRICES=null; language='es-AR'");
+  h.run("showTooltip({clientX:720,clientY:306},()=>priceLine(priceOf(BY_ID.cuadril).ar,priceOf(BY_ID.cuadril).us,'tooltip'))");
+  assert.match(tooltip.innerHTML,/Cargando/);
+  await h.run('loadPriceFiles()');
+  assert.equal(h.requests.length,0);
+  assert.equal(h.run('JSON.stringify(PRICES)'),JSON.stringify(JSON.parse(fs.readFileSync(path.join(root,'data/prices.json'),'utf8'))));
+  assert.equal(h.run('ALL_CUTS.filter(c=>Object.values(priceOf(c)).every(validPrice)).length'),24);
+  assert.match(tooltip.innerHTML,/US\$13,85.*US\$6,40/s);
+  assert.equal(tooltip.style.visibility,'visible');
+  assert.ok(parseFloat(tooltip.style.top)>=137);
+});
+test('a missing local snapshot links to the local app without reporting missing cuts',async()=>{
+  const h=setup();
+  h.context.location=new URL('file:///beef-chart/index.html?lang=es-AR&cut=lomo#explore');
+  h.context.document.createElement=()=>({remove(){}});
+  h.context.document.head={append(script){script.onerror();}};
+  h.nodes.set('#local-price-link',{href:'http://127.0.0.1:8792/',addEventListener() {}});
+  await h.run("language='es-AR';loadPriceFiles()");
+  assert.equal(h.requests.length,0);
+  assert.equal(h.nodes.get('#local-price-link').href,'http://127.0.0.1:8792/?lang=es-AR&cut=lomo#explore');
+  assert.equal(h.nodes.get('#local-price-help').hidden,false);
+  assert.ok(h.cards.every(card => card.hidden));
+  assert.match(h.run("priceLine(null,null,'tooltip')"),/Datos de precios no disponibles/);
+  assert.doesNotMatch(h.run("priceLine(null,null,'tooltip')"),/Faltante/);
 });
 test('manual item text is escaped in dossier HTML',()=>{
   const h=setup({ar:[quote('lomo',18500,'ARS','kg','2026-10-15','<img src=x onerror=alert(1)>')],us:[]});h.apply();
