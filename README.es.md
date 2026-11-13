@@ -4,7 +4,7 @@
 
 Un atlas interactivo que pone lado a lado los cortes de carne vacuna de Argentina y de EE. UU., con una foto guardada y fechada de precios minoristas y lugar para cargar tus propios precios locales. Sirve para explorar y comparar con contexto. No muestra precios en vivo ni te dice qué está ofreciendo hoy un proveedor.
 
-El asado argentino y la parrilla de steakhouse norteamericana reparten el mismo animal de distinta manera. Los nombres, el desposte, el hueso y la preparación cambian de un lado y del otro, así que los mapas y las ilustraciones de acá sirven para *entender* un corte, no para especificar una compra. La página combina un diseño Bauhaus con arte de época en media tinta, mapas de papel recortado en SVG y gráficos D3.
+El asado argentino y la parrilla de steakhouse norteamericana reparten el mismo animal de distinta manera. Los nombres, el desposte, el hueso y la preparación cambian de un lado y del otro, así que los mapas y las ilustraciones de acá sirven para *entender* un corte, no para especificar una compra. La página combina un diseño de guía de campo con arte de época en media tinta, mapas de papel recortado en SVG y gráficos D3.
 
 ---
 
@@ -43,12 +43,12 @@ La tabla completa está en la [guía de cortes](docs/cuts-guide.es.md).
 
 ## Diseño
 
-La página es un **diseño Bauhaus con ilustración de imprenta de época**. Los estilos base están en `index.html` y se completan en `assets/bauhaus.css`.
+Las cinco guías y las herramientas de precios comparten la **identidad de guía de campo de Beef Chart**. En La Vaca, la búsqueda bilingüe y el acceso al último corte aparecen junto al retrato. Los estilos de marca están en [`assets/atlas-brand.css`](assets/atlas-brand.css). El [manual de marca](docs/brand/README.md) reúne los recursos y las pautas de uso.
 
-- **Grilla:** bordes de tinta de 1 px, portadas asimétricas y tarjetas de datos modulares.
-- **Paleta:** lienzo `#f1f0e8`, tinta `#20211e`, rojo `#c73524`, dorado `#edc445` y azul `#234dba`. Los mapas usan sus propias tintas (terracota/ocre y azul apagado/ocre) y nunca modifican los colores de los gráficos.
-- **Tipografía:** `Space Grotesk` e `Inter` para la página, `Oswald` para las etiquetas de los diagramas y `Playfair Display` para los títulos de las fichas.
-- **Arte:** ilustraciones de cortes en WebP transparente de 1024 × 1024, imágenes opacas en media tinta para la portada y el campo, y diagramas SVG nativos. Los prompts, las asignaciones, las referencias y las verificaciones de visualización están en el [registro del arte](docs/artwork-prompts.md).
+- **Diseño:** los dos mapas comparten una fila en pantallas anchas. Los precios, los cortes ilustrados y los gráficos didácticos tienen secciones propias.
+- **Paleta:** papel `#f5efdf`, tinta `#1b2923`, terracota `#9e3f2e` y azul río `#28536b`, con un acento por animal en la navegación. Los mapas y las series de precios conservan sus propias paletas.
+- **Tipografía:** Cormorant Garamond para los títulos y DM Sans para los textos, controles y etiquetas de los diagramas. Las fuentes se sirven desde el proyecto.
+- **Arte:** ilustraciones de cortes en WebP transparente de 1024 × 1024, un retrato de la vaca en media tinta, y diagramas SVG nativos. Los prompts, las asignaciones, las referencias y las verificaciones de visualización están en el [registro del arte](docs/artwork-prompts.md).
 - **Adaptable:** puntos de corte con CSS grid y flexbox, desde más de 1600 px hasta 320 px.
 - **Accesibilidad:** hay foco visible, enlaces de salto, estilos para reducir el movimiento, directorio completo y tablas de los gráficos, diálogos nativos con nombre, aislamiento de fallas y diseños de lectura para pantallas angostas. No se verificó la conformidad completa con WCAG ni el comportamiento en dispositivos y tecnologías de asistencia.
 
@@ -74,37 +74,52 @@ La salida automática se consolida en [`data/prices.json`](data/prices.json), ju
 
 ```
 beef-chart/
-├── index.html                      # Catálogo de cortes, búsqueda, validación, gráficos y fichas
+├── index.html                      # La Vaca: catálogo de cortes, búsqueda, validación, gráficos y fichas
+├── animals.html                    # Guías de corte multiespecie (cerdo, pato, pollo, cordero)
+├── compare.html                    # Herramientas de precios: escala relativa, canasta de asado, descubrimiento
+├── build-atlas-data.cjs            # Compila datos multiespecie en atlas-compare.js
 ├── assets/
-│   ├── bauhaus.css                 # Diseño y reglas de lectura adaptable
+│   ├── atlas-brand.css             # Estilos de marca de guía de campo, colores y tokens
+│   ├── bauhaus.css                 # Diseño base, tipografía y reglas de lectura adaptable
+│   ├── animals.css                 # Diseños de guías por especie y estilos de diagramas
+│   ├── compare.css                 # Estilos de herramientas de precios y calculadora de canasta
 │   ├── i18n.js                     # Catálogo inglés / español argentino y formatos
 │   ├── manual-prices.js            # Borradores, validación y selección de precios manuales
 │   ├── reference-tools.js          # Enlaces de cortes, guardado opcional y notas de texto
 │   ├── snapshot-summary.js         # Resumen de períodos de fuentes, separado de la compilación
-│   └── *.webp / favicon*           # Ilustraciones de cortes, vaca y campo; íconos del navegador
+│   ├── animal-maps.js / animals.js # Renderizado e interacción de diagramas SVG para otras especies
+│   ├── *-data.js                   # Datos de cortes para cerdo, pato, pollo y cordero
+│   ├── compare*.js                 # Lógica de precios, canasta de asado y filtros de descubrimiento
+│   ├── fonts/                      # Tipografías Cormorant Garamond y DM Sans locales (OFL)
+│   └── *.svg / *.webp              # Marcas de marca, glifos de especies e ilustraciones de cortes
 ├── data/
 │   ├── prices.json                 # Foto automática, registros por fuente, FX y archivo original
+│   ├── prices.js                   # Paquete JS generado para abrir directamente vía file://
 │   ├── manual-prices.json          # Planilla activa de diez cortes: editá fecha y precio y recargá
-│   └── manual-prices.template.json # Planilla en blanco opcional; la app no la carga
+│   ├── manual-prices.template.json # Planilla en blanco opcional; la app no la carga
+│   ├── atlas-compare.js            # Comparación compilada de 82 cortes entre 5 especies
+│   └── atlas-history.json          # Observaciones e historial de precios entre especies
 ├── docs/                           # Las guías tienen edición en español (*.es.md); los registros fechados, no
 │   ├── manual-prices.md            # Flujo de carga, unidades, machine names y recuperación
 │   ├── architecture.md             # Límites de ejecución, datos y servidor
 │   ├── cuts-guide.md               # Terminología de cortes y contexto de preparación
 │   ├── data-pipeline.md            # Fuentes, adaptadores, FX y contrato de observaciones
 │   ├── artwork-prompts.md          # Fuentes del arte, prompts y evidencia fechada de visualización
-│   └── TRUTH-HARMONY.md            # Registro fechado de implementación y verificación
-├── price_contract.py               # Validación v2 automática, fusión y escrituras atómicas
+│   ├── TRUTH-HARMONY.md            # Registro fechado de implementación y verificación
+│   ├── brand/                      # Pautas de marca, manual visual, plantillas y estándares
+│   └── social/                     # Copia de redes sociales y borradores de publicaciones
+├── price_contract.py               # Validación v2 automática, fusión, escrituras atómicas y prices.js
 ├── official_prices.py              # Intentos independientes de BLS, INDEC y FX de valuación
 ├── ipcva_prices.py                 # Exportación del IPCVA para el AMBA y selección de la fuente principal
 ├── bcra_fx.py                      # Promedios de cotizaciones directas de USD del BCRA para los meses del IPCVA
 ├── scrape-retail.py                # Orquestación de fuentes, catálogo y adaptador del PDF del USDA
 ├── fetch-prices.sh                 # Actualización completa explícita; los modos de una sola fuente van por Python
-├── serve.sh                        # Lanzador de archivos públicos en loopback
+├── serve.sh                        # Lanzador de archivos públicos en loopback (HTML, datos, activos)
 ├── serve_public.py                 # Ruta manual en vivo sin caché; el resto sale de la copia pública
 ├── fetch-beef.sh                   # Enriquecimiento de archivo opcional; la página no lo necesita
 ├── tests/                          # Verificaciones de fuentes, contrato, visualización y servidor
 │   └── fixtures/                   # Fotos históricas fijas y ejemplos de fuentes conservados
-├── reports/                        # Informes de revisión históricos y propuestas opcionales
+├── reports/                        # Informes de revisión históricos, posicionamiento de marca y propuestas
 ├── research_notes/                 # Evidencia fechada de revisiones y búsqueda de fuentes
 ├── roadmap.md                      # Alcance implementado y trabajo futuro opcional
 └── README.md
@@ -122,7 +137,7 @@ beef-chart/
 
 ### Correr la aplicación
 
-Usá el lanzador de archivos públicos. Hace que funcione la ruta del JSON y mantiene el repositorio y los archivos privados fuera del directorio que se sirve.
+Abrí `index.html` directamente para consultar los precios guardados. Usá el lanzador de archivos públicos para ver los precios manuales. El lanzador mantiene el repositorio y los archivos privados fuera del directorio que se sirve.
 
 ```bash
 ./serve.sh
@@ -131,7 +146,7 @@ Usá el lanzador de archivos públicos. Hace que funcione la ruta del JSON y man
 Abrí `http://127.0.0.1:8792`. Con `BEEF_CHART_PORT` elegís otro puerto. Para detenerlo, Ctrl-C.
 
 - **Los cambios en los precios manuales** aparecen cuando guardás y recargás. El servidor lee directamente del proyecto solo ese archivo, con la caché desactivada.
-- **Cualquier otro cambio** requiere reiniciar, porque el lanzador sirve una copia temporal del resto. No sirvas la raíz del repositorio ni uses `file://`, que no puede cargar el JSON.
+- **Los demás cambios** requieren reiniciar el lanzador, que sirve una copia temporal de los archivos públicos. La actualización de precios también regenera `data/prices.js` para cuando abrís el archivo directamente.
 
 **Idioma.** El botón recuerda tu elección en ese navegador y actualiza la URL. Para abrir directamente en español argentino, agregá `?lang=es-AR` antes de cualquier `#sección`; con `?lang=en` se abre en inglés. Un idioma indicado en la URL tiene prioridad sobre la preferencia guardada, y el almacenamiento es opcional. La búsqueda abarca ambos idiomas sin importar el idioma de la pantalla. Las monedas y las unidades son las mismas en los dos idiomas; el español da formato argentino a fechas, decimales, porcentajes, precios originales y tipo de cambio, y escribe los montos en dólares como `US$`, también en los ejes de los gráficos. El redondeo es solo de visualización y nunca altera la evidencia guardada: USD con dos decimales, variaciones respecto del benchmark con uno, y montos originales y tipo de cambio con hasta seis.
 

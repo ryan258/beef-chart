@@ -4,7 +4,7 @@
 
 An interactive atlas that sets Argentine and U.S. beef cuts side by side, with a stored, dated snapshot of retail prices and room for your own local quotes. It helps you explore and compare in context. It does not stream live prices, and it does not tell you what a supplier is offering today.
 
-Argentine asado culture and the American steakhouse divide the same animal differently. Names, trim, bone, and preparation vary on both sides, so the maps and illustrations here are guides to *understanding* a cut, not purchasing specifications. The page pairs a Bauhaus layout with vintage halftone art, cut-paper SVG maps, and D3 charts.
+Argentine asado culture and the American steakhouse divide the same animal differently. Names, trim, bone, and preparation vary on both sides, so the maps and illustrations here are guides to *understanding* a cut, not purchasing specifications. The page uses an editorial field-guide layout with vintage halftone art, cut-paper SVG maps, and D3 charts.
 
 ---
 
@@ -41,12 +41,12 @@ The full table is in the [cuts guide](docs/cuts-guide.md).
 
 ## Design
 
-The page is a **Bauhaus layout with vintage print illustration**. Base styles live in `index.html` and are refined by `assets/bauhaus.css`.
+Beef Chart uses an **editorial field guide identity** across its five guides and price tools. The La Vaca opening view puts bilingual cut lookup and the last-cut shortcut beside the cow portrait. Shared brand styles live in [`assets/atlas-brand.css`](assets/atlas-brand.css). See the [brand kit](docs/brand/README.md) for the identity and usage standards.
 
-- **Grid:** 1px ink borders, asymmetric hero compositions, modular data cards.
-- **Palette:** canvas `#f1f0e8`, ink `#20211e`, red `#c73524`, gold `#edc445`, blue `#234dba`. The maps use their own terracotta/ochre and muted blue/ochre inks and never change chart colors.
-- **Type:** `Space Grotesk` and `Inter` for the page, `Oswald` for diagram labels, `Playfair Display` for dossier titles.
-- **Artwork:** transparent 1024 × 1024 WebP cut illustrations, opaque halftone hero and pasture images, native SVG diagrams. Prompts, mappings, references, and display checks are in the [artwork record](docs/artwork-prompts.md).
+- **Layout:** two cut maps share a row on wide screens. Prices, illustrated cuts, and teaching charts have dedicated sections.
+- **Palette:** Paper `#f5efdf`, Ink `#1b2923`, Terracotta `#9e3f2e`, and River Blue `#28536b`, with species accents in the guide navigation. Maps and price series keep their own palettes.
+- **Type:** locally served Cormorant Garamond for display headings and DM Sans for reading, controls, and diagram labels.
+- **Artwork:** transparent 1024 × 1024 WebP cut illustrations, a halftone cow portrait, native SVG diagrams. Prompts, mappings, references, and display checks are in the [artwork record](docs/artwork-prompts.md).
 - **Responsive:** CSS grid and flexbox breakpoints from 1600px+ down to 320px.
 - **Accessibility:** visible focus, skip links, reduced-motion styles, full directory and chart tables, named native dialogs, failure isolation, and narrow-screen reader layouts are implemented. Full WCAG conformance and device/assistive-technology acceptance have not been verified.
 
@@ -72,37 +72,52 @@ Automatic output is consolidated in [`data/prices.json`](data/prices.json), alon
 
 ```
 beef-chart/
-├── index.html                      # Cut catalog, search, validation, charts, dossiers
+├── index.html                      # La Vaca: cut catalog, search, validation, charts, dossiers
+├── animals.html                    # Multi-species cut guides (pork, duck, chicken, lamb)
+├── compare.html                    # Price tools: relative ladder, asado basket, cut discovery
+├── build-atlas-data.cjs            # Compiles multi-species cut data into atlas-compare.js
 ├── assets/
-│   ├── bauhaus.css                 # Layout and responsive reader rules
+│   ├── atlas-brand.css             # Field guide brand styling, colors, and layout tokens
+│   ├── bauhaus.css                 # Base layout, typography, and responsive reader rules
+│   ├── animals.css                 # Species guide layouts and diagram styles
+│   ├── compare.css                 # Price tools and basket calculator styles
 │   ├── i18n.js                     # English / Argentine-Spanish catalog and formatting
 │   ├── manual-prices.js            # Draft handling, validation, manual display selection
 │   ├── reference-tools.js          # Cut links, optional resume storage, plain-text notes
 │   ├── snapshot-summary.js         # Source-owned period summary, separate from assembly
-│   └── *.webp / favicon*           # Cut, cow, and pasture illustrations; browser icons
+│   ├── animal-maps.js / animals.js # SVG diagram rendering and interactions for other species
+│   ├── *-data.js                   # Cut datasets for pork, duck, chicken, and lamb
+│   ├── compare*.js                 # Price tools logic, basket calculator, and discovery filters
+│   ├── fonts/                      # Locally served Cormorant Garamond and DM Sans (OFL)
+│   └── *.svg / *.webp              # Brand logos, species glyphs, and cut illustrations
 ├── data/
 │   ├── prices.json                 # Automatic snapshot, source ledgers, FX, original archive
+│   ├── prices.js                   # Generated JS bundle for direct local file:// opens
 │   ├── manual-prices.json          # Active ten-cut worksheet: edit date/price and reload
-│   └── manual-prices.template.json # Optional blank worksheet; not loaded by the app
+│   ├── manual-prices.template.json # Optional blank worksheet; not loaded by the app
+│   ├── atlas-compare.js            # Compiled 82-cut comparison payload across 5 species
+│   └── atlas-history.json          # Cross-species price observations and history
 ├── docs/                           # Guides have Spanish editions (*.es.md); dated records do not
 │   ├── manual-prices.md            # Entry workflow, units, machine names, recovery
 │   ├── architecture.md             # Runtime, data, and serving boundaries
 │   ├── cuts-guide.md               # Cut terminology and preparation context
 │   ├── data-pipeline.md            # Sources, adapters, FX, observation contract
 │   ├── artwork-prompts.md          # Artwork sources, prompts, dated display evidence
-│   └── TRUTH-HARMONY.md            # Dated implementation and verification record
-├── price_contract.py               # Automatic v2 validation, merge, atomic writes
+│   ├── TRUTH-HARMONY.md            # Dated implementation and verification record
+│   ├── brand/                      # Brand standards, visual brandbook, templates, guidelines
+│   └── social/                     # Bilingual social media copy and tweet drafts
+├── price_contract.py               # Automatic v2 validation, merge, atomic writes, prices.js bundling
 ├── official_prices.py              # Independent BLS, INDEC, and valuation-FX attempts
 ├── ipcva_prices.py                 # IPCVA AMBA export and primary-source selection
 ├── bcra_fx.py                      # Direct BCRA USD quote means for IPCVA months
 ├── scrape-retail.py                # Source orchestration, catalog and USDA PDF adapters
 ├── fetch-prices.sh                 # Full explicit refresh; source-only modes run via Python
-├── serve.sh                        # Loopback public-file launcher
+├── serve.sh                        # Loopback public-file launcher (serves HTML, data, assets)
 ├── serve_public.py                 # Live uncached manual route; other files use the public copy
 ├── fetch-beef.sh                   # Optional archival enrichment; the page does not need it
 ├── tests/                          # Source, contract, display, and serving checks
 │   └── fixtures/                   # Fixed historical snapshots and retained source examples
-├── reports/                        # Historical review reports and optional proposals
+├── reports/                        # Historical review reports, brand positioning, and proposals
 ├── research_notes/                 # Dated review and source-discovery evidence
 ├── roadmap.md                      # Implemented scope and optional future work
 └── README.md
@@ -120,7 +135,7 @@ beef-chart/
 
 ### Run the app
 
-Use the public-file launcher. It makes the JSON route work and keeps repository and private files outside the served directory.
+Open `index.html` directly to browse the saved price snapshot. Use the public-file launcher for manual quotes. It keeps repository and private files outside the served directory.
 
 ```bash
 ./serve.sh
@@ -129,7 +144,7 @@ Use the public-file launcher. It makes the JSON route work and keeps repository 
 Open `http://127.0.0.1:8792`. Set `BEEF_CHART_PORT` to use another port. Stop with Ctrl-C.
 
 - **Manual-price edits** appear after you save and reload. The server reads only that one file directly from the project, with caching disabled.
-- **Any other edit** needs a restart, because the launcher serves a temporary copy of the rest. Do not serve the repository root, and do not rely on `file://`, which cannot fetch the JSON.
+- **Other edits** need a restart when using the launcher, which serves a temporary copy of the public files. The price refresh also regenerates `data/prices.js` for direct file opens.
 
 **Language.** The toggle remembers your choice in that browser and updates the URL. To open in Argentine Spanish, append `?lang=es-AR` before any `#section`; `?lang=en` opens English. A language in the URL wins over the saved preference, and storage is optional. Search covers both languages regardless of display language. Currencies and units are identical in both languages; Spanish formats dates, decimals, percentages, native prices, and FX for Argentina and writes dollar amounts as `US$`, including chart ticks. Display rounding never changes stored evidence: USD uses two decimals, benchmark changes one, and native amounts and FX up to six.
 

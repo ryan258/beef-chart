@@ -12,7 +12,7 @@ The angular cut-paper diagrams keep the broad order of the regions. Hatching mar
 
 Ribeye is drawn with a rounded central eye and cap. Sirloin has a broader, leaner, tapered silhouette. Tenderloin appears as a medallion and brisket as a slab, and the fore and hind shank references are drawn differently. Always confirm the actual seller's bone, trim, thickness, and portioning separately. Asset mappings and reference links are in [the artwork and diagram record](artwork-prompts.md).
 
-The atlas works in English and in castellano porteño (Rioplatense Spanish). The header toggle translates all 24 dossiers, the diagrams, tables, and search feedback in place, and keeps both countries' reference names visible. Search covers both languages whichever one is displayed, ignores accents, and matches common aliases (*ojo de bife*, *tira de asado*, *achuras*).
+The atlas works in English and in castellano porteño (Rioplatense Spanish). The header toggle translates all 24 dossiers, the diagrams, tables, and search feedback in place, and keeps both countries' reference names visible. Search covers both languages whichever one is displayed, ignores accents, and matches common aliases (*ojo de bife*, *tira de asado*, *achuras*). For other species, see the dedicated cut guides in [`animals.html`](../animals.html) (*El Cerdo*, *El Pato*, *El Pollo*, and *El Cordero*) and the cross-species price tools in [`compare.html`](../compare.html).
 
 ## How to read a relationship
 

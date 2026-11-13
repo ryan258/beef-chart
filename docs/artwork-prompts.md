@@ -4,7 +4,13 @@
 
 All 24 catalog cuts have transparent 1024 × 1024 WebP illustrations, connected by `CUT_IMAGE_MAP` in `index.html`. The set serves the cut dossiers, six popular cards, and four specialty cards. The cow hero and pasture are opaque halftone illustrations; interactive cow maps are native SVG with cut-paper geometry. Raster prompts and the separate SVG design record follow below.
 
-There are 27 cut WebP files because three filename pairs intentionally share pixels: `cut_chuck.webp` / `cut_aguja.webp`, `cut_nystrip.webp` / `cut_bife_chorizo.webp`, and `cut_sirloin.webp` / `cut_cuadril.webp`. Card and dossier references retain those aliases. The redrawn ribeye is distinct from sirloin. `favicon.svg` and `favicon-32.png` reuse the header cow motif. `vintage_barn.webp` is not referenced by the page and remains a reserved older asset.
+There are 27 cut WebP files because three filename pairs intentionally share pixels: `cut_chuck.webp` / `cut_aguja.webp`, `cut_nystrip.webp` / `cut_bife_chorizo.webp`, and `cut_sirloin.webp` / `cut_cuadril.webp`. Card and dossier references retain those aliases. The redrawn ribeye is distinct from sirloin. `vintage_barn.webp` is not referenced by the page and remains a reserved older asset.
+
+The November 12, 2026 expansion added the core vector brand marks, species glyphs, and multi-species cut-paper geometries:
+- **Brand identity:** `assets/beef-chart-horizontal.svg`, `assets/beef-chart-horizontal-reverse.svg`, `assets/beef-chart-mark.svg`, and `assets/beef-chart-favicon.svg`.
+- **Species and tool glyphs:** `assets/beef-chart-beef.svg`, `assets/beef-chart-pork.svg`, `assets/beef-chart-duck.svg`, `assets/beef-chart-chicken.svg`, `assets/beef-chart-lamb.svg`, `assets/beef-chart-compare.svg`, and `assets/beef-chart-search.svg`.
+- **Multi-species cut maps:** `assets/animal-maps.js` provides SVG path geometry and region controls for Pork, Duck, Chicken, and Lamb in `animals.html`.
+- **Brand standards:** Full identity rules, mood boards, glyph matrices, and production specifications are documented in the [brand kit](brand/README.md).
 
 | Cut ID | Dossier asset |
 |---|---|

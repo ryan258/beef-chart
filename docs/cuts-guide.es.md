@@ -12,7 +12,7 @@ Los diagramas angulosos de papel recortado mantienen el orden general de las reg
 
 El ribeye se dibuja con un ojo central redondeado y su tapa. El sirloin tiene una silueta más ancha, magra y afinada. El lomo aparece como un medallón y el pecho como una plancha, y las referencias a los garrones delantero y trasero se dibujan distinto. Confirmá siempre aparte el hueso, la limpieza, el grosor y la porción que ofrece cada vendedor. Las asignaciones de imágenes y los enlaces de referencia están en [el registro del arte y los diagramas](artwork-prompts.md).
 
-El atlas funciona en inglés y en castellano porteño (español rioplatense). El botón del encabezado traduce en el momento las 24 fichas, los diagramas, las tablas y los mensajes de búsqueda, y deja a la vista los nombres de referencia de ambos países. La búsqueda abarca los dos idiomas sin importar cuál se muestre, ignora las tildes y reconoce alias comunes (*ojo de bife*, *tira de asado*, *achuras*).
+El atlas funciona en inglés y en castellano porteño (español rioplatense). El botón del encabezado traduce en el momento las 24 fichas, los diagramas, las tablas y los mensajes de búsqueda, y deja a la vista los nombres de referencia de ambos países. La búsqueda abarca los dos idiomas sin importar cuál se muestre, ignora las tildes y reconoce alias comunes (*ojo de bife*, *tira de asado*, *achuras*). Para otras especies, consultá las guías dedicadas en [`animals.html`](../animals.html) (*El Cerdo*, *El Pato*, *El Pollo* y *El Cordero*) y las herramientas de precios entre especies en [`compare.html`](../compare.html).
 
 ## Cómo leer una relación
 
