@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" aria-labelledby="title">
+  <title id="title">Beef Chart</title>
+  <rect width="32" height="32" rx="5" fill="#1B2923"/>
+  <path d="M5.5 8.5 11 7l5 2.8L21 7l5.5 1.5v14L21 21l-5 2.8-5-2.8-5.5 1.5Zm10.5 1.3v14" fill="none" stroke="#F5EFDF" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="m8.9 16.4 2.3-3 2.2 1.1" fill="none" stroke="#E5A188" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="21.1" cy="13.7" r="1.25" fill="#E5A188"/>
+</svg>

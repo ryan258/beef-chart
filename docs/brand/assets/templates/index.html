@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Campaign templates · Beef Chart</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="templates.css">
+  <script src="copy.js" defer></script>
+  <script src="templates.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="controls">
+      <a href="../../index.html">Brand standards</a>
+      <h1>Campaign templates</h1>
+      <p>Choose a format and language. Expand the fields to adapt the copy. Use the supplied export for the original or print the current one-sheet.</p>
+      <div class="fields">
+        <label>Format
+          <select id="format">
+            <option value="share">Link card · 1200 × 630</option>
+            <option value="square">Square launch card · 1080 × 1080</option>
+            <option value="cut-card">Cut card · 1080 × 1350</option>
+            <option value="story">Story · 1080 × 1920</option>
+            <option value="banner">Email header · 1200 × 480</option>
+            <option value="spotlight">Animal guide spotlight · 1080 × 1080</option>
+            <option value="letter">One-sheet · US Letter</option>
+            <option value="a4">One-sheet · A4</option>
+          </select>
+        </label>
+        <label>Language
+          <select id="locale">
+            <option value="en">American English</option>
+            <option value="es-ar">Castellano rioplatense</option>
+          </select>
+        </label>
+        <label id="guide-picker" hidden>Animal guide
+          <select id="guide">
+            <option value="beef">La Vaca</option>
+            <option value="pork">El Cerdo</option>
+            <option value="duck">El Pato</option>
+            <option value="chicken">El Pollo</option>
+            <option value="lamb">El Cordero</option>
+          </select>
+        </label>
+      </div>
+      <details>
+        <summary>Edit preview copy</summary>
+        <div class="fields edit">
+          <label>Section label <input id="kicker" type="text" maxlength="60"></label>
+          <label>Headline <input id="title" type="text" maxlength="75"></label>
+          <label>Body <textarea id="body" rows="2" maxlength="170"></textarea></label>
+          <label>Closing line <input id="footer" type="text" maxlength="85"></label>
+        </div>
+        <p class="hint">Edits stay in this tab while it is open. For a reusable master, change <a href="copy.js">copy.js</a> and re-export with the <a href="../../production.md#re-export">production instructions</a>.</p>
+        <button id="reset" type="button">Reset preview copy</button>
+      </details>
+      <p id="fit-warning" role="status" hidden>Some copy runs outside the design. Shorten the headline, body or closing line before using it.</p>
+      <p class="actions"><a id="download" href="../exports/share-en.png" download>Download the original</a><button id="print" type="button" hidden>Print this one-sheet</button></p>
+    </header>
+    <noscript><p class="controls">Enable JavaScript to preview templates. The <a href="../../README.md">package inventory</a> lists the supplied exports.</p></noscript>
+    <div id="preview">
+      <article id="artboard" class="artboard" aria-label="Campaign artwork">
+        <div class="art-copy">
+          <img id="logo" class="logo" src="../logos/beef-chart-horizontal.svg" alt="Beef Chart">
+          <div class="message">
+            <p data-field="kicker" class="kicker"></p>
+            <h2 data-field="title"></h2>
+            <p data-field="body" class="body-copy"></p>
+          </div>
+          <p data-field="footer" class="footer-copy"></p>
+        </div>
+        <img id="art" class="art" alt="">
+        <ul id="species" class="species" aria-label="Animal guides" hidden>
+          <li><img src="../glyphs/beef.svg" alt=""><span lang="es-AR">La Vaca</span></li>
+          <li><img src="../glyphs/pork.svg" alt=""><span lang="es-AR">El Cerdo</span></li>
+          <li><img src="../glyphs/duck.svg" alt=""><span lang="es-AR">El Pato</span></li>
+          <li><img src="../glyphs/chicken.svg" alt=""><span lang="es-AR">El Pollo</span></li>
+          <li><img src="../glyphs/lamb.svg" alt=""><span lang="es-AR">El Cordero</span></li>
+        </ul>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

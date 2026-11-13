@@ -1,0 +1,37 @@
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("fonts/cormorant-garamond-latin.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("fonts/dm-sans-400.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("fonts/dm-sans-600.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --bc-paper: #f5efdf;
+  --bc-stock: #fffcf3;
+  --bc-ink: #1b2923;
+  --bc-muted: #536054;
+  --bc-terracotta: #9e3f2e;
+  --bc-blue: #28536b;
+  --bc-rule: #c8bc9e;
+  --bc-beef: var(--bc-terracotta);
+  --bc-pork: #794b5c;
+  --bc-duck: var(--bc-blue);
+  --bc-chicken: #6b531c;
+  --bc-lamb: #416045;
+  --bc-focus: var(--bc-blue);
+  --bc-display: "Cormorant Garamond", Georgia, serif;
+  --bc-body: "DM Sans", system-ui, sans-serif;
+  --bc-unit: .25rem;
+}
