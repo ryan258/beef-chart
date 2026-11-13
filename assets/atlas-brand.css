@@ -1,0 +1,170 @@
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("fonts/cormorant-garamond-latin.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("fonts/dm-sans-400.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("fonts/dm-sans-600.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --bc-paper: #f5efdf;
+  --bc-stock: #fffcf3;
+  --bc-ink: #1b2923;
+  --bc-muted: #536054;
+  --bc-terracotta: #9e3f2e;
+  --bc-blue: #28536b;
+  --bc-rule: #c8bc9e;
+  --bc-beef: var(--bc-terracotta);
+  --bc-pork: #794b5c;
+  --bc-duck: var(--bc-blue);
+  --bc-chicken: #6b531c;
+  --bc-lamb: #416045;
+  --bc-focus: var(--bc-blue);
+  --bc-display: "Cormorant Garamond", Georgia, serif;
+  --bc-body: "DM Sans", system-ui, sans-serif;
+  --bc-unit: .25rem;
+}
+
+/* Product surfaces use the brand palette. The map and price palettes retain
+   their own encodings. */
+:root {
+  --bg: var(--bc-paper);
+  --bg-card: var(--bc-stock);
+  --ink: var(--bc-ink);
+  --mut: var(--bc-muted);
+  --line: var(--bc-rule);
+  --line-dark: var(--bc-muted);
+  --red: var(--bc-terracotta);
+  --navy: var(--bc-blue);
+  --paper-shade: #ede5d2;
+  --font-display: var(--bc-display);
+  --font-body: var(--bc-body);
+  --beef-map-ar: #344d68;
+  --beef-map-us: #8b2828;
+}
+
+a { color: var(--bc-blue); }
+.site-header { border-top-color: var(--ink); }
+.atlas-nav { grid-template-columns: minmax(10.5rem, 1fr) auto minmax(11.5rem, 1fr); }
+.atlas-nav .brand {
+  display: grid;
+  grid-template-columns: auto;
+  align-content: center;
+  justify-items: start;
+  gap: .12rem .4rem;
+  min-width: 0;
+  min-height: 44px;
+}
+.brand picture { display: block; }
+.brand-logo { display: block; width: 10.25rem; height: auto; }
+.brand-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.brand-descriptor {
+  color: var(--mut);
+  font: 600 .75rem/1.2 var(--font-body);
+}
+.atlas-nav .species-links a,
+.atlas-tools-link {
+  gap: .35rem;
+  border-radius: .25rem;
+}
+.atlas-nav .species-links a { padding-inline: .6rem; }
+.species-glyph { display: block; flex: none; width: 1.2rem; height: 1.2rem; }
+.atlas-nav [data-species="beef"] { --guide-accent: var(--bc-beef); }
+.atlas-nav [data-species="pork"] { --guide-accent: var(--bc-pork); }
+.atlas-nav [data-species="duck"] { --guide-accent: var(--bc-duck); }
+.atlas-nav [data-species="chicken"] { --guide-accent: var(--bc-chicken); }
+.atlas-nav [data-species="lamb"] { --guide-accent: var(--bc-lamb); }
+.atlas-nav [data-species="compare"] { --guide-accent: var(--bc-blue); }
+.atlas-nav .species-links [aria-current="page"],
+.atlas-nav .atlas-tools-link[aria-current="page"] {
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: inset 0 -3px var(--guide-accent);
+  text-decoration: underline;
+  text-underline-offset: .19em;
+}
+.atlas-nav .nav-links { border-top: 1px solid var(--line); }
+.language-toggle { border-radius: .35rem; }
+.language-toggle button { border-radius: .2rem; }
+
+.cut-search-label { display: block; margin-bottom: .25rem; font-size: .9rem; font-weight: 600; }
+.cut-search-glyph { display: block; flex: none; }
+.cut-search-box button {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+.cut-search-box button:hover { border-color: var(--navy); background: var(--navy); }
+.hero-art { border-color: var(--line); }
+.cow-column { --map-ink: var(--beef-map-ar); }
+.cow-column-us { --map-ink: var(--beef-map-us); }
+.cow-column-us .cow-btn-action { color: var(--map-ink); }
+.cow-column-us .cow-btn-action:hover { color: var(--bg-card); }
+.price-legend, #scatter-chart-svg { --navy: var(--beef-map-ar); --red: var(--beef-map-us); }
+.cow-region-label { font-family: var(--font-body); font-weight: 600; font-size: 23px; }
+.cow-region-label.small { font-size: 17px; }
+svg text[font-family="Oswald"] { font-family: var(--font-body); font-weight: 600; }
+
+.price-value,
+.animal-amount,
+.compare-metric dd { font-family: var(--font-body); font-variant-numeric: tabular-nums; }
+.footer-brand { display: grid; justify-items: start; gap: .3rem; }
+.footer-brand img { display: block; width: 10.25rem; height: auto; }
+.footer-brand span { font: 600 .75rem/1.3 var(--font-body); }
+
+@media (max-width: 1040px) {
+  .atlas-nav { grid-template-columns: minmax(0, 1fr) auto; gap: .15rem .6rem; }
+  .atlas-nav .species-links { grid-area: 2 / 1 / 3 / -1; }
+  .atlas-nav .atlas-actions { grid-area: 1 / 2; }
+  .atlas-nav .nav-links { grid-row: 3; }
+}
+@media (max-width: 530px) {
+  .atlas-nav .species-links a { gap: .15rem; padding: .4rem .16rem; }
+  .atlas-nav .species-glyph { width: 1.1rem; height: 1.1rem; }
+  .atlas-tools-link { gap: .2rem; }
+}
+@media (max-width: 480px) {
+  .atlas-nav .brand {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: .34rem;
+    align-items: center;
+  }
+  .brand picture { grid-row: 1 / 3; }
+  .brand-logo { width: 2rem; aspect-ratio: 1; }
+  .brand-name {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    font: 700 1.18rem/1 var(--font-display);
+  }
+  .brand-descriptor { font-size: .69rem; }
+}
+@media (max-width: 360px) {
+  .atlas-tools-link .species-glyph, .cut-search-glyph { display: none; }
+}
+@media (forced-colors: active) {
+  .atlas-nav .species-links [aria-current="page"],
+  .atlas-nav .atlas-tools-link[aria-current="page"] { outline: 1px solid CanvasText; outline-offset: -2px; }
+}

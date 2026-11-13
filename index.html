@@ -3,11 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Cow, Two Ways — Same Animal. Different Perspective.</title>
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#f5efdf">
+<title>La Vaca · Beef Chart</title>
+<link rel="icon" type="image/svg+xml" sizes="any" href="assets/beef-chart-favicon.svg">
 <!-- D3.js v7 and D3-Sankey with CDN fallback -->
 <script src="https://cdn.jsdelivr.net/npm/d3@7" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/d3-sankey@0.12.3/dist/d3-sankey.min.js" crossorigin="anonymous"></script>
@@ -34,1138 +32,314 @@ function showChartFallback(svgId, msg) {
 }
 </script>
 
-<style>
-:root{
-  --bg:#f5f0e6;
-  --bg-card:#fbf8f1;
-  --bg-card-blue:#dce8f2;
-  --ink:#141414;
-  --mut:#6e665e;
-  --mut-light:#9e9488;
-  --line:#e3dac9;
-  --line-dark:#cfc4af;
-  --red:#a82b2b;
-  --red-bright:#c22e2e;
-  --red-deep:#8a2522;
-  --gold:#e5a93c;
-  --gold-warm:#f0af3c;
-  --brown:#783d26;
-  --navy:#1a3e63;
-  --blue:#234a75;
-  --slate:#465769;
-  --shadow-sm:0 2px 8px rgba(30,20,15,0.04);
-  --shadow-md:0 6px 20px rgba(30,20,15,0.06);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  color:var(--ink);
-  font:15px/1.5 "Inter",-apple-system,BlinkMacSystemFont,sans-serif;
-  background:var(--bg);
-  overflow-x:hidden;
-}
-.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
-button{font:inherit;color:inherit;cursor:pointer}
-.sans{font-family:"Oswald","Inter",sans-serif}
-
-/* 1. Header & Navigation */
-header.site-header{
-  position:sticky;
-  top:0;
-  z-index:90;
-  background:rgba(245, 240, 230, 0.96);
-  backdrop-filter:blur(8px);
-  -webkit-backdrop-filter:blur(8px);
-  border-bottom:1px solid var(--line);
-}
-.nav-wrap{
-  max-width:1320px;
-  margin:0 auto;
-  padding:0 24px;
-  display:grid;
-  grid-template-columns:auto 1fr auto;
-  align-items:center;
-  gap:24px;
-  height:68px;
-}
-.brand{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  font-family:"Oswald",sans-serif;
-  font-size:1.32rem;
-  font-weight:700;
-  letter-spacing:-0.01em;
-  color:var(--ink);
-  text-decoration:none;
-  text-transform:none;
-}
-.brand svg{width:36px;height:24px;flex:none}
-.nav-links{
-  display:flex;
-  justify-content:center;
-  gap:28px;
-}
-.nav-links a{
-  font-family:"Oswald",sans-serif;
-  font-size:.88rem;
-  font-weight:600;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  color:var(--ink);
-  text-decoration:none;
-  transition:color .15s;
-}
-.nav-links a:hover{color:var(--red)}
-.nav-search{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  width:260px;
-  height:38px;
-  padding:0 14px;
-  background:#fff;
-  border:1px solid var(--line-dark);
-  border-radius:20px;
-}
-.nav-search input{
-  flex:1;
-  min-width:0;
-  border:0;
-  background:none;
-  font-size:.82rem;
-  color:var(--ink);
-  outline:none;
-}
-.nav-search svg{width:16px;height:16px;flex:none;color:var(--mut)}
-@media(max-width:960px){
-  .nav-links{display:none}
-  .nav-wrap{grid-template-columns:auto 1fr}
-  .nav-search{margin-left:auto}
-}
-
-/* 2. Hero Section */
-.hero{
-  padding:36px 0 24px;
-}
-.hero-grid{
-  display:grid;
-  grid-template-columns:minmax(0, 1.05fr) minmax(0, 1fr);
-  gap:32px;
-  align-items:stretch;
-}
-@media(max-width:960px){
-  .hero-grid{grid-template-columns:1fr}
-}
-.hero-content{
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  padding-right:12px;
-}
-.hero-title{
-  margin:0 0 16px;
-  font-family:"Oswald",sans-serif;
-  font-size:clamp(3.8rem, 7vw, 6.4rem);
-  font-weight:700;
-  line-height:0.92;
-  letter-spacing:-0.03em;
-  color:var(--ink);
-}
-.hero-title .accent-two{
-  color:var(--red);
-}
-.hero-kicker-bar{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  margin-bottom:18px;
-}
-.hero-kicker-bar::before{
-  content:"";
-  display:block;
-  width:24px;
-  height:4px;
-  background:var(--red);
-}
-.hero-kicker{
-  margin:0;
-  font-family:"Oswald",sans-serif;
-  font-size:.85rem;
-  font-weight:700;
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  color:var(--ink);
-}
-.hero-desc{
-  margin:0 0 26px;
-  font-size:1.05rem;
-  line-height:1.55;
-  color:#3a342f;
-  max-width:44ch;
-}
-.btn-pill{
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  align-self:flex-start;
-  padding:12px 24px;
-  background:var(--ink);
-  color:#fff;
-  border-radius:30px;
-  font-family:"Oswald",sans-serif;
-  font-size:.86rem;
-  font-weight:600;
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  text-decoration:none;
-  transition:background .2s, transform .2s;
-}
-.btn-pill:hover{background:var(--red);transform:translateY(-1px)}
-
-/* Hero Right Collage */
-.hero-collage{
-  display:grid;
-  grid-template-columns:1fr 140px;
-  grid-template-rows:280px 110px;
-  gap:0;
-  position:relative;
-  border-radius:12px;
-  overflow:hidden;
-}
-.collage-cow{
-  position:relative;
-  background:#f0ebe0;
-  overflow:hidden;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-.collage-circle{
-  position:absolute;
-  width:290px;
-  height:290px;
-  border-radius:50%;
-  background:#bd2624;
-  left:50%;
-  top:50%;
-  transform:translate(-50%, -50%);
-}
-.collage-cow img{
-  position:relative;
-  z-index:2;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  filter:contrast(1.15) grayscale(0.2);
-}
-.collage-gold{
-  background:var(--gold);
-  padding:24px 16px;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  font-family:"Oswald",sans-serif;
-  color:var(--ink);
-}
-.gold-tags{
-  display:flex;
-  flex-direction:column;
-  gap:6px;
-  font-size:.84rem;
-  font-weight:700;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-}
-.gold-rule{
-  width:32px;
-  height:2px;
-  background:var(--ink);
-  margin:10px 0;
-}
-.gold-sub{
-  font-size:.86rem;
-  font-weight:700;
-  line-height:1.2;
-  letter-spacing:.1em;
-  text-transform:uppercase;
-}
-.collage-black{
-  background:var(--ink);
-}
-.collage-barn{
-  position:relative;
-  overflow:hidden;
-}
-.collage-barn img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  filter:grayscale(1) contrast(1.1);
-}
-
-/* 3. Section Headers */
-.section-tag{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin-bottom:4px;
-}
-.section-tag::before{
-  content:"";
-  display:block;
-  width:6px;
-  height:22px;
-  background:var(--red);
-  border-radius:1px;
-}
-.section-tag.blue::before{background:var(--navy)}
-.section-tag.ochre::before{background:var(--gold)}
-.section-title{
-  margin:0;
-  font-family:"Oswald",sans-serif;
-  font-size:1.32rem;
-  font-weight:700;
-  letter-spacing:.04em;
-  text-transform:uppercase;
-  color:var(--ink);
-}
-.section-sub{
-  margin:0 0 16px;
-  font-family:"Oswald",sans-serif;
-  font-size:.76rem;
-  font-weight:600;
-  letter-spacing:.14em;
-  text-transform:uppercase;
-  color:var(--mut);
-  padding-left:16px;
-}
-
-/* 4. Common Card Styles */
-.card-box{
-  background:var(--bg-card);
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:22px 24px;
-  box-shadow:var(--shadow-sm);
-  position:relative;
-}
-.card-box.blue-tint{
-  background:var(--bg-card-blue);
-  border-color:#c8d9e6;
-}
-
-/* Row Grids */
-.grid-2col-main{
-  display:grid;
-  grid-template-columns:minmax(0, 1fr) 320px;
-  gap:24px;
-  margin-bottom:24px;
-}
-.grid-2col-split{
-  display:grid;
-  grid-template-columns:minmax(0, 1.35fr) minmax(0, 1fr);
-  gap:24px;
-  margin-bottom:24px;
-}
-@media(max-width:980px){
-  .grid-2col-main, .grid-2col-split{
-    grid-template-columns:1fr;
-  }
-}
-
-/* 5. Explore The Cow (Two Cows Side by Side) */
-.cows-compare-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:28px;
-  align-items:end;
-}
-@media(max-width:680px){
-  .cows-compare-grid{grid-template-columns:1fr;gap:36px}
-}
-.cow-column{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-}
-.cow-stage-svg{
-  width:100%;
-  height:auto;
-  max-height:220px;
-  display:block;
-}
-.cow-col-footer{
-  width:100%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-top:14px;
-  padding-top:10px;
-  border-top:1px dashed var(--line);
-}
-.cow-col-info h4{
-  margin:0 0 2px;
-  font-family:"Oswald",sans-serif;
-  font-size:1.1rem;
-  font-weight:700;
-  letter-spacing:.04em;
-  text-transform:uppercase;
-  color:var(--ink);
-}
-.cow-col-info p{
-  margin:0;
-  font-size:.82rem;
-  color:var(--mut);
-}
-.cow-btn-action{
-  width:38px;
-  height:38px;
-  border-radius:50%;
-  border:0;
-  background:var(--red);
-  color:#fff;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:1.1rem;
-  transition:background .2s, transform .2s;
-  flex:none;
-}
-.cow-btn-action.blue{background:var(--navy)}
-.cow-btn-action:hover{transform:scale(1.08)}
-
-/* Cut zones inside cow SVGs */
-.cut-path{
-  cursor:pointer;
-  stroke:#fff;
-  stroke-width:1.6;
-  stroke-linejoin:round;
-  transition:filter .15s, opacity .2s;
-}
-.cut-path:hover{
-  filter:brightness(1.18);
-  stroke-width:2.4;
-}
-.cut-path.on{
-  stroke:#fff;
-  stroke-width:3;
-  filter:brightness(1.25) drop-shadow(0 0 6px rgba(255,255,255,0.9));
-}
-.cut-path.dim{opacity:0.25}
-
-/* Red tab overhang on Explore Card */
-.red-tab-overhang{
-  position:absolute;
-  left:-10px;
-  top:40px;
-  width:10px;
-  height:48px;
-  background:var(--red);
-  border-radius:4px 0 0 4px;
-}
-
-/* 6. Today's Market Card */
-.market-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:12px;
-}
-.market-header h4{
-  margin:0;
-  font-family:"Oswald",sans-serif;
-  font-size:1.15rem;
-  font-weight:700;
-  letter-spacing:.06em;
-  text-transform:uppercase;
-  color:var(--ink);
-}
-.market-header svg{width:26px;height:18px;color:var(--red)}
-.market-body{
-  display:grid;
-  grid-template-columns:1fr 100px;
-  align-items:center;
-  gap:12px;
-  margin-bottom:14px;
-}
-.market-name{
-  font-size:.86rem;
-  color:var(--mut);
-  margin-bottom:2px;
-}
-.market-price{
-  font-family:"Oswald",sans-serif;
-  font-size:1.75rem;
-  font-weight:700;
-  color:var(--ink);
-  line-height:1;
-}
-.market-price span{
-  font-size:.88rem;
-  font-weight:400;
-  color:var(--mut);
-}
-.market-change{
-  font-size:.86rem;
-  font-weight:700;
-  color:var(--red);
-  margin-top:4px;
-}
-.market-steak-img{
-  width:94px;
-  height:76px;
-  object-fit:contain;
-}
-.card-bottom-link{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  font-family:"Oswald",sans-serif;
-  font-size:.82rem;
-  font-weight:700;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  color:var(--red);
-  text-decoration:none;
-  transition:color .15s;
-}
-.card-bottom-link:hover{color:var(--ink)}
-
-/* 7. Explore A Cut Card (Blue) */
-.cut-search-box{
-  display:flex;
-  align-items:center;
-  background:#fff;
-  border-radius:20px;
-  padding:4px 6px 4px 14px;
-  border:1px solid #c2d5e4;
-  margin-bottom:14px;
-}
-.cut-search-box input{
-  flex:1;
-  min-width:0;
-  border:0;
-  background:none;
-  font-size:.82rem;
-  color:var(--ink);
-  outline:none;
-}
-.cut-search-box button{
-  width:28px;
-  height:28px;
-  border-radius:50%;
-  border:0;
-  background:var(--ink);
-  color:#fff;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex:none;
-}
-.cut-chips{
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
-}
-.cut-chip{
-  padding:5px 12px;
-  border-radius:16px;
-  border:1px solid #cad8e4;
-  background:#fff;
-  font-size:.76rem;
-  color:var(--ink);
-  transition:all .15s;
-}
-.cut-chip:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
-
-/* 8. Sankey Flow Visualization */
-#sankey-chart-svg{
-  width:100%;
-  height:260px;
-  display:block;
-  margin-bottom:10px;
-}
-.sankey-node rect{
-  cursor:pointer;
-  transition:filter .15s;
-}
-.sankey-node rect:hover{filter:brightness(1.15)}
-.sankey-node text{
-  font-family:"Oswald",sans-serif;
-  font-size:11.5px;
-  fill:var(--ink);
-  pointer-events:none;
-}
-.sankey-link{
-  fill:none;
-  stroke-opacity:0.42;
-  transition:stroke-opacity .2s;
-}
-.sankey-link:hover{stroke-opacity:0.85}
-
-/* 9. Cuts In Context Scatterplot */
-#scatter-chart-svg{
-  width:100%;
-  height:260px;
-  display:block;
-  margin-bottom:10px;
-}
-
-/* 10. Treemap Visualization */
-#treemap-chart-svg{
-  width:100%;
-  height:240px;
-  display:block;
-  margin-bottom:10px;
-}
-.treemap-node-rect{
-  cursor:pointer;
-  stroke:#fff;
-  stroke-width:1.5px;
-  transition:filter .15s;
-}
-.treemap-node-rect:hover{filter:brightness(1.15)}
-.treemap-label{
-  font-family:"Oswald",sans-serif;
-  font-size:12px;
-  font-weight:600;
-  fill:#fff;
-  pointer-events:none;
-}
-
-/* 11. Editorial Quote Card */
-.quote-card{
-  background:var(--gold-warm);
-  border-radius:10px;
-  padding:24px 26px 0;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  position:relative;
-  overflow:hidden;
-}
-.quote-mark{
-  font-family:"Playfair Display",serif;
-  font-size:4rem;
-  line-height:0.8;
-  color:var(--red);
-  margin-bottom:8px;
-}
-.quote-text{
-  font-family:"Playfair Display",serif;
-  font-size:1.6rem;
-  font-weight:700;
-  line-height:1.2;
-  color:var(--ink);
-  margin:0 0 14px;
-}
-.quote-rule{
-  width:40px;
-  height:3px;
-  background:var(--red);
-  margin-bottom:18px;
-}
-.quote-graphic-bottom{
-  position:relative;
-  margin:0 -26px;
-  height:130px;
-  overflow:hidden;
-}
-.quote-graphic-bottom img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  border-radius:50% 50% 0 0 / 25% 25% 0 0;
-  filter:grayscale(1) contrast(1.1);
-}
-
-/* 12. Popular Cuts Row */
-.popular-cuts-grid{
-  display:grid;
-  grid-template-columns:repeat(6, 1fr);
-  gap:14px;
-}
-@media(max-width:1100px){
-  .popular-cuts-grid{grid-template-columns:repeat(3, 1fr)}
-}
-@media(max-width:640px){
-  .popular-cuts-grid{grid-template-columns:repeat(2, 1fr)}
-}
-.cut-card{
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:8px;
-  padding:12px 10px;
-  text-align:left;
-  cursor:pointer;
-  transition:transform .18s, box-shadow .18s, border-color .18s;
-}
-.cut-card:hover{
-  transform:translateY(-2px);
-  box-shadow:var(--shadow-md);
-  border-color:var(--red);
-}
-.cut-card img{
-  width:100%;
-  height:72px;
-  object-fit:contain;
-  margin-bottom:8px;
-}
-.cut-card-name{
-  font-family:"Oswald",sans-serif;
-  font-size:.88rem;
-  font-weight:700;
-  color:var(--ink);
-  margin-bottom:2px;
-}
-.cut-card-price{
-  font-size:.82rem;
-  color:var(--mut);
-}
-
-/* 13. Better Data Brand Card */
-.brand-callout-card{
-  background:var(--red-deep);
-  color:#fff;
-  border-radius:10px;
-  padding:24px 22px;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-}
-.brand-cow-icon{
-  width:64px;
-  height:44px;
-  margin-bottom:14px;
-}
-.brand-cow-icon path{
-  stroke:#fff;
-  stroke-width:2.2;
-  fill:none;
-}
-.brand-callout-title{
-  font-family:"Oswald",sans-serif;
-  font-size:1.15rem;
-  font-weight:700;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  line-height:1.25;
-  margin:0 0 18px;
-}
-.btn-about{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  padding:10px 18px;
-  background:var(--ink);
-  color:#fff;
-  border-radius:24px;
-  font-family:"Oswald",sans-serif;
-  font-size:.8rem;
-  font-weight:600;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  text-decoration:none;
-  align-self:flex-start;
-  transition:background .2s;
-}
-.btn-about:hover{background:#000}
-
-/* 14. Floating Tooltip & Modal Inspector */
-#d3-floating-tooltip{
-  position:fixed;
-  z-index:1000;
-  pointer-events:none;
-  width:max-content;
-  max-width:min(360px, calc(100vw - 24px));
-  padding:16px 18px;
-  background:rgba(32,33,30,0.97);
-  color:#fff;
-  border:1px solid rgba(255,255,255,0.16);
-  border-radius:10px;
-  font-size:.82rem;
-  line-height:1.5;
-  overflow-wrap:anywhere;
-  box-shadow:0 8px 24px rgba(0,0,0,0.3);
-  backdrop-filter:blur(6px);
-  opacity:0;
-  transition:opacity .15s;
-}
-#d3-floating-tooltip .tooltip-title{font:600 16px/1.3 'Space Grotesk',sans-serif}
-#d3-floating-tooltip .tooltip-description{margin-top:5px;color:#e1e2da;font-size:12px}
-#d3-floating-tooltip .tooltip-prices{display:grid;gap:12px;margin-top:14px}
-#d3-floating-tooltip .tooltip-price-row+.tooltip-price-row{border-top:1px solid #55574f;padding-top:12px}
-#d3-floating-tooltip .tooltip-price-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 16px}
-#d3-floating-tooltip .tooltip-market{font-weight:600}
-#d3-floating-tooltip .tooltip-price{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
-#d3-floating-tooltip .tooltip-unit{font-size:11px;font-weight:400;color:#d4d6cd;white-space:nowrap}
-#d3-floating-tooltip .tooltip-note{margin:5px 0 0;color:#d4d6cd;font-size:11px;line-height:1.5}
-#d3-floating-tooltip .tooltip-date{display:block;margin-top:3px;color:#d4d6cd;font-size:11px}
-
-/* Cut Inspector Modal */
-.modal-overlay{
-  position:fixed;
-  inset:0;
-  z-index:2000;
-  background:rgba(20,18,16,0.65);
-  backdrop-filter:blur(4px);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-  opacity:0;
-  pointer-events:none;
-  transition:opacity .25s ease;
-}
-.modal-overlay.open{
-  opacity:1;
-  pointer-events:auto;
-}
-.modal-card{
-  background:var(--bg-card);
-  border:1px solid var(--line-dark);
-  border-radius:14px;
-  max-width:680px;
-  width:100%;
-  max-height:90vh;
-  overflow-y:auto;
-  padding:28px 32px;
-  box-shadow:0 18px 48px rgba(0,0,0,0.25);
-  position:relative;
-}
-.modal-close-btn{
-  position:absolute;
-  right:20px;
-  top:20px;
-  border:0;
-  background:none;
-  font-size:1.4rem;
-  color:var(--mut);
-  cursor:pointer;
-}
-.market-sub{font-size:.78rem;color:var(--mut);margin:-4px 0 10px}
-.cut-card-price .na{color:var(--mut-light);font-size:.8em}
-.evidence-label{display:inline-block;font-size:11px;font-weight:600;line-height:1.5;border:1px solid var(--line-dark);padding:3px 7px;margin:0 0 8px;color:var(--ink)}
-.price-state{display:inline-block;font-size:11px;font-weight:600;line-height:1.5;padding:2px 6px;border:1px solid var(--line-dark);margin:3px 0}
-[data-price-state="retained"] .price-state{border-style:dashed}
-[data-price-state="missing"],[data-price-state="withheld"]{border-left:3px solid var(--mut);padding-left:8px}
-.coverage-summary{white-space:pre-line;font-size:12px;line-height:1.7;margin:8px 0}
-.legend.price-legend{flex-wrap:wrap;gap:8px 16px}
-.cut-card .cut-card-price{font-size:12px}
-.data-note{font-size:.76rem;line-height:1.5;color:var(--mut);margin:-24px 0 40px;max-width:900px}
-.chart-empty{display:flex;align-items:center;justify-content:center;height:240px;color:var(--mut);font-size:.9rem;text-align:center}
-.legend{display:flex;gap:16px;font-family:'Oswald',sans-serif;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:-4px 0 4px}
-.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
-</style>
 <link rel="stylesheet" href="assets/bauhaus.css">
+<link rel="stylesheet" href="assets/animals.css">
+<link rel="stylesheet" href="assets/atlas-brand.css">
 <script src="assets/i18n.js"></script>
 <script src="assets/manual-prices.js"></script>
 <script src="assets/reference-tools.js"></script>
 <script src="assets/snapshot-summary.js"></script>
 </head>
 <body>
-<a class="skip-link" href="#explore" data-i18n>Skip to the cut explorer</a>
+<a class="skip-link" href="#quick-cut-input" data-i18n>Skip to the cut explorer</a>
 
-<!-- Header Navigation -->
 <header class="site-header">
-  <div class="nav-wrap">
-    <a class="brand" href="#explore">
-      <svg viewBox="40 130 830 425" aria-hidden="true">
-        <path d="M 40,268 C 36,254 40,240 56,226 C 76,208 100,186 126,168 C 138,158 146,150 156,154 C 164,158 166,168 168,174 C 178,164 192,148 214,140 C 245,136 290,136 335,136 C 430,136 520,136 610,136 C 680,136 735,138 780,142 C 812,146 836,155 848,168 C 858,182 862,212 862,250 C 862,295 856,342 850,382 C 844,408 846,432 844,455 C 841,482 838,512 836,538 L 778,538 C 782,510 785,478 784,446 C 782,420 766,402 746,386 C 726,395 706,400 682,402 C 612,408 532,408 462,405 C 432,402 414,398 402,392 L 398,432 C 399,466 397,506 398,538 L 346,538 C 347,506 346,466 344,432 C 338,404 326,386 312,366 C 286,375 260,368 240,354 C 216,338 186,318 160,302 C 130,284 98,272 74,272 C 55,272 44,274 40,268 Z" fill="#141414"/>
-      </svg>
-      <span data-i18n>The Cow, Two Ways</span>
+  <div class="nav-wrap atlas-nav">
+    <a class="brand" href="#hero">
+      <picture>
+        <source media="(max-width: 480px)" srcset="assets/beef-chart-mark.svg">
+        <img class="brand-logo" src="assets/beef-chart-horizontal.svg" alt="" width="342" height="64">
+      </picture>
+      <span class="brand-name" lang="en">Beef Chart</span>
+      <span class="brand-descriptor" data-i18n>Meat Cut Atlas</span>
     </a>
-    <nav class="nav-links">
-      <a href="#explore" data-i18n>Explore</a>
-      <a href="#data-scatter" data-i18n>Compare</a>
-      <a href="#data-sankey" data-i18n>Data</a>
-      <a href="#data-scatter" data-i18n>Insights</a>
-      <a href="#about" data-i18n>About</a>
+    <nav class="species-links" aria-label="Animal guides" data-i18n-aria-label="Animal guides">
+      <a href="#hero" data-species="beef" aria-current="page"><img class="species-glyph" src="assets/beef-chart-beef.svg" alt="" width="24" height="24"><span lang="es-AR">La Vaca</span></a>
+      <a href="animals.html?animal=pork" data-species="pork"><img class="species-glyph" src="assets/beef-chart-pork.svg" alt="" width="24" height="24"><span lang="es-AR">El Cerdo</span></a>
+      <a href="animals.html?animal=duck" data-species="duck"><img class="species-glyph" src="assets/beef-chart-duck.svg" alt="" width="24" height="24"><span lang="es-AR">El Pato</span></a>
+      <a href="animals.html?animal=chicken" data-species="chicken"><img class="species-glyph" src="assets/beef-chart-chicken.svg" alt="" width="24" height="24"><span lang="es-AR">El Pollo</span></a>
+      <a href="animals.html?animal=lamb" data-species="lamb"><img class="species-glyph" src="assets/beef-chart-lamb.svg" alt="" width="24" height="24"><span lang="es-AR">El Cordero</span></a>
     </nav>
-    <div class="nav-search">
-      <input id="nav-search-input" type="search" placeholder="Search cuts or terms..." aria-label="Search cuts or terms" data-i18n-aria-label="Search cuts or terms" data-i18n-placeholder="Search cuts or terms...">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>
+    <div class="atlas-actions">
+      <a class="atlas-tools-link" href="compare.html" data-species="compare"><img class="species-glyph" src="assets/beef-chart-compare.svg" alt="" width="24" height="24"><span data-i18n>Price tools</span></a>
+      <div class="language-toggle" role="group" aria-label="Language" data-i18n-aria-label="Language">
+        <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+        <button type="button" data-language="es-AR" lang="es-AR" aria-label="Castellano porteño" aria-pressed="false">ES</button>
+      </div>
     </div>
-  </div>
-  <div class="language-bar">
-    <span class="language-caption" data-i18n>Language</span>
-    <div class="language-toggle" role="group" aria-label="Language" data-i18n-aria-label="Language">
-      <button type="button" data-language="en" lang="en" aria-pressed="true">English</button>
-      <button type="button" data-language="es-AR" lang="es-AR" aria-pressed="false">Castellano porteño</button>
-    </div>
+    <nav class="nav-links" aria-label="Atlas" data-i18n-aria-label="Atlas">
+      <a href="#explore" data-i18n>Maps</a>
+      <a href="#data-scatter" data-i18n>Compare</a>
+      <a href="#popular-cuts" data-i18n>Cuts</a>
+      <a href="#data-sankey" data-i18n>Anatomy</a>
+      <a href="#about" data-i18n>Sources</a>
+    </nav>
   </div>
 </header>
 
 <main class="wrap">
   <section class="hero" id="hero" aria-labelledby="hero-heading">
-    <div class="hero-meta"><span data-i18n>An atlas of beef</span><span data-i18n>From the whole animal to your table</span><span data-i18n>US ↔ Argentina</span></div>
-    <div class="hero-grid">
-      <div class="hero-content">
-        <p class="hero-kicker" data-i18n>One animal. A world of difference.</p>
-        <h1 class="hero-title" id="hero-heading" data-i18n>The cow.<br><span class="accent-two">Two ways.</span></h1>
-        <div class="hero-bottom"><p class="hero-desc" data-i18n>Every cut tells a story.<br>Explore the anatomy, follow the value, and see beef from a different perspective.</p>
-        <a class="hero-go" href="#explore" aria-label="Explore the cuts" data-i18n-aria-label="Explore the cuts">↘</a></div>
-      </div>
-      <div class="hero-art">
-        <div class="art-stripes" aria-hidden="true"></div>
-        <div class="cow-disc"><img src="assets/hero_cow.webp" alt="Halftone portrait of a horned, white-faced cow" fetchpriority="high" data-i18n-alt="Halftone portrait of a horned, white-faced cow"></div>
-        <span class="art-caption" data-i18n>Fig. 01 / Editorial illustration</span>
-        <span class="art-plus" aria-hidden="true">+</span>
-        <div class="art-square" aria-hidden="true"><span>↗</span></div>
+    <div class="hero-content">
+      <p class="eyebrow" data-i18n>Argentina ↔ United States</p>
+      <h1 class="hero-title" id="hero-heading" data-i18n>The cow.<br><span class="accent-two">Two ways.</span></h1>
+      <p class="hero-desc" data-i18n>Tell me what you're making. I'll show you where the cut comes from, what to ask for in Argentina or the U.S., and how I'd cook it. The prices we've saved are right there with it.</p>
+      <p id="local-price-help" class="reference-note" hidden>
+        <span data-i18n>Prices load through the local server.</span>
+        <a id="local-price-link" href="http://127.0.0.1:8792/" data-i18n>Open Beef Chart with prices</a>
+      </p>
+
+      <div class="cut-lookup">
+        <label class="cut-search-label" for="quick-cut-input" data-i18n>Search cuts or terms</label>
+        <form class="cut-search-box" id="cut-search" role="search" aria-label="Explore a cut" data-i18n-aria-label="Explore a cut">
+          <img class="cut-search-glyph" src="assets/beef-chart-search.svg" alt="" width="21" height="21">
+          <input id="quick-cut-input" type="search" placeholder="Ribeye or entraña" data-i18n-placeholder="Ribeye or entraña" autocomplete="off" aria-controls="cut-results">
+          <button type="submit" data-i18n>Search</button>
+        </form>
+        <p id="search-status" class="reference-note" role="status"></p>
+        <div id="cut-results"></div>
+        <div class="cut-suggestions">
+          <span data-i18n>Try a cut</span>
+          <div class="cut-chips">
+            <button type="button" class="cut-chip" data-cut="bife-ancho" data-i18n>Ribeye</button>
+            <button type="button" class="cut-chip" data-cut="pecho" data-i18n>Brisket</button>
+            <button type="button" class="cut-chip" data-cut="lomo" data-i18n>Tenderloin</button>
+          </div>
+        </div>
+        <button id="resume-cut" class="directory-cut resume-cut" type="button" hidden></button>
+        <p id="cut-link-status" class="reference-note" role="status"></p>
       </div>
     </div>
-    <div class="hero-index"><a href="#explore" data-i18n><span>01 / Anatomy</span>Meet the cuts <b>↗</b></a><a href="#data-sankey" data-i18n><span>02 / Connection</span>Follow the animal <b>↗</b></a><a href="#data-scatter" data-i18n><span>03 / Perspective</span>Compare the markets <b>↗</b></a></div>
+    <figure class="hero-art">
+      <img src="assets/hero_cow.webp" alt="Halftone portrait of a horned, white-faced cow" width="1024" height="1024" fetchpriority="high" data-i18n-alt="Halftone portrait of a horned, white-faced cow">
+      <figcaption data-i18n>Editorial illustration</figcaption>
+    </figure>
   </section>
-  <div class="chapter-heading"><span class="eyebrow" data-i18n>The whole picture</span><h2 data-i18n>Start with the animal.</h2><p data-i18n>Two ways to divide it.<br>A better way to understand it.</p></div>
 
-  <!-- 2. ROW 1: EXPLORE THE COW + SIDEBAR -->
-  <div class="grid-2col-main" id="explore">
-    <!-- Left: Explore The Cow Card -->
-    <div class="card-box">
-      <div class="red-tab-overhang"></div>
-      <div class="section-tag">
-        <h3 class="section-title" data-i18n>One cow. Two maps.</h3>
+  <section class="atlas" id="explore" aria-labelledby="explore-heading">
+    <div class="atlas-heading">
+      <div>
+        <p class="eyebrow" data-i18n>Anatomical illustration</p>
+        <h2 class="section-title" id="explore-heading" data-i18n>One cow. Two maps.</h2>
       </div>
-      <p class="section-sub" data-i18n>Select a cut to explore its character</p>
-
-      <p class="evidence-label" data-i18n>Anatomical illustration</p>
-      <p class="reference-note" data-i18n>Schematic regions, not cutting specifications. Translated names and price pairs require preparation and source qualifications. Hatching marks lomo, entraña and peceto as layered references.</p>
-      <details class="reference-directory"><summary data-i18n>Browse all cuts and U.S. primals</summary><div id="cut-directory"></div><div id="primal-directory"></div></details>
-      <p id="coverage-summary" class="coverage-summary" role="status"></p>
-      <p id="manual-price-status" class="reference-note" role="status"></p>
-      <details class="chart-data" id="cut-coverage"><summary data-i18n>See price coverage for all 24 cuts</summary><p class="reference-note" data-i18n>Coverage counts connected observations, not equivalent purchase specifications. Retained references keep their original dates. Missing prices are never substituted.</p><div id="coverage-table"></div></details>
-      <div class="cows-compare-grid">
-        <!-- Argentine Cuts Cow -->
-        <div class="cow-column">
-          <div class="cow-map-kicker"><span>01 / Argentina</span><span data-i18n>20 cuts</span></div>
-          <svg class="cow-stage-svg" id="retail-cow-svg" viewBox="15 100 885 465" aria-label="Schematic Argentine cut map" data-i18n-aria-label="Schematic Argentine cut map"></svg>
-          <p class="cow-map-readout" id="retail-map-label" aria-hidden="true" data-i18n>Explore the Argentine cuts</p>
-          <div class="cow-col-footer">
-            <div class="cow-col-info">
-              <h4 data-i18n>Argentine Cuts</h4>
-              <p data-i18n>What you buy at the counter.</p>
-            </div>
-            <button class="cow-btn-action" id="btn-retail-cow" title="Inspect Argentine Cuts" data-i18n-title="Inspect Argentine Cuts">→</button>
-          </div>
-        </div>
-
-        <!-- U.S. Primals Cow -->
-        <div class="cow-column">
-          <div class="cow-map-kicker"><span data-i18n>02 / United States</span><span data-i18n>9 regions</span></div>
-          <svg class="cow-stage-svg" id="wholesale-cow-svg" viewBox="15 100 885 465" aria-label="Schematic U.S. primal map" data-i18n-aria-label="Schematic U.S. primal map"></svg>
-          <p class="cow-map-readout" id="wholesale-map-label" aria-hidden="true" data-i18n>Explore the U.S. regions</p>
-          <div class="cow-col-footer">
-            <div class="cow-col-info">
-              <h4 data-i18n>U.S. Primals</h4>
-              <p data-i18n>How the industry sees it.</p>
-            </div>
-            <button class="cow-btn-action blue" id="btn-wholesale-cow" title="Inspect U.S. Primals" data-i18n-title="Inspect U.S. Primals">→</button>
-          </div>
-        </div>
-      </div>
+      <p class="reference-note" data-i18n>Pick a cut and I'll show you what it's called, how I'd cook it, and what prices we have. Watch where the other map lights up to see where the cuts overlap.</p>
     </div>
 
-    <!-- Right: Sidebar Stacked Cards -->
-    <div style="display:flex;flex-direction:column;gap:24px">
-      <!-- Card A: Today's Market -->
-      <div class="card-box">
-        <div class="market-header">
-          <h4 data-i18n>Stored Market Snapshot</h4>
-          <svg aria-hidden="true" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="1 13 8 7 14 11 23 2"/>
-          </svg>
+    <details class="reference-directory">
+      <summary data-i18n>Browse all cuts and U.S. primals</summary>
+      <div class="directory-groups">
+        <div><h3 data-i18n>Argentine Cuts</h3><div id="cut-directory"></div></div>
+        <div><h3 data-i18n>U.S. Primals</h3><div id="primal-directory"></div></div>
+      </div>
+    </details>
+
+    <div class="cows-compare-grid">
+      <article class="cow-column" aria-labelledby="ar-map-title">
+        <div class="cow-map-head">
+          <div>
+            <p class="eyebrow">Argentina</p>
+            <h3 id="ar-map-title" data-i18n>Argentine Cuts</h3>
+          </div>
+          <span class="cow-count" data-i18n>20 cuts</span>
         </div>
-        <p class="evidence-label" data-i18n>Sourced observations · stored</p>
-        <p id="snapshot-summary" class="reference-note snapshot-summary" role="status"></p>
+        <svg class="cow-stage-svg" id="retail-cow-svg" viewBox="15 100 885 465" aria-label="Schematic Argentine cut map" data-i18n-aria-label="Schematic Argentine cut map"></svg>
+        <div class="cow-col-footer">
+          <p class="cow-map-readout" id="retail-map-label" aria-hidden="true" data-i18n>Explore the Argentine cuts</p>
+          <button class="cow-btn-action" id="btn-retail-cow" type="button" data-i18n>Browse cuts</button>
+        </div>
+      </article>
+      <article class="cow-column cow-column-us" aria-labelledby="us-map-title">
+        <div class="cow-map-head">
+          <div>
+            <p class="eyebrow" data-i18n>United States</p>
+            <h3 id="us-map-title" data-i18n>U.S. Primals</h3>
+          </div>
+          <span class="cow-count" data-i18n>9 regions</span>
+        </div>
+        <svg class="cow-stage-svg" id="wholesale-cow-svg" viewBox="15 100 885 465" aria-label="Schematic U.S. primal map" data-i18n-aria-label="Schematic U.S. primal map"></svg>
+        <div class="cow-col-footer">
+          <p class="cow-map-readout" id="wholesale-map-label" aria-hidden="true" data-i18n>Explore the U.S. regions</p>
+          <button class="cow-btn-action blue" id="btn-wholesale-cow" type="button" data-i18n>Browse regions</button>
+        </div>
+      </article>
+    </div>
+    <p class="reference-note atlas-note" data-i18n>Hatching marks lomo, entraña and peceto as layered cuts.</p>
+  </section>
+
+  <section class="atlas-section" id="data-scatter" aria-labelledby="prices-heading">
+    <div class="atlas-section-heading">
+      <h2 id="prices-heading" data-i18n>Compare retail prices</h2>
+      <p data-i18n>US dollars per pound</p>
+    </div>
+
+    <div class="market-layout">
+      <div class="price-chart-panel">
+        <div class="legend price-legend">
+          <span><i style="background:var(--navy)" aria-hidden="true"></i>Argentina</span>
+          <span><i style="background:var(--red)" aria-hidden="true"></i><span data-i18n>United States</span></span>
+          <span data-i18n>○ / * Retained reference</span>
+          <span data-i18n>† Manual quote</span>
+          <span data-i18n>≈ Estimate</span>
+        </div>
+        <svg id="scatter-chart-svg" aria-hidden="true"></svg>
+      </div>
+
+      <aside class="market-snapshot" aria-labelledby="snapshot-heading">
+        <div class="market-header">
+          <h3 class="atlas-panel-title" id="snapshot-heading" data-i18n>Stored Market Snapshot</h3>
+        </div>
         <div class="market-body">
           <div>
             <div class="market-name" data-i18n>Ground beef, US retail</div>
-            <div class="market-price" id="market-price">— <span>/ lb</span></div>
+            <div class="market-price" id="market-price">—</div>
             <div class="market-change" id="market-change"></div>
           </div>
-          <img class="market-steak-img" src="assets/cut_chuck.webp" alt="">
+          <img class="market-steak-img" src="assets/cut_chuck.webp" alt="" loading="lazy" decoding="async">
         </div>
-        <div class="market-sub" id="market-sub"></div>
-        <p class="reference-note" data-i18n>Steak image: illustration.</p>
-        <a class="card-bottom-link" href="#data-scatter" data-i18n>View Market Data →</a>
-      </div>
-
-      <!-- Card B: Explore A Cut (Light Blue Card) -->
-      <div class="card-box blue-tint">
-        <div class="section-tag blue" style="margin-bottom:12px">
-          <h4 style="margin:0;font-family:'Oswald',sans-serif;font-size:1.15rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase" data-i18n>
-            Explore A Cut
-          </h4>
-        </div>
-        <div class="cut-search-box">
-          <input id="quick-cut-input" type="search" placeholder="e.g. Ribeye, Brisket, Chuck..." aria-label="Explore a cut" data-i18n-aria-label="Explore a cut" data-i18n-placeholder="e.g. Ribeye, Brisket, Chuck...">
-          <button id="quick-cut-btn" aria-label="Search cut" data-i18n-aria-label="Search cut">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg>
-          </button>
-        </div>
-        <p id="search-status" role="status"></p><div id="cut-results"></div>
-        <button id="resume-cut" class="directory-cut resume-cut" type="button" hidden></button>
-        <p id="cut-link-status" class="reference-note" role="status"></p>
-        <div class="cut-chips">
-          <button class="cut-chip" data-cut="bife-ancho" data-i18n>Ribeye</button>
-          <button class="cut-chip" data-cut="pecho" data-i18n>Brisket</button>
-          <button class="cut-chip" data-cut="lomo" data-i18n>Tenderloin</button>
-          <button class="cut-chip" data-cut="aguja" data-i18n>Chuck</button>
-          <button class="cut-chip" data-cut="cuadril" data-i18n>Sirloin</button>
-          <button class="cut-chip" data-cut="costillar" data-i18n>Short Rib</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 3. ROW 2: FROM ANIMAL TO TABLE + CUTS IN CONTEXT -->
-  <div class="chapter-heading"><span class="eyebrow" data-i18n>Beyond the butcher’s counter</span><h2 data-i18n>Follow the bigger story.</h2><p data-i18n>Where it comes from.<br>What it becomes. What it’s worth.</p></div>
-  <div class="grid-2col-split" id="data-sankey">
-    <!-- Left Card: From Animal To Table (D3 Sankey) -->
-    <div class="card-box">
-      <div class="section-tag blue">
-        <h3 class="section-title" data-i18n>From Animal To Table</h3>
-      </div>
-      <p class="evidence-label" data-i18n>Illustrative model · fixed inputs</p>
-      <p class="section-sub" data-i18n>Illustrative allocation of 100 teaching units · not measured carcass yield</p>
-
-      <svg id="sankey-chart-svg" aria-hidden="true"></svg><details class="chart-data" id="flow-data"><summary data-i18n>Read the flow as a table</summary><div id="flow-table"></div></details>
-
-      <a class="card-bottom-link" href="#flow-data" data-i18n>Explore The Flow →</a>
+        <p class="market-sub" id="market-sub"></p>
+        <p id="manual-price-status" class="reference-note" role="status"></p>
+      </aside>
     </div>
 
-    <!-- Right Card: Cuts In Context (D3 Scatterplot) -->
-    <div class="card-box" id="data-scatter">
-      <div class="section-tag ochre">
-        <h3 class="section-title" data-i18n>Cuts In Context</h3>
-      </div>
-      <p class="evidence-label" data-i18n>Sourced observations · stored</p>
-      <p class="section-sub" data-i18n>Stored retail context in USD/lb · sources, dates, and product specifications differ</p>
-
-      <div class="legend price-legend"><span><i style="background:var(--navy)"></i>Argentina</span><span><i style="background:var(--red)"></i><span data-i18n>United States</span></span><span data-i18n>○ / * Retained reference</span><span data-i18n>† Manual quote</span></div>
-      <p class="reference-note" data-i18n>Only connected USD/lb observations are plotted. Hollow dots and * mark retained references; dashed lines include a retained price. Native-only, withheld and missing prices appear in the coverage table.</p>
-      <a href="#cut-coverage" data-i18n>Check coverage and missing prices →</a>
-      <svg id="scatter-chart-svg" aria-hidden="true"></svg><details class="chart-data" id="price-data"><summary data-i18n>Read every price and qualification</summary><div id="price-table"></div></details>
-
-      <a class="card-bottom-link" href="#price-data" data-i18n>See The Data →</a>
+    <div class="price-disclosures">
+      <details class="chart-data" id="price-data">
+        <summary data-i18n>Price table</summary>
+        <p id="snapshot-summary" class="reference-note snapshot-summary" role="status"></p>
+        <div id="price-table"></div>
+      </details>
+      <details class="chart-data" id="cut-coverage">
+        <summary data-i18n>See price coverage for all 24 cuts</summary>
+        <p id="coverage-summary" class="coverage-summary" role="status"></p>
+        <div id="coverage-table"></div>
+      </details>
     </div>
-  </div>
-
-  <!-- 4. ROW 3: WHERE VALUE LIVES + EDITORIAL QUOTE -->
-  <div class="grid-2col-split">
-    <!-- Left Card: Where Value Lives (D3 Treemap) -->
-    <div class="card-box">
-      <div class="section-tag blue">
-        <h3 class="section-title" data-i18n>Where Value Lives</h3>
-      </div>
-      <p class="evidence-label" data-i18n>Illustrative model · fixed inputs</p>
-      <p class="section-sub" data-i18n>Fixed illustrative retail-value shares · not weight, yield, or current valuation</p>
-
-      <p class="reference-note" data-i18n>This illustration does not use the stored cut prices.</p>
-      <svg id="treemap-chart-svg" aria-hidden="true"></svg><details class="chart-data" id="value-data"><summary data-i18n>Read the illustrative value shares</summary><div id="value-table"></div></details>
-
-      <a class="card-bottom-link" id="read-value-shares" href="#value-data" data-i18n>Read Value Shares →</a>
-    </div>
-
-    <!-- Right Card: Editorial Quote Card -->
-    <div class="quote-card">
-      <div>
-        <div class="quote-mark">“</div>
-        <h3 class="quote-text" data-i18n>
-          Same cow.<br>
-          Different stories.<br>
-          More understanding.
-        </h3>
-        <p class="evidence-label" data-i18n>Editorial illustration</p>
-        <div class="quote-rule"></div>
-      </div>
-      <div class="quote-graphic-bottom">
-        <img src="assets/pasture_fence.webp" alt="Halftone pasture scene with a fence leading toward distant farm buildings" data-i18n-alt="Halftone pasture scene with a fence leading toward distant farm buildings">
-      </div>
-    </div>
-  </div>
-
-  <!-- 5. ROW 4: POPULAR CUTS CAROUSEL + BETTER DATA CALLOUT -->
-  <div class="grid-2col-main" id="popular-cuts" style="margin-bottom:48px">
-    <!-- Left: Popular Cuts Carousel -->
-    <div class="card-box">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
-        <div class="section-tag blue">
-          <h3 class="section-title" data-i18n>Popular Cuts</h3>
-        </div>
-        <div style="display:flex;gap:6px">
-          <button style="width:28px;height:28px;border-radius:50%;border:1px solid var(--line-dark);background:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem" aria-label="Inspect previous cut" id="btn-prev-cut" data-i18n-aria-label="Inspect previous cut">‹</button>
-          <button style="width:28px;height:28px;border-radius:50%;border:1px solid var(--line-dark);background:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem" aria-label="Inspect next cut" id="btn-next-cut" data-i18n-aria-label="Inspect next cut">›</button>
-        </div>
-      </div>
-      <p class="evidence-label" data-i18n>Sourced observations · stored</p>
-      <p class="section-sub" data-i18n>Featured cuts · retail price per lb</p>
-      <p class="reference-note" data-i18n>Cut images are illustrations, not photographs of the surveyed products. Prices retain their source, date and status.</p>
-
-      <div class="popular-cuts-grid" id="popular-cuts-container">
-        <!-- 6 Popular Cut Cards -->
-        <div class="cut-card" role="button" tabindex="0" data-cut="bife-ancho">
-          <img src="assets/cut_ribeye.webp" alt="Ribeye" data-i18n-alt="Ribeye">
-          <div class="cut-card-name" data-i18n>Ribeye</div>
-          <div class="cut-card-price" data-us="ribeye_bnls" data-ar="bife_ancho"></div>
-        </div>
-        <div class="cut-card" role="button" tabindex="0" data-cut="lomo">
-          <img src="assets/cut_tenderloin.webp" alt="Tenderloin" data-i18n-alt="Tenderloin">
-          <div class="cut-card-name" data-i18n>Tenderloin</div>
-          <div class="cut-card-price" data-us="tenderloin" data-ar="lomo"></div>
-        </div>
-        <div class="cut-card" role="button" tabindex="0" data-cut="bife-angosto">
-          <img src="assets/cut_nystrip.webp" alt="New York Strip" data-i18n-alt="New York Strip">
-          <div class="cut-card-name" data-i18n>New York Strip</div>
-          <div class="cut-card-price" data-us="strip_bnls" data-ar="bife_angosto"></div>
-        </div>
-        <div class="cut-card" role="button" tabindex="0" data-cut="aguja">
-          <img src="assets/cut_chuck.webp" alt="Chuck Roast" data-i18n-alt="Chuck Roast">
-          <div class="cut-card-name" data-i18n>Chuck Roast</div>
-          <div class="cut-card-price" data-us="chuck_roast" data-ar="aguja"></div>
-        </div>
-        <div class="cut-card" role="button" tabindex="0" data-cut="pecho">
-          <img src="assets/cut_brisket.webp" alt="Brisket" data-i18n-alt="Brisket">
-          <div class="cut-card-name" data-i18n>Brisket</div>
-          <div class="cut-card-price" data-ar="pecho" data-us="brisket_whole"></div>
-        </div>
-        <div class="cut-card" role="button" tabindex="0" data-cut="cuadril">
-          <img src="assets/cut_sirloin.webp" alt="Sirloin" data-i18n-alt="Sirloin">
-          <div class="cut-card-name" data-i18n>Sirloin</div>
-          <div class="cut-card-price" data-us="sirloin_steak" data-ar="cuadril"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Right: Better Data Callout Card -->
-    <div class="brand-callout-card" id="about">
-      <svg class="brand-cow-icon" viewBox="40 130 830 425">
-        <path d="M 40,268 C 36,254 40,240 56,226 C 76,208 100,186 126,168 C 138,158 146,150 156,154 C 164,158 166,168 168,174 C 178,164 192,148 214,140 C 245,136 290,136 335,136 C 430,136 520,136 610,136 C 680,136 735,138 780,142 C 812,146 836,155 848,168 C 858,182 862,212 862,250 C 862,295 856,342 850,382 C 844,408 846,432 844,455 C 841,482 838,512 836,538 L 778,538 C 782,510 785,478 784,446 C 782,420 766,402 746,386 C 726,395 706,400 682,402 C 612,408 532,408 462,405 C 432,402 414,398 402,392 L 398,432 C 399,466 397,506 398,538 L 346,538 C 347,506 346,466 344,432 C 338,404 326,386 312,366 C 286,375 260,368 240,354 C 216,338 186,318 160,302 C 130,284 98,272 74,272 C 55,272 44,274 40,268 Z"/>
-      </svg>
-      <div>
-        <h4 class="brand-callout-title" data-i18n>Better data.<br>A richer story.</h4>
-        <a class="btn-about" href="#explore" data-i18n>Back to the explorer &nbsp;↗</a>
-      </div>
-    </div>
-  </div>
-
-  <section class="card-box extra-cuts" aria-labelledby="extra-heading">
-    <h2 id="extra-heading" class="section-title" data-i18n>Beyond the usual cuts</h2>
-    <p class="reference-note" data-i18n>Cut images are illustrations, not photographs of the surveyed products. Prices retain their source, date and status.</p>
-    <p data-i18n>Bone-in steak, sweetbreads, kidney, and tongue. Argentine retail listings; US prices are not yet connected.</p>
-    <div class="extra-price-grid">
-      <button class="extra-cut" data-cut="bife-costilla"><img src="assets/cut_bife_costilla.webp" alt="Bife de costilla" class="extra-cut-img"><b>Bife de costilla</b><span data-i18n>Bone-in steak</span><span class="cut-card-price" data-ar="bife_costilla" data-i18n>Not available</span></button>
-      <button class="extra-cut" data-cut="molleja"><img src="assets/cut_molleja.webp" alt="Mollejas" class="extra-cut-img"><b>Mollejas</b><span data-i18n>Sweetbreads · gland unverified</span><span class="cut-card-price" data-ar="molleja" data-i18n>Not available</span></button>
-      <button class="extra-cut" data-cut="rinon"><img src="assets/cut_rinon.webp" alt="Riñón" class="extra-cut-img"><b>Riñón</b><span data-i18n>Beef kidney</span><span class="cut-card-price" data-ar="rinon" data-i18n>Not available</span></button>
-      <button class="extra-cut" data-cut="lengua"><img src="assets/cut_lengua.webp" alt="Lengua" class="extra-cut-img"><b>Lengua</b><span data-i18n>Beef tongue</span><span class="cut-card-price" data-ar="lengua" data-i18n>Not available</span></button>
-    </div>
-    <p class="extra-price-note" data-i18n>Stored catalog references in USD/lb. Availability and conversion dates belong to the observation; they do not establish today's offer. Missing prices are never borrowed from another cut.</p>
   </section>
-  <details class="chart-data source-methods"><summary data-i18n>Sources and methods</summary><p class="data-note" id="data-note" role="status" data-i18n>Loading stored price evidence. The atlas does not stream live prices.</p></details>
+
+  <section class="atlas-section" id="popular-cuts" aria-labelledby="gallery-heading">
+    <div class="atlas-section-heading">
+      <h2 id="gallery-heading" data-i18n>Cut gallery</h2>
+    </div>
+
+    <div class="featured-cuts">
+      <div class="gallery-heading">
+        <h3 class="atlas-panel-title" data-i18n>Popular Cuts</h3>
+        <div class="gallery-controls">
+          <button type="button" aria-label="Inspect previous cut" id="btn-prev-cut" data-i18n-aria-label="Inspect previous cut">‹</button>
+          <button type="button" aria-label="Inspect next cut" id="btn-next-cut" data-i18n-aria-label="Inspect next cut">›</button>
+        </div>
+      </div>
+      <div class="popular-cuts-grid" id="popular-cuts-container">
+        <button class="cut-card" type="button" data-cut="bife-ancho">
+          <span class="cut-card-art"><img src="assets/cut_ribeye.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="cut-card-name" data-i18n>Ribeye</span>
+          <span class="cut-card-price" data-us="ribeye_bnls" data-ar="bife_ancho"></span>
+        </button>
+        <button class="cut-card" type="button" data-cut="lomo">
+          <span class="cut-card-art"><img src="assets/cut_tenderloin.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="cut-card-name" data-i18n>Tenderloin</span>
+          <span class="cut-card-price" data-us="tenderloin" data-ar="lomo"></span>
+        </button>
+        <button class="cut-card" type="button" data-cut="bife-angosto">
+          <span class="cut-card-art"><img src="assets/cut_nystrip.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="cut-card-name" data-i18n>New York Strip</span>
+          <span class="cut-card-price" data-us="strip_bnls" data-ar="bife_angosto"></span>
+        </button>
+        <button class="cut-card" type="button" data-cut="aguja">
+          <span class="cut-card-art"><img src="assets/cut_chuck.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="cut-card-name" data-i18n>Chuck Roast</span>
+          <span class="cut-card-price" data-us="chuck_roast" data-ar="aguja"></span>
+        </button>
+        <button class="cut-card" type="button" data-cut="pecho">
+          <span class="cut-card-art"><img src="assets/cut_brisket.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="cut-card-name" data-i18n>Brisket</span>
+          <span class="cut-card-price" data-ar="pecho" data-us="brisket_whole"></span>
+        </button>
+        <button class="cut-card" type="button" data-cut="cuadril">
+          <span class="cut-card-art"><img src="assets/cut_sirloin.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="cut-card-name" data-i18n>Sirloin</span>
+          <span class="cut-card-price" data-us="sirloin_steak" data-ar="cuadril"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="extra-cuts">
+      <h3 class="atlas-panel-title" id="extra-heading" data-i18n>Bone-in steak and offal</h3>
+      <div class="extra-price-grid">
+        <button class="extra-cut" type="button" data-cut="bife-costilla">
+          <span class="cut-card-art"><img src="assets/cut_bife_costilla.webp" alt="" class="extra-cut-img" loading="lazy" decoding="async"></span>
+          <b class="cut-card-name">Bife de costilla</b>
+          <span data-i18n>Bone-in steak</span>
+          <span class="cut-card-price" data-ar="bife_costilla" data-i18n>Not available</span>
+        </button>
+        <button class="extra-cut" type="button" data-cut="molleja">
+          <span class="cut-card-art"><img src="assets/cut_molleja.webp" alt="" class="extra-cut-img" loading="lazy" decoding="async"></span>
+          <b class="cut-card-name">Mollejas</b>
+          <span data-i18n>Sweetbreads · gland unverified</span>
+          <span class="cut-card-price" data-ar="molleja" data-i18n>Not available</span>
+        </button>
+        <button class="extra-cut" type="button" data-cut="rinon">
+          <span class="cut-card-art"><img src="assets/cut_rinon.webp" alt="" class="extra-cut-img" loading="lazy" decoding="async"></span>
+          <b class="cut-card-name">Riñón</b>
+          <span data-i18n>Beef kidney</span>
+          <span class="cut-card-price" data-ar="rinon" data-i18n>Not available</span>
+        </button>
+        <button class="extra-cut" type="button" data-cut="lengua">
+          <span class="cut-card-art"><img src="assets/cut_lengua.webp" alt="" class="extra-cut-img" loading="lazy" decoding="async"></span>
+          <b class="cut-card-name">Lengua</b>
+          <span data-i18n>Beef tongue</span>
+          <span class="cut-card-price" data-ar="lengua" data-i18n>Not available</span>
+        </button>
+      </div>
+      <p class="extra-price-note" data-i18n>Open a cut to see the exact product, its observation date, and any withheld price evidence.</p>
+    </div>
+  </section>
+
+  <section class="atlas-section" id="data-sankey" aria-labelledby="anatomy-heading">
+    <div class="atlas-section-heading">
+      <h2 id="anatomy-heading" data-i18n>Anatomy and value</h2>
+      <p class="evidence-label" data-i18n>Illustrative model · fixed inputs</p>
+    </div>
+
+    <div class="anatomy-layout">
+      <article class="anatomy-panel">
+        <h3 class="atlas-panel-title" data-i18n>From Animal To Table</h3>
+        <p class="reference-note" data-i18n>Illustrative allocation of 100 teaching units · not measured carcass yield</p>
+        <svg id="sankey-chart-svg" aria-hidden="true"></svg>
+        <details class="chart-data" id="flow-data">
+          <summary data-i18n>Read the flow as a table</summary>
+          <div id="flow-table"></div>
+        </details>
+      </article>
+
+      <article class="anatomy-panel">
+        <h3 class="atlas-panel-title" data-i18n>Where Value Lives</h3>
+        <p class="reference-note" data-i18n>Fixed illustrative retail-value shares · not weight, yield, or current valuation</p>
+        <p class="reference-note" data-i18n>This illustration does not use the stored cut prices.</p>
+        <svg id="treemap-chart-svg" aria-hidden="true"></svg>
+        <a class="card-bottom-link" id="read-value-shares" href="#value-data" data-i18n>Read Value Shares →</a>
+        <details class="chart-data" id="value-data">
+          <summary data-i18n>Read the illustrative value shares</summary>
+          <div id="value-table"></div>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <section class="atlas-section" id="about" aria-labelledby="sources-heading">
+    <div class="atlas-section-heading">
+      <h2 id="sources-heading" data-i18n>About this atlas</h2>
+    </div>
+    <details class="chart-data source-methods">
+      <summary data-i18n>Sources and methods</summary>
+      <p class="data-note" id="data-note" role="status" data-i18n>Loading stored price evidence. The atlas does not stream live prices.</p>
+    </details>
+  </section>
 </main>
-<footer class="site-footer"><a href="#hero" data-i18n>The cow.<br>Two ways.</a><p data-i18n>Same animal.<br>Different perspective.</p><div class="footer-shapes" aria-hidden="true"><i></i><i></i><i></i></div><a class="back-top" href="#hero" data-i18n>Back to top ↑</a></footer>
+<footer class="site-footer">
+  <div class="footer-content wrap">
+    <a href="#hero" class="footer-brand"><img src="assets/beef-chart-horizontal-reverse.svg" alt="Beef Chart" lang="en" width="342" height="64"><span data-i18n>Meat Cut Atlas</span></a>
+    <a class="back-top" href="#hero" data-i18n>Back to top ↑</a>
+  </div>
+</footer>
 
 <!-- Floating D3 Tooltip -->
 <div id="d3-floating-tooltip"></div>
@@ -1188,45 +362,45 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const COW_SILHOUETTE = "M 40,270 L 42,246 L 83,207 L 119,193 L 145,158 L 164,149 L 174,168 L 193,150 L 215,139 L 302,132 L 445,138 L 599,130 L 734,138 L 808,144 L 846,160 L 855,211 L 846,298 L 842,367 L 822,426 L 832,524 L 775,536 L 776,465 L 758,423 L 735,389 L 648,407 L 550,414 L 463,405 L 407,392 L 393,433 L 394,524 L 342,536 L 349,453 L 337,402 L 312,365 L 287,374 L 259,360 L 215,323 L 170,307 L 119,285 L 76,280 Z";
 
 const RETAIL_CUTS = [
-  {id:'cogote',n:'Cogote',eq:'Neck',us:'chuck',color:'#783d26',p:'187,150 290,141 302,234 281,326 215,317',how:'braise',tenderness:2.0,marbling:2.5,info:'Connective-tissue rich neck. Hearty stews, puchero, and flavorful ground chuck.'},
-  {id:'aguja',arSeries:'aguja',usSeries:'chuck_roast',n:'Aguja',eq:'Chuck roll',us:'chuck',color:'#a82b2b',p:'290,141 463,137 445,237 302,234',how:'braise',tenderness:4.5,marbling:4.0,info:'Shoulder rib-end. Heavily marbled, flavorful roasts, and the chuck-eye steak.'},
-  {id:'paleta',arSeries:'paleta',n:'Paleta',eq:'Shoulder clod',us:'chuck',color:'#8c3426',p:'302,234 445,237 423,329 281,326',how:'braise',tenderness:4.2,marbling:2.5,info:'Shoulder clod & top blade. Yields the prized flat iron steak.'},
-  {id:'pecho',arSeries:'pecho',usSeries:'brisket_whole',n:'Pecho',eq:'Brisket',us:'brisket',color:'#783d26',p:'215,317 281,326 423,329 405,395 321,383 280,369 246,343',how:'braise',tenderness:2.8,marbling:4.5,info:'Chest meat (flat and point). Barbecue smokehouse staple and corned beef.'},
-  {id:'brazuelo',arSeries:'osobuco',n:'Brazuelo',eq:'Fore shank',us:'shank',color:'#c46d20',p:'321,383 405,395 396,459 399,544 335,544 348,455',how:'braise',tenderness:1.8,marbling:2.0,info:'Front leg cross-cut osso buco with marrow.'},
-  {id:'bife-ancho',arSeries:'bife_ancho',usSeries:'ribeye_bnls',n:'Bife ancho',eq:'Ribeye',us:'rib',color:'#c22e2e',p:'463,137 604,130 610,243 445,237',how:'grill',tenderness:9.0,marbling:5.0,info:'The king of steaks. Generous marbling, ribeye eye (ojo de bife) and spinalis cap.'},
-  {id:'costillar',usSeries:'short_ribs',arSeries:'asado',n:'Asado de tira',eq:'Short ribs',us:'plate',color:'#df9e35',p:'445,237 610,243 602,335 423,329',how:'grill',tenderness:6.5,marbling:4.5,info:'Cross-cut short ribs sawn across bone into long strips. The asado signature.'},
-  {id:'matambre',arSeries:'matambre',n:'Matambre',eq:'Rose meat / superficial cutaneous muscle',us:'plate',color:'#e5a93c',p:'423,329 602,335 594,413 463,411 405,395',how:'grill',tenderness:5.5,marbling:3.5,info:'Thin superficial muscle over ribs and flank; not flank flap. Preparation and membrane treatment vary.'},
-  {id:'bife-angosto',arSeries:'bife_angosto',usSeries:'strip_bnls',n:'Bife de chorizo',eq:'NY Strip / Bife angosto',us:'shortloin',color:'#b82e2e',p:'604,130 695,137 685,251 610,243',how:'grill',tenderness:8.5,marbling:3.8,info:'Strip loin, known as bife de chorizo. Firm bite, rich fat ribbon.'},
-  {id:'vacio',arSeries:'vacio',usSeries:'flank',n:'Vacío',eq:'Abdominal-wall cut; partial flank relationship',us:'flank',color:'#bd3a2b',p:'610,243 685,251 714,328 719,403 654,412 594,413 602,335',how:'grill',tenderness:7.2,marbling:2.8,info:'Broad abdominal-wall preparation. SENASA distinguishes vacío from bife de vacío; U.S. flank is qualified context, not an exact order equivalent.'},
-  {id:'tapa',arSeries:'tapa',n:'Tapa de cuadril',eq:'Picanha / Coulotte',us:'sirloin',color:'#e5a93c',p:'756,140 816,145 850,162 847,211 778,200',how:'grill',tenderness:8.2,marbling:3.6,info:'Rump cap with thick fat layer. Brazilian picanha favorite.'},
-  {id:'cuadril',arSeries:'cuadril',usSeries:'sirloin_steak',n:'Cuadril',eq:'Top sirloin',us:'sirloin',color:'#d99028',p:'695,137 756,140 778,200 847,211 847,269 766,264 685,251',how:'grill',tenderness:6.8,marbling:2.2,info:'Upper rump. Lean, beefy, excellent for everyday grilling and roasts.'},
-  {id:'colita',arSeries:'colita',usSeries:'tri_tip',n:'Colita de cuadril',eq:'Tri-tip',us:'sirloin',color:'#e09b30',p:'685,251 766,264 737,314 714,328',how:'grill',tenderness:7.6,marbling:2.6,info:'Triangular muscle at the bottom of the sirloin. Santa Maria BBQ star.'},
-  {id:'bola',arSeries:'bola_lomo',usSeries:'round_roast',n:'Bola de lomo',eq:'Sirloin tip',us:'round',color:'#b84232',p:'714,328 737,314 779,301 781,390 754,428 719,403',how:'roast',tenderness:5.0,marbling:1.4,info:'Front of thigh. Lean everyday steaks, milanesa, and stir-fry.'},
-  {id:'nalga',arSeries:'nalga',usSeries:'round_steak',n:'Nalga',eq:'Top round',us:'round',color:'#a23024',p:'766,264 847,269 846,336 781,340 779,301 737,314',how:'roast',tenderness:4.8,marbling:1.2,info:'Inner thigh. Commonly used for milanesas; traditions and preparation vary.'},
-  {id:'cuadrada',arSeries:'cuadrada',usSeries:'bottom_round',n:'Cuadrada',eq:'Bottom round',us:'round',color:'#942820',p:'781,340 846,336 837,428 754,428 781,390',how:'roast',tenderness:3.6,marbling:1.2,info:'Outer rear thigh. Lean, suited for pot roasts or deli roast beef.'},
-  {id:'garron',n:'Garrón',eq:'Hind shank',us:'shank',color:'#c46d20',p:'754,428 837,428 840,545 766,545',how:'braise',tenderness:1.5,marbling:2.0,info:'Hind leg shank, rich in gelatin for locro and winter stews.'},
-  {id:'lomo',arSeries:'lomo',usSeries:'tenderloin',n:'Lomo',eq:'Tenderloin (filet mignon)',us:'shortloin',color:'#c22e2e',p:'590,246 631,234 708,242 738,260 699,273 628,264',how:'grill',tenderness:10.0,marbling:1.8,info:'The tenderest muscle in the animal. Melt-in-mouth filet mignon.'},
-  {id:'entrana',arSeries:'entrana',usSeries:'skirt',n:'Entraña',eq:'Outside skirt / Entraña fina (generic skirt price unqualified)',us:'plate',color:'#c22e2e',p:'482,335 529,321 574,329 603,350 556,363 507,349',how:'grill',tenderness:7.8,marbling:3.2,info:'Diaphragm steak. Intensely beefy, grilled blazing hot over embers.'},
-  {id:'peceto',arSeries:'peceto',usSeries:'eye_round',n:'Peceto',eq:'Eye of round',us:'round',color:'#b2382c',p:'794,307 813,321 819,362 805,402 789,378 785,339',how:'roast',tenderness:5.5,marbling:1.1,info:'Very lean cylindrical muscle. Sliced paper-thin for vitel toné.'}
+  {id:'cogote',n:'Cogote',eq:'Neck',us:'chuck',color:'#783d26',p:'187,150 290,141 302,234 281,326 215,317',how:'braise',tenderness:2.0,marbling:2.5,info:'Neck meat\'s got the seams you want in a stew or puchero. Give it a slow simmer and those seams give the broth some body. If you\'re having it ground, ask the butcher to trim the toughest bits first.'},
+  {id:'aguja',arSeries:'aguja',usSeries:'chuck_roast',n:'Aguja',eq:'Chuck roll',us:'chuck',color:'#a82b2b',p:'290,141 463,137 445,237 302,234',how:'braise',tenderness:4.5,marbling:4.0,info:'Look for the marbling where the shoulder meets the ribs. That end of the chuck makes a good roast. If you\'re after a chuck-eye steak, ask for it by name. The rest of the chuck has a different job.'},
+  {id:'paleta',arSeries:'paleta',n:'Paleta',eq:'Shoulder clod',us:'chuck',color:'#8c3426',p:'302,234 445,237 423,329 281,326',how:'braise',tenderness:4.2,marbling:2.5,info:'There\'s a good flat iron in the top blade of the shoulder. Ask the butcher to take out the seam down the middle. Leave it in and you\'ll spend half dinner working around it.'},
+  {id:'pecho',arSeries:'pecho',usSeries:'brisket_whole',n:'Pecho',eq:'Brisket',us:'brisket',color:'#783d26',p:'215,317 281,326 423,329 405,395 321,383 280,369 246,343',how:'braise',tenderness:2.8,marbling:4.5,info:'The brisket flat carves neatly and the point carries more fat. Before the rub goes on, look at which way the grain runs on each. It\'s easier to find now than under a bark. The flat is a good choice for corned beef, too.'},
+  {id:'brazuelo',arSeries:'osobuco',n:'Brazuelo',eq:'Fore shank',us:'shank',color:'#c46d20',p:'321,383 405,395 396,459 399,544 335,544 348,455',how:'braise',tenderness:1.8,marbling:2.0,info:'Have the fore shank cut crosswise, bone and all. That\'s your osso buco. When the meat\'s ready, put a spoon on the table for the marrow. Bread\'s a good idea, too.'},
+  {id:'bife-ancho',arSeries:'bife_ancho',usSeries:'ribeye_bnls',n:'Bife ancho',eq:'Ribeye',us:'rib',color:'#c22e2e',p:'463,137 604,130 610,243 445,237',how:'grill',tenderness:9.0,marbling:5.0,info:'See that crescent wrapped around the eye? That\'s the ribeye cap, and it\'s the bite I save for last. When you\'re buying bife ancho, look for fine marbling and a good stretch of cap along the edge.'},
+  {id:'costillar',usSeries:'short_ribs',arSeries:'asado',n:'Asado de tira',eq:'Short ribs',us:'plate',color:'#df9e35',p:'445,237 610,243 602,335 423,329',how:'grill',tenderness:6.5,marbling:4.5,info:'Ask for a strip sawn across the ribs, with little rounds of bone showing. Get the thickness even. On the grill, start bone side down over steady coals. Thin ends have a way of beating the rest to dinner.'},
+  {id:'matambre',arSeries:'matambre',n:'Matambre',eq:'Rose meat / superficial cutaneous muscle',us:'plate',color:'#e5a93c',p:'423,329 602,335 594,413 463,411 405,395',how:'grill',tenderness:5.5,marbling:3.5,info:'Matambre is the thin sheet over the ribs and flank. Flank flap is a separate cut. Ask how the membrane was trimmed and look for even thickness. A skinny end can dry out before the middle is ready.'},
+  {id:'bife-angosto',arSeries:'bife_angosto',usSeries:'strip_bnls',n:'Bife de chorizo',eq:'NY Strip / Bife angosto',us:'shortloin',color:'#b82e2e',p:'604,130 695,137 685,251 610,243',how:'grill',tenderness:8.5,marbling:3.8,info:'Bife de chorizo is the strip loin, firm to the bite with a ribbon of fat down one side. Hold the steak on that edge with your tongs for a moment and give the fat a chance to brown.'},
+  {id:'vacio',arSeries:'vacio',usSeries:'flank',n:'Vacío',eq:'Abdominal-wall cut; partial flank relationship',us:'flank',color:'#bd3a2b',p:'610,243 685,251 714,328 719,403 654,412 594,413 602,335',how:'grill',tenderness:7.2,marbling:2.8,info:'Vacío takes in a broad stretch of the belly wall. Argentina’s SENASA lists vacío and bife de vacío separately, and U.S. flank overlaps only part of that territory. Ask to see the piece before you order.'},
+  {id:'tapa',arSeries:'tapa',n:'Tapa de cuadril',eq:'Picanha / Coulotte',us:'sirloin',color:'#e5a93c',p:'756,140 816,145 850,162 847,211 778,200',how:'grill',tenderness:8.2,marbling:3.6,info:'That\'s the rump cap the Brazilians call picanha. Keep its blanket of fat and set up a cooler side of the grill. When the drippings kick up a flame, you\'ll have somewhere to move the meat.'},
+  {id:'cuadril',arSeries:'cuadril',usSeries:'sirloin_steak',n:'Cuadril',eq:'Top sirloin',us:'sirloin',color:'#d99028',p:'695,137 756,140 778,200 847,211 847,269 766,264 685,251',how:'grill',tenderness:6.8,marbling:2.2,info:'This lean cut from the upper rump has a good beefy bite. It\'ll do you for a roast or weeknight steaks. Have the steaks cut the same thickness so they come off the grill together.'},
+  {id:'colita',arSeries:'colita',usSeries:'tri_tip',n:'Colita de cuadril',eq:'Tri-tip',us:'sirloin',color:'#e09b30',p:'685,251 766,264 737,314 714,328',how:'grill',tenderness:7.6,marbling:2.6,info:'That triangle off the bottom sirloin is tri-tip, a Santa Maria barbecue favorite. The grain makes a turn partway across. Find that turn, split the roast there, and carve each piece across its own grain.'},
+  {id:'bola',arSeries:'bola_lomo',usSeries:'round_roast',n:'Bola de lomo',eq:'Sirloin tip',us:'round',color:'#b84232',p:'714,328 737,314 779,301 781,390 754,428 719,403',how:'roast',tenderness:5.0,marbling:1.4,info:'Lean muscle from the front of the thigh. Have it sliced thin for milanesas or cut into strips for the pan. Brown the strips in batches. Crowd the skillet and you\'ll steam them.'},
+  {id:'nalga',arSeries:'nalga',usSeries:'round_steak',n:'Nalga',eq:'Top round',us:'round',color:'#a23024',p:'766,264 847,269 846,336 781,340 779,301 737,314',how:'roast',tenderness:4.8,marbling:1.2,info:'Top round comes from inside the thigh and makes a good milanesa. Ask for thin, even slices. If you\'re pounding them out at home, work on the thick spots first. The edges can usually fend for themselves.'},
+  {id:'cuadrada',arSeries:'cuadrada',usSeries:'bottom_round',n:'Cuadrada',eq:'Bottom round',us:'round',color:'#942820',p:'781,340 846,336 837,428 754,428 781,390',how:'roast',tenderness:3.6,marbling:1.2,info:'This lean cut from the outside of the hind leg makes a good pot roast. If you\'ve got sandwiches in mind, chill the cooked roast in the fridge before carving. A cold roast holds together when you shave it thin.'},
+  {id:'garron',n:'Garrón',eq:'Hind shank',us:'shank',color:'#c46d20',p:'754,428 837,428 840,545 766,545',how:'braise',tenderness:1.5,marbling:2.0,info:'Hind shank gives locro and winter stews that sticky, rich broth. Keep the pot barely bubbling and give it time. When the meat is tender, taste the broth before you reach for anything to thicken it.'},
+  {id:'lomo',arSeries:'lomo',usSeries:'tenderloin',n:'Lomo',eq:'Tenderloin (filet mignon)',us:'shortloin',color:'#c22e2e',p:'590,246 631,234 708,242 738,260 699,273 628,264',how:'grill',tenderness:10.0,marbling:1.8,info:'Tenderloin comes by its name honestly, and there\'s hardly any fat to spare. Ask for center-cut medallions if you want even rounds. For a whole roast, have the butcher tuck the narrow tail under and tie it so the end cooks more evenly.'},
+  {id:'entrana',arSeries:'entrana',usSeries:'skirt',n:'Entraña',eq:'Outside skirt / Entraña fina (generic skirt price unqualified)',us:'plate',color:'#c22e2e',p:'482,335 529,321 574,329 603,350 556,363 507,349',how:'grill',tenderness:7.8,marbling:3.2,info:'That\'s the diaphragm. Big beef flavor, thin piece of meat. Pat it dry, give it hot coals, and have the board ready. Slice it across the grain before anybody starts picking at it.'},
+  {id:'peceto',arSeries:'peceto',usSeries:'eye_round',n:'Peceto',eq:'Eye of round',us:'round',color:'#b2382c',p:'794,307 813,321 819,362 805,402 789,378 785,339',how:'roast',tenderness:5.5,marbling:1.1,info:'A clean, lean cylinder from the round. For vitel toné, chill the cooked roast in the fridge before carving. Shave it thin enough that the tuna sauce gets a say in every bite.'}
 ];
 
 const WHOLESALE_PRIMALS = [
-  {key:'chuck',n:'Chuck',color:'#234a75',share:26,ps:['187,150 290,141 463,137 445,237 423,329 281,326 215,317'],desc:'Shoulder & neck. Roasts, ground chuck, flat iron.'},
-  {key:'rib',n:'Rib',color:'#1a3e63',share:9.5,ps:['463,137 604,130 610,243 602,302 430,302'],desc:'Ribs 6–12. Prime rib and ribeye steaks.'},
-  {key:'shortloin',n:'Short Loin',color:'#2b5585',share:8,ps:['604,130 695,137 685,251 607,278'],desc:'T-bone, porterhouse, strip loin and tenderloin.'},
-  {key:'sirloin',n:'Sirloin',color:'#20436b',share:9,ps:['695,137 756,140 816,145 850,162 847,269 766,264 737,314 714,328 685,251'],desc:'Top sirloin, tri-tip, and coulotte.'},
-  {key:'round',n:'Round',color:'#1f3752',share:22,ps:['766,264 847,269 846,336 837,428 754,428 719,403 714,328 737,314'],desc:'Rear leg muscles. Lean roasts, deli beef, milanesas.'},
-  {key:'plate',n:'Plate',color:'#365f8a',share:8.5,ps:['430,302 602,302 594,413 463,411 405,395'],desc:'Short ribs and skirt steak.'},
-  {key:'flank',n:'Flank',color:'#4a749d',share:5,ps:['607,278 685,251 714,328 719,403 654,412 594,413 602,302'],desc:'Flank steak and bavette.'},
-  {key:'brisket',n:'Brisket',color:'#2c4c6e',share:6,ps:['215,317 281,326 423,329 405,395 321,383 280,369 246,343'],desc:'Breast muscle for barbecue smoking.'},
-  {key:'shank',n:'Shank',color:'#50779e',share:6,ps:['321,383 405,395 396,459 399,544 335,544 348,455', '754,428 837,428 840,545 766,545'],desc:'Legs for osso buco, soups, and gelatin stocks.'}
+  {key:'chuck',n:'Chuck',color:'#234a75',share:26,ps:['187,150 290,141 463,137 445,237 423,329 281,326 215,317'],desc:'Shoulder and neck. Tell the butcher what you\'ve got in mind. Chuck for a pot roast, chuck to grind, and a trimmed flat iron for the grill all come out of this neighborhood.'},
+  {key:'rib',n:'Rib',color:'#1a3e63',share:9.5,ps:['463,137 604,130 610,243 602,302 430,302'],desc:'Count from the sixth rib through the twelfth. That\'s where you get a prime rib for the whole table or ribeyes to grill one at a time. Either way, ask how much of the cap is still on.'},
+  {key:'shortloin',n:'Short Loin',color:'#2b5585',share:8,ps:['604,130 695,137 685,251 607,278'],desc:'The strip loin and tenderloin run along here. On a T-bone or porterhouse, check the little piece across the bone from the strip. That\'s the tenderloin, and its size matters when you\'re splitting a steak.'},
+  {key:'sirloin',n:'Sirloin',color:'#20436b',share:9,ps:['695,137 756,140 816,145 850,162 847,269 766,264 737,314 714,328 685,251'],desc:'Top sirloin, tri-tip, and coulotte all come out of this stretch. If you see \'sirloin\' on the tag, ask which piece it is. A tri-tip roast and a top sirloin steak have different plans for your fire.'},
+  {key:'round',n:'Round',color:'#1f3752',share:22,ps:['766,264 847,269 846,336 837,428 754,428 719,403 714,328 737,314'],desc:'These are the lean muscles of the rear leg. They\'ll do for an oven roast, deli slices, or milanesas. Decide whether you\'re carving or breading before you ask for a thickness.'},
+  {key:'plate',n:'Plate',color:'#365f8a',share:8.5,ps:['430,302 602,302 594,413 463,411 405,395'],desc:'Short ribs and skirt come off this part of the belly. For the ribs, ask whether the saw goes across the bones or the knife goes between them. That decision changes what lands on your grill.'},
+  {key:'flank',n:'Flank',color:'#4a749d',share:5,ps:['607,278 685,251 714,328 719,403 654,412 594,413 602,302'],desc:'Flank steak comes from along the belly wall. You may hear \'bavette\' at the counter, so ask to see the piece. Once it\'s cooked, a slice across the long fibers makes for an easier bite.'},
+  {key:'brisket',n:'Brisket',color:'#2c4c6e',share:6,ps:['215,317 281,326 423,329 405,395 321,383 280,369 246,343'],desc:'The breast muscle is the one the smokehouse wants. Buying a whole brisket? Pick it up and check the thin end of the flat. A flat that stays fairly thick is easier to cook evenly.'},
+  {key:'shank',n:'Shank',color:'#50779e',share:6,ps:['321,383 405,395 396,459 399,544 335,544 348,455', '754,428 837,428 840,545 766,545'],desc:'The bottom of the front or rear leg. Ask for crosscut rounds if you\'re making osso buco. For soup, simmer the pieces gently. There\'s plenty of connective tissue here to give the broth a little heft.'}
 ];
 
 const EXTRA_CUTS = [
-  {id:'bife-costilla', arSeries:'bife_costilla', n:'Bife de costilla', eq:'Bone-in strip / Costeleta / Chuleta', info:'Bone-in steak; regional cutting styles vary. Kept separate from boneless bife de chorizo and T-bone with tenderloin.'},
-  {id:'molleja', arSeries:'molleja', n:'Mollejas', eq:'Sweetbreads / gland unspecified', info:'Sweetbreads; a generic retailer listing does not establish the gland. Thymus-only identity requires product evidence.'},
-  {id:'rinon', arSeries:'rinon', n:'Riñón', eq:'Beef kidney / Riñones', info:'Beef kidney, tracked separately from muscle cuts. Only raw per-kilogram butcher listings qualify.'},
-  {id:'lengua', arSeries:'lengua', n:'Lengua', eq:'Beef tongue', info:'Whole raw beef tongue. Prepared tongue, escabeche, and fixed-weight packs are excluded from this price series.'}
+  {id:'bife-costilla', arSeries:'bife_costilla', usSeries:'bone_in_strip', n:'Bife de costilla', eq:'Bone-in strip / Costeleta / Chuleta', info:'Ask to see the bone before the steak goes on the scale. Bife de costilla varies by region. A T-bone has tenderloin on one side of the bone, and a boneless strip goes by bife de chorizo here.'},
+  {id:'molleja', arSeries:'molleja', n:'Mollejas', eq:'Sweetbreads / gland unspecified', info:'At the counter, ask which gland you\'re getting. A tag that says sweetbreads leaves that open. For a thymus-only price we need the seller to identify it. At the grill, turn the pieces for an even crust.'},
+  {id:'rinon', arSeries:'rinon', n:'Riñón', eq:'Beef kidney / Riñones', info:'Kidney is an organ cut. Split it and trim out the white center before you cook it. The price here is for raw kidney at the butcher, sold by the kilo.'},
+  {id:'lengua', arSeries:'lengua', n:'Lengua', eq:'Beef tongue', info:'Ask for a whole raw beef tongue. After cooking, peel it while it\'s warm. The skin comes away easier then. The price here follows the whole raw tongue sold by weight. Prepared tongue, escabeche, and fixed-weight packs are separate products.'}
 ];
 const ALL_CUTS = [...RETAIL_CUTS, ...EXTRA_CUTS];
 const CUT_RELATIONSHIPS = {
@@ -1272,6 +446,7 @@ const BY_ID = Object.fromEntries(ALL_CUTS.map(c=>[c.id, c]));
 // 1b. STORED PRICES: mixed-source snapshot written by the explicit refresh pipeline.
 let PRICES = null;
 let priceLoadState = 'loading';
+let refreshMapTooltip = null;
 let manualPriceCount = 0;
 let manualPriceError = null;
 const positiveNumber = n => typeof n === 'number' && Number.isFinite(n) && n > 0;
@@ -1285,18 +460,35 @@ const monthLabel = p => {
 // A positive stored conversion is not comparable while its unit scale is unresolved.
 const validPrice = p => p && !p.unit_scale_unverified && positiveNumber(p.usd_lb);
 const priceOf = c => ({ar:c ? PRICES?.ar?.[c.arSeries || c.id] ?? null : null, us:c ? PRICES?.us?.[c.usSeries || c.id] ?? null : null});
+function priceMeta(p) {
+  const kind = p.observation_status === 'estimate' ? t('Estimate')
+    : p.manual_entry ? t('Manual quote')
+    : isRetained(p) ? t('Retained reference')
+    : p.availability === 'out_of_stock' ? t('Unavailable at listed store')
+    : '';
+  const date = p.interval_basis === 'advertisement_ending_dates_printed_in_pdf'
+    ? t`Ads ending ${p.effective_start}–${p.effective_end}`
+    : p.period || t('date unknown');
+  return [kind, p.source || t('Unknown source'), date].filter(Boolean).join(' · ');
+}
 const priceLine = (ar, us, layout = 'compact') => {
+  if (layout === 'tooltip' && !PRICES) {
+    const message = priceLoadState === 'loading' ? 'Loading stored prices…' : 'Price data unavailable';
+    return `<p class="tooltip-note">${t(message)}</p>`;
+  }
   const parts = [];
   for (const [country, p] of [['US',us],['AR',ar]]) {
     if (!p) {
-      parts.push(layout === 'tooltip' ? `<div class="tooltip-price-row" data-price-state="missing"><b>${escapeHtml(t(country === 'US' ? 'United States' : 'Argentina'))}</b><p class="tooltip-note">${t('Missing')} · ${t('No observation in this snapshot')}</p></div>` : `<span data-price-state="missing">${country} · ${t('Missing')}</span>`);
+      parts.push(layout === 'tooltip' ? `<div class="tooltip-price-row" data-price-state="missing"><b>${escapeHtml(t(country === 'US' ? 'United States' : 'Argentina'))}</b><p class="tooltip-note">${t('Missing')}</p></div>` : `<span data-price-state="missing">${country} · ${t('Missing')}</span>`);
       continue;
     }
-    const price = p.unit_scale_unverified ? t('Price withheld') : validPrice(p) ? usd(p.usd_lb) + '/lb' : positiveNumber(p.ars_kg) ? formatNumber(p.ars_kg) + t(" ARS/kg; USD unavailable") : t('Not available');
+    const amount = p.unit_scale_unverified ? t('Price withheld') : validPrice(p) ? usd(p.usd_lb) + '/lb' : positiveNumber(p.ars_kg) ? formatNumber(p.ars_kg) + ' ARS/kg' : t('Not available');
+    const price = (p.observation_status === 'estimate' ? '≈ ' : '') + amount;
+    const meta = escapeHtml(priceMeta(p));
     if (layout === 'tooltip') {
-      parts.push(`<div class="tooltip-price-row"><div class="tooltip-price-heading"><span class="tooltip-market">${escapeHtml(t(country === 'US' ? 'United States' : 'Argentina'))}</span><strong class="tooltip-price">${escapeHtml(price).replace('/lb', '<span class="tooltip-unit"> / lb</span>')}</strong></div><p class="tooltip-note">${escapeHtml(t(coverageLabel(p)))} · ${escapeHtml(p.source || t('Unknown source'))} · ${escapeHtml(recordStatus(p))}</p><span class="tooltip-date">${escapeHtml(monthLabel(p.period))}</span></div>`);
+      parts.push(`<div class="tooltip-price-row"><div class="tooltip-price-heading"><span class="tooltip-market">${escapeHtml(t(country === 'US' ? 'United States' : 'Argentina'))}</span><strong class="tooltip-price">${escapeHtml(price)}</strong></div><p class="tooltip-note">${meta}</p></div>`);
     } else {
-      parts.push(`<span data-price-state="${coverageState(p)}">${country} ${price}<small><b>${escapeHtml(t(coverageLabel(p)))}</b> · ${escapeHtml(p.source || t('Unknown source'))} · ${escapeHtml(p.period || t('date unknown'))}<br>${escapeHtml(recordStatus(p))}</small></span>`);
+      parts.push(`<span data-price-state="${coverageState(p)}">${country} ${escapeHtml(price)}<small>${meta}</small></span>`);
     }
   }
   if (layout === 'tooltip') return parts.length ? `<div class="tooltip-prices">${parts.join('')}</div>` : `<p class="tooltip-note">${t('Not available')}</p>`;
@@ -1327,7 +519,7 @@ function validateSampling(p) {
 const ATTEMPT_STATUSES = ['legacy_unverified','unknown','not_attempted','ok','no_match','partial','error','partial_error'];
 const EVIDENCE_STATUSES = {
   provenance_status:['legacy_unverified','parsed_unverified','unknown'],
-  observation_status:['legacy_unverified','observed','reference_only','unverified_layout','retained_no_match','retained_after_error','unknown'],
+  observation_status:['legacy_unverified','observed','estimate','reference_only','unverified_layout','retained_no_match','retained_after_error','unknown'],
   availability:['unknown','in_stock','out_of_stock'],
   fx_provenance:['unknown','recorded','inferred_from_legacy_snapshot'],
   adapter_status:['unknown','unresolved_real_layout'],
@@ -1477,7 +669,8 @@ function validatePrices(data, asOf = null) {
 }
 function recordStatus(p) {
   if (p.manual_entry) return t('Manual quote; entered by owner; availability unverified');
-  const status = p.observation_status === 'retained_no_match' ? t('Retained reference; no match in latest attempt')
+  const status = p.observation_status === 'estimate' ? t('Estimate')
+    : p.observation_status === 'retained_no_match' ? t('Retained reference; no match in latest attempt')
     : p.observation_status === 'retained_after_error' ? t('Retained reference; latest attempt failed')
     : p.availability === 'out_of_stock' ? t('Out-of-stock catalog reference')
     : p.adapter_status === 'unresolved_real_layout' ? t('USDA layout/effective dates unverified')
@@ -1493,13 +686,14 @@ function coverageState(p) {
   if (!p) return 'missing';
   if (p.unit_scale_unverified) return 'withheld';
   if (p.manual_entry) return 'manual';
+  if (p.observation_status === 'estimate') return 'estimate';
   if (isRetained(p)) return 'retained';
   if (!validPrice(p)) return positiveNumber(p.ars_kg) ? 'native' : 'withheld';
   return 'observed';
 }
 function coverageLabel(p) {
   if (p?.manual_entry) return positiveNumber(p.ars_kg) ? 'Manual quote · native ARS/kg' : 'Manual quote · native USD/lb';
-  return ({missing:'Missing',withheld:'Price withheld',retained:'Retained reference',native:'Native only · USD unavailable',observed:'Dated observation'})[coverageState(p)];
+  return ({missing:'Missing',withheld:'Price withheld',retained:'Retained reference',native:'Native only · USD unavailable',observed:'Dated observation',estimate:'Estimate'})[coverageState(p)];
 }
 function missingCoverage(series) {
   return t(series ? 'No observation in this snapshot' : 'No connected price series');
@@ -1518,13 +712,13 @@ function renderCoverage() {
     return;
   }
   const lines = ['ar','us'].map(country => {
-    const counts = {observed:0,native:0,retained:0,withheld:0,missing:0,manual:0};
+    const counts = {observed:0,native:0,retained:0,withheld:0,missing:0,manual:0,estimate:0};
     ALL_CUTS.forEach(c => counts[coverageState(priceOf(c)[country])]++);
     const name = t(country === 'ar' ? 'Argentina' : 'United States');
-    return t`${name}: ${counts.observed + counts.native} dated observations · ${counts.retained} retained references · ${counts.withheld} withheld · ${counts.missing} missing.` + (counts.manual ? ' ' + t`${counts.manual} manual quotes.` : '');
+    return t`${name}: ${counts.observed + counts.native} dated observations · ${counts.retained} retained references · ${counts.withheld} withheld · ${counts.missing} missing.` + (counts.manual ? ' ' + t`${counts.manual} manual quotes.` : '') + (counts.estimate ? ' ' + t`Estimates: ${counts.estimate}.` : '');
   });
   const paired = ALL_CUTS.filter(c => { const p = priceOf(c); return validPrice(p.ar) && validPrice(p.us); }).length;
-  lines.push(t`${paired} of ${ALL_CUTS.length} cuts have USD/lb observations on both sides; this does not establish product equivalence.`);
+  lines.push(t`${paired} of ${ALL_CUTS.length} cuts have USD/lb prices on both sides.`);
   summary.textContent = lines.join('\n');
   renderTable('coverage-table',t('Cut price coverage'),[t('Cut'),t('Argentina'),t('United States')],ALL_CUTS.map(c => {
     const p = priceOf(c);
@@ -1647,7 +841,7 @@ function renderCowMaps() {
       .attr('role','button').attr('tabindex',0).attr('aria-label',map.aria)
       .on('keydown',(e,d)=>{ if (e.key==='Enter'||e.key===' ') { e.preventDefault(); hideTooltip(); map.open(d); } })
       .on('focus',(e,d)=>activate(d)).on('blur',reset)
-      .on('mouseover',(e,d)=>{activate(d);showTooltip(e,map.tooltip(d));})
+      .on('mouseover',(e,d)=>{activate(d);showTooltip(e,()=>map.tooltip(d));})
       .on('mousemove',moveTooltip).on('mouseout',reset)
       .on('click',(e,d)=>{hideTooltip();map.open(d);});
     finishCowDrawing(svg);
@@ -1833,12 +1027,13 @@ function renderScatter() {
       .attr('fill', d => isRetained(d[k]) ? 'var(--bg)' : color).attr('stroke', color).attr('stroke-width', 1.5)
       .attr('data-price-state', d => coverageState(d[k]))
       .attr('stroke-dasharray', d => d[k].manual_entry ? '2 2' : null)
-      .on('mouseover', (e, d) => showTooltip(e, `<div class="tooltip-title">${escapeHtml(t(name))}</div><div class="tooltip-description">${escapeHtml(t(d[k].label))}</div><div class="tooltip-prices"><div class="tooltip-price">${usd(d[k].usd_lb)}<span class="tooltip-unit"> / lb</span></div></div><p class="tooltip-note">${escapeHtml(recordContext(d[k]))}</p>`))
+      .on('mouseover', (e, d) => showTooltip(e, `<div class="tooltip-title">${escapeHtml(t(name))}</div><div class="tooltip-description">${escapeHtml(t(d[k].label))}</div><div class="tooltip-prices"><div class="tooltip-price">${usd(d[k].usd_lb)}<span class="tooltip-unit"> / lb</span></div></div><p class="tooltip-note">${escapeHtml(priceMeta(d[k]))}</p>`))
       .on('mousemove', moveTooltip)
       .on('mouseout', hideTooltip);
     const close = d => k === 'ar' && d.us && Math.abs(d.us.usd_lb - d.ar.usd_lb) < 1.2; // sit left of the dot so labels don't collide
     pts.append('text').attr('x', d => x(d[k].usd_lb) - (close(d) ? 10 : 0)).attr('y', d => close(d) ? 3 : -9).attr('text-anchor', d => close(d) ? 'end' : 'middle')
-      .attr('font-family', 'Oswald').attr('font-size', '10px').attr('fill', color).text(d => usd(d[k].usd_lb) + (d[k].manual_entry ? ' †' : isRetained(d[k]) ? ' *' : ''));
+      .attr('font-family', 'Oswald').attr('font-size', '10px').attr('fill', color).text(d =>
+        (d[k].observation_status === 'estimate' ? '≈' : '') + usd(d[k].usd_lb) + (d[k].manual_entry ? ' †' : isRetained(d[k]) ? ' *' : ''));
   });
 }
 
@@ -1897,7 +1092,10 @@ function renderTreemap() {
     .attr('class', 'treemap-label')
     .attr('x', 8)
     .attr('y', 20)
-    .text(d => t(d.data.name));
+    .text(d => t(d.data.name))
+    .each(function(d) {
+      if (this.getComputedTextLength() + 16 > d.x1 - d.x0 || d.y1 - d.y0 < 26) this.remove();
+    });
 
   leafG.filter(d => d.x1 - d.x0 > 50 && d.y1 - d.y0 > 44)
     .append('text')
@@ -1910,21 +1108,35 @@ function renderTreemap() {
 
 // 6. FLOATING TOOLTIP
 const tooltip = $('#d3-floating-tooltip');
-function showTooltip(e, html) {
-  tooltip.innerHTML = html;
+let tooltipPointer;
+function showTooltip(e, content) {
+  const render = typeof content === 'function' ? content : null;
+  refreshMapTooltip = render ? () => {
+    tooltip.innerHTML = render();
+    moveTooltip(tooltipPointer);
+  } : null;
+  tooltip.innerHTML = render ? render() : content;
   tooltip.style.opacity = 1;
   moveTooltip(e);
 }
 function moveTooltip(e) {
+  tooltipPointer = {clientX:e.clientX, clientY:e.clientY};
   const {width, height} = tooltip.getBoundingClientRect();
   const margin = 12, gap = 16;
+  const headerBottom = $('.site-header').getBoundingClientRect().bottom;
+  const minTop = Math.max(margin, Math.ceil(headerBottom) + margin);
+  const maxTop = window.innerHeight - height - margin;
+  tooltip.style.visibility = maxTop < minTop ? 'hidden' : 'visible';
+  if (maxTop < minTop) return;
   const left = Math.min(Math.max(margin, e.clientX - width / 2), Math.max(margin, window.innerWidth - width - margin));
   const above = e.clientY - height - gap;
-  const top = above >= margin ? above : Math.max(margin, Math.min(e.clientY + gap, window.innerHeight - height - margin));
+  const preferredTop = above >= minTop ? above : e.clientY + gap;
+  const top = Math.max(minTop, Math.min(preferredTop, maxTop));
   tooltip.style.left = `${left}px`;
   tooltip.style.top = `${top}px`;
 }
 function hideTooltip() {
+  refreshMapTooltip = null;
   tooltip.style.opacity = 0;
 }
 
@@ -1938,7 +1150,10 @@ function fxLine(p) {
   if (!positiveNumber(p.fx_ars_per_usd)) return t("<br>USD conversion unavailable; FX provenance unknown");
   const date = p.fx_date || t('unknown date');
   const age = validPeriod(date) && date.length === 10 ? Math.floor((Date.now() - new Date(date + 'T00:00:00Z')) / 86400000) : null;
-  return t`<br>FX ${formatNumber(p.fx_ars_per_usd)} ARS/USD · ${escapeHtml(t(p.fx_basis || 'unknown basis'))} · ${escapeHtml(date)}${age != null ? t` · ${age} days old at viewing` : ''} · ${escapeHtml(t((p.fx_provenance || 'unknown').replaceAll('_',' ')))} provenance`;
+  const sourceUrl = p.fx_evidence?.receipt?.url;
+  const sourceLink = typeof sourceUrl === 'string' && /^https:\/\//i.test(sourceUrl)
+    ? ` · <a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">${t('Exchange rate source')}</a>` : '';
+  return t`<br>FX ${formatNumber(p.fx_ars_per_usd)} ARS/USD · ${escapeHtml(t(p.fx_basis || 'unknown basis'))} · ${escapeHtml(date)}${age != null ? t` · ${age} days old at viewing` : ''} · ${escapeHtml(t((p.fx_provenance || 'unknown').replaceAll('_',' ')))} provenance` + sourceLink;
 }
 function priceBlock(cut) {
   if (!PRICES) {
@@ -1947,19 +1162,30 @@ function priceBlock(cut) {
     return `<p>${message}</p>`;
   }
   const {ar, us} = priceOf(cut);
-  const one = (country, p, series, archived = false) => {
-    if (!p) return `<div class="price-evidence" data-price-state="missing"><b>${t(country)}</b><div class="price-state">${t('Missing')}</div><p>${missingCoverage(series)}</p></div>`;
-    return `<div class="price-evidence" data-price-state="${coverageState(p)}"><b>${t(country)}</b><br><span class="price-state">${t(p.unit_scale_unverified ? 'Price withheld' : archived ? 'Original Carrefour observation' : coverageLabel(p))}</span><div class="price-value">${p.unit_scale_unverified ? t('Price withheld') : validPrice(p) ? usd(p.usd_lb) + ' /lb' : p.manual_entry && positiveNumber(p.ars_kg) ? formatNumber(p.ars_kg) + ' ARS/kg' : t('USD unavailable')}</div>${p.manual_entry ? `<p>${escapeHtml(p.label)}</p>` : ''}${p.unit_scale_unverified ? `<p class="reference-note">${escapeHtml(retainedPriceEvidence(p))}</p>` : positiveNumber(p.ars_kg) ? `<div>${t("Native")} ${formatNumber(p.ars_kg)} ARS/kg</div>` : ''}<p>${escapeHtml(recordContext(p))}${country === 'Argentina' ? fxLine(p) : ''}<br>${t("Retrieved:")} ${escapeHtml(p.manual_entry ? t('Owner entry; date is the observation date') : p.retrieved_at || t('unknown; legacy receipt absent'))}<br>${t("Publication:")} ${escapeHtml(p.publication_date || t('unknown'))}${samplingContext(p) ? '<br>' + escapeHtml(samplingContext(p)) : ''}</p></div>`;
+  const one = (country, p, series) => {
+    if (!p) return `<div class="price-evidence" data-price-state="missing"><b>${t(country)}</b><p>${missingCoverage(series)}</p></div>`;
+    const native = positiveNumber(p.ars_kg) ? formatNumber(p.ars_kg) + ' ARS/kg' : '';
+    const value = p.unit_scale_unverified ? t('Price withheld') : validPrice(p) ? usd(p.usd_lb) + ' /lb' : native || t('USD unavailable');
+    const estimate = p.observation_status === 'estimate';
+    const sourceUrl = p.source_receipt?.url;
+    const productNote = p.source_receipt?.product_note;
+    const sourceLink = typeof sourceUrl === 'string' && /^https:\/\//i.test(sourceUrl)
+      ? `<a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">${t('Price source')}</a>`
+      : '';
+    const product = p.manual_entry || sourceLink ? `<p>${escapeHtml(t(p.label))}</p>` : '';
+    const note = typeof productNote === 'string' ? `<p>${escapeHtml(t(productNote))}</p>` : '';
+    const details = `<details><summary>${t('Price details')}</summary><p>${escapeHtml(recordContext(p))}${country === 'Argentina' ? fxLine(p) : ''}<br>${t("Retrieved:")} ${escapeHtml(p.manual_entry ? t('Owner entry; date is the observation date') : p.retrieved_at || t('unknown; legacy receipt absent'))}<br>${t("Publication:")} ${escapeHtml(p.publication_date || t('unknown'))}${samplingContext(p) ? '<br>' + escapeHtml(samplingContext(p)) : ''}</p>${estimate ? '' : note}${p.unit_scale_unverified ? `<p class="reference-note">${escapeHtml(retainedPriceEvidence(p))}</p>` : ''}</details>`;
+    return `<div class="price-evidence" data-price-state="${coverageState(p)}"><b>${t(country)}</b><div class="price-value">${estimate ? '≈ ' : ''}${value}</div>${native && validPrice(p) ? `<div>${native}</div>` : ''}<p>${escapeHtml(priceMeta(p))}</p>${product}${estimate ? note : ''}${sourceLink}${details}</div>`;
   };
   const key = cut.arSeries || cut.id;
   const original = PRICES.carrefour_originals?.[key];
-  const retained = original ? `<details class="retained-source"><summary>${t('Original Carrefour observation')}</summary>${one('Argentina',original,key,true)}</details>` : '';
+  const retained = original ? `<details class="retained-source"><summary>${t('Original Carrefour observation')}</summary>${one('Argentina',original,key)}</details>` : '';
   const automatic = ['ar','us'].map(country => {
     const key = cut[country === 'ar' ? 'arSeries' : 'usSeries'] || cut.id;
     const p = PRICES.manual_originals?.[country]?.[key];
     return p ? `<details class="retained-source"><summary>${t('Automatic observation beneath manual quote')}</summary>${one(country === 'ar' ? 'Argentina' : 'United States',p,key)}</details>` : '';
   }).join('');
-  return (!ar && !us ? `<p>${t('No verified price in this snapshot; another cut’s price is never substituted.')}</p>` : '') + one('Argentina',ar,cut.arSeries) + one('United States',us,cut.usSeries) + automatic + retained;
+  return one('Argentina',ar,cut.arSeries) + one('United States',us,cut.usSeries) + automatic + retained;
 }
 
 let lastFocusedBeforeModal = null;
@@ -2018,11 +1244,11 @@ function renderCutTools(cut) {
   panel.className = 'cut-takeaway';
   panel.setAttribute('aria-labelledby', 'butcher-note-heading');
   panel.innerHTML = `<h3 id="butcher-note-heading">${t('Butcher note')}</h3>
-    <p class="reference-note">${t('Names and preparation context to discuss with your butcher. Confirm bone, trim and portioning.')}</p>
-    <label class="sr-only" for="butcher-note">${t('Butcher note')}</label>
-    <textarea id="butcher-note" class="copy-text" readonly rows="7"></textarea>
+    <p class="reference-note">${t('Take this to the counter. Ask to see the piece, then tell the butcher whether to leave the bone in, what to trim, and how thick to cut it.')}</p>
     <div class="cut-copy-actions"><button id="copy-butcher-note" class="directory-cut" type="button">${t('Copy note')}</button>
     <button id="copy-cut-link" class="directory-cut" type="button">${t('Copy cut link')}</button></div>
+    <label class="sr-only" for="butcher-note">${t('Butcher note')}</label>
+    <textarea id="butcher-note" class="copy-text" readonly rows="4"></textarea>
     <label id="cut-link-fallback-label" for="cut-link-fallback" hidden>${t('Cut link')}</label>
     <textarea id="cut-link-fallback" class="copy-text" readonly rows="2" hidden></textarea>
     <p id="cut-copy-status" class="reference-note" role="status"></p>`;
@@ -2050,8 +1276,7 @@ function renderCutTools(cut) {
     const link = ReferenceTools.cutUrl(location.href,cut.id,language);
     if (link) copyText(link, $('#cut-link-fallback',panel), 'Cut link copied.');
   });
-  // Keep the practical takeaway near the name, before detailed price evidence.
-  $('#modal-cut-title').insertAdjacentElement('afterend',panel);
+  $('#cut-dossier-intro').insertAdjacentElement('afterend',panel);
 }
 function syncCutFromLocation() {
   let requested = null;
@@ -2085,47 +1310,48 @@ function openCutModal(cut) {
   activeModal = () => openCutModal(cut);
   if (typeof cutList !== "undefined" && cutList.includes(cut.id)) cutIndex = cutList.indexOf(cut.id);
   const cutImg = CUT_IMAGE_MAP[cut.id];
-  const heroHtml = cutImg ? `<div class="modal-cut-hero"><img src="${cutImg}" alt="${escapeHtml(cut.n)}" class="modal-cut-illustration"><p class="reference-note">${t("Cut illustration · product specification unverified")}</p></div>` : '';
+  const heroHtml = cutImg ? `<figure class="modal-cut-hero"><img src="${cutImg}" alt="" class="modal-cut-illustration"><figcaption class="reference-note">${t("Cut illustration")}</figcaption></figure>` : '';
+  const name = `<h2 id="modal-cut-title">${escapeHtml(cut.n)}</h2><p class="dossier-equivalent">${escapeHtml(t(cut.eq))}</p>`;
   if (EXTRA_CUTS.includes(cut)) {
-    modalContent.innerHTML = `${heroHtml}<h2 id="modal-cut-title">${escapeHtml(cut.n)}</h2><p>${escapeHtml(t(cut.eq))}</p><p>${escapeHtml(t(cut.info))}</p><p class="reference-note">${escapeHtml(t(cut.relationship.type))}</p>${priceBlock(cut)}<p>${t(priceOf(cut).us ? "Manual observations keep their own dates and units; availability and product specifications are unverified." : "US price is not connected for this entry. Argentine catalog observations retain their original availability and FX dates; they do not establish a current offer.")}</p>`;
+    modalContent.innerHTML = `
+      <div class="cut-dossier-intro" id="cut-dossier-intro">
+        <div>${name}<p>${escapeHtml(t(cut.info))}</p><p class="reference-note">${escapeHtml(t(cut.relationship.type))}</p></div>
+        ${heroHtml}
+      </div>
+      <h3 class="dossier-section-title">${t('Stored price evidence')}</h3>
+      <div class="dossier-prices">${priceBlock(cut)}</div>`;
     renderCutTools(cut);
     focusModal();
     return;
   }
   const primal = WHOLESALE_PRIMALS.find(p => p.key === cut.us) || WHOLESALE_PRIMALS[0];
   modalContent.innerHTML = `
-    <div class="cut-dossier-heading" style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
-      <span style="font-family:'Oswald';font-size:.84rem;letter-spacing:.1em;text-transform:uppercase;color:var(--red);font-weight:700">${t("Retail Cut Dossier")}</span>
-      <span style="font-size:.8rem;color:var(--mut)">${t`US primal: ${primal.n}`}</span>
-    </div>
-    ${heroHtml}
-    <h2 id="modal-cut-title" style="font-family:'Playfair Display',serif;font-size:2.4rem;margin:0 0 4px;color:var(--ink)">${escapeHtml(cut.n)}</h2>
-    <div style="font-size:1.05rem;color:var(--navy);margin-bottom:16px">
-      ${t("Name / qualified relationship:")} <b>${escapeHtml(t(cut.eq))}</b><p class="reference-note">${t("Anatomical overlap or cooking context does not establish interchangeable specifications.")} ${escapeHtml(t(cut.relationship.type))}.${cut.relationship.source ? ` <a href="${cut.relationship.source}" target="_blank" rel="noopener">${t("Reference source")}</a>` : ''}</p>
-    </div>
-
-    <div class="cut-dossier-grid">
+    <div class="cut-dossier-intro" id="cut-dossier-intro">
       <div>
-        <p style="margin:0 0 8px;font-size:.92rem;line-height:1.5">${escapeHtml(t(cut.info))}</p>
+        <p class="eyebrow">${t`US primal: ${primal.n}`}</p>
+        ${name}
+        <p class="reference-note">${escapeHtml(t(cut.relationship.type))}.${cut.relationship.source ? ` <a href="${cut.relationship.source}" target="_blank" rel="noopener">${t("Reference source")}</a>` : ''}</p>
+        <p>${escapeHtml(t(cut.info))}</p>
         <div class="cut-traits">
-          <div><b>${t("Cooking:")}</b> <span style="color:var(--red);text-transform:capitalize">${t(cut.how)}</span></div>
-          <div><b>${t("Editorial tenderness:")}</b> <span>${formatNumber(cut.tenderness)}/10</span></div>
-          <div><b>${t("Editorial marbling:")}</b> <span>${formatNumber(cut.marbling)}/5</span></div>
+          <span><b>${t("Cooking:")}</b> ${t(cut.how)}</span>
+          <span><b>${t("Editorial tenderness:")}</b> ${formatNumber(cut.tenderness)}/10</span>
+          <span><b>${t("Editorial marbling:")}</b> ${formatNumber(cut.marbling)}/5</span>
         </div>
       </div>
-      <div>${priceBlock(cut)}</div>
+      ${heroHtml}
     </div>
 
-    <!-- D3 Radar Sensory Spider Chart inside Modal -->
-    <div style="background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:20px">
-      <div style="display:flex;justify-content:space-between;align-items:center;font-size:.82rem;font-family:'Oswald';text-transform:uppercase;margin-bottom:8px">
-        <b>${t("Editorial trait illustration")}</b>
-        <span style="color:var(--red)">■ ${cut.n}</span>
-      </div>
-      <p class="reference-note">${t("Heuristic scores, not measured flavor, USDA grades, or safety guidance.")}</p><svg id="modal-radar-svg" aria-hidden="true" style="display:block;margin:0 auto;width:100%;max-width:260px;height:200px"></svg><div id="radar-table"></div>
-    </div>
+    <h3 class="dossier-section-title">${t('Stored price evidence')}</h3>
+    <div class="dossier-prices">${priceBlock(cut)}</div>
 
-    <a href="https://www.google.com/search?q=${encodeURIComponent(language === 'es-AR' ? cut.n + ' recetas' : cut.n + ' ' + cut.eq + ' beef recipe')}" target="_blank" rel="noopener" style="display:block;text-align:center;padding:12px;background:var(--ink);color:#fff;border-radius:30px;font-family:'Oswald';font-size:.88rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none">
+    <section class="dossier-radar">
+      <h3 class="dossier-section-title">${t("Editorial trait illustration")}</h3>
+      <p class="reference-note">${t("Heuristic scores, not measured flavor, USDA grades, or safety guidance.")}</p>
+      <svg id="modal-radar-svg" aria-hidden="true"></svg>
+      <div id="radar-table"></div>
+    </section>
+
+    <a class="dossier-recipe" href="https://www.google.com/search?q=${encodeURIComponent(language === 'es-AR' ? cut.n + ' recetas' : cut.n + ' ' + cut.eq + ' beef recipe')}" target="_blank" rel="noopener">
       ${t`Search the web for ${cut.n} recipes →`}
     </a>
   `;
@@ -2211,7 +1437,7 @@ modalOverlay.addEventListener('close', () => {
 modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeCutModal(); });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Tab' || !modalOverlay.open) return;
-  const controls = [...modalOverlay.querySelectorAll('button, a[href], input, textarea, [tabindex]:not([tabindex="-1"])')].filter(el => !el.disabled && el.getClientRects().length);
+  const controls = [...modalOverlay.querySelectorAll('button, a[href], input, textarea, summary, [tabindex]:not([tabindex="-1"])')].filter(el => !el.disabled && el.getClientRects().length);
   const first = controls[0], last = controls[controls.length - 1];
   if (!first) return;
   if (!modalOverlay.contains(document.activeElement) || (e.shiftKey && document.activeElement === first) || (!e.shiftKey && document.activeElement === last)) {
@@ -2247,13 +1473,20 @@ function cutButton(cut) {
 }
 let lastSearch = null;
 function filterAndOpenCut(query, activate = true) {
-  lastSearch = query;
   const results = $('#cut-results'); results.replaceChildren();
-  if (!query.trim()) { $('#search-status').textContent = t('Enter a cut name, or browse the full directory.'); return; }
+  const status = $('#search-status');
+  if (!query.trim()) {
+    lastSearch = null;
+    status.textContent = activate ? t('Enter a cut name, or browse the full directory.') : '';
+    return;
+  }
+  lastSearch = query;
   const matches = searchCuts(query);
-  $('#search-status').textContent = matches.length ? (matches.length === 1 ? t('One matching cut.') : t`${matches.length} matching cuts.`) : t('No matching cut. Try another name or browse the full directory.');
-  if (matches.length === 1 && activate) openCutModal(matches[0]);
-  else { matches.forEach(c => results.append(cutButton(c))); if (matches.length && activate) results.querySelector('button').focus(); }
+  status.textContent = matches.length ? (matches.length === 1 ? t('One matching cut.') : t`${matches.length} matching cuts.`) : t('No matching cut. Try another name or browse the full directory.');
+  results.append(...matches.map(cutButton));
+  if (!activate) return;
+  if (matches.length === 1) openCutModal(matches[0]);
+  else if (matches.length > 1) results.querySelector('button').focus();
 }
 function renderDirectories() {
   $('#cut-directory').replaceChildren(...ALL_CUTS.map(cutButton));
@@ -2261,43 +1494,18 @@ function renderDirectories() {
   WHOLESALE_PRIMALS.forEach(p => { const b = document.createElement('button'); b.type = 'button'; b.className = 'directory-cut'; b.textContent = t`US primal: ${p.n}`; b.addEventListener('click',() => openPrimalModal(p)); $('#primal-directory').append(b); });
 }
 renderDirectories();
-$$('.cut-card').forEach(card => card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); } }));
-
-$('#quick-cut-btn').addEventListener('click', () => filterAndOpenCut($('#quick-cut-input').value));
-$('#quick-cut-input').addEventListener('keydown', e => {
-  if (e.key === 'Enter') {
-    e.preventDefault(); // Search may move focus to a result; do not activate it with this Enter.
-    filterAndOpenCut(e.target.value);
-  }
-});
-$('#nav-search-input').addEventListener('keydown', e => {
-  if (e.key === 'Enter') {
-    e.preventDefault(); // Search may move focus to a result; do not activate it with this Enter.
-    filterAndOpenCut(e.target.value);
-  }
+const cutInput = $('#quick-cut-input');
+cutInput.addEventListener('input', () => filterAndOpenCut(cutInput.value, false));
+$('#cut-search').addEventListener('submit', e => {
+  e.preventDefault();
+  filterAndOpenCut(cutInput.value);
 });
 
-$$('.extra-cut').forEach(button => button.addEventListener('click', () => openCutModal(BY_ID[button.dataset.cut])));
+$$('.cut-chip, .cut-card, .extra-cut').forEach(button => {
+  button.addEventListener('click', () => openCutModal(BY_ID[button.dataset.cut]));
+});
 
-// Chips click
-$$('.cut-chip').forEach(btn => btn.addEventListener('click', e => {
-  const cid = e.target.dataset.cut;
-  const cut = BY_ID[cid] || RETAIL_CUTS[0];
-  openCutModal(cut);
-}));
-
-// Popular cuts cards click
-$$('.cut-card').forEach(card => card.addEventListener('click', e => {
-  const cid = e.currentTarget.dataset.cut;
-  const cut = BY_ID[cid] || RETAIL_CUTS[0];
-  openCutModal(cut);
-}));
-
-$('#btn-retail-cow').setAttribute('data-i18n-aria-label','Browse all Argentine cuts');
-$('#btn-retail-cow').setAttribute('aria-label',t('Browse all Argentine cuts'));
 $('#btn-retail-cow').addEventListener('click', () => { $('.reference-directory').open = true; $('#cut-directory button').focus(); });
-$('#btn-wholesale-cow').setAttribute('data-i18n-aria-label','Browse all U.S. primals');
-$('#btn-wholesale-cow').setAttribute('aria-label',t('Browse all U.S. primals'));
 $('#btn-wholesale-cow').addEventListener('click', () => { $('.reference-directory').open = true; $('#primal-directory button').focus(); });
 
 // Carousel buttons
@@ -2321,7 +1529,7 @@ window.addEventListener('resize', () => {
 
 renderSankey();
 renderScatter();
-renderTreemap();
+document.fonts.ready.then(renderTreemap);
 
 // 10. STORED PRICE EVIDENCE AND TEXT ALTERNATIVES
 function safeUsd(p) { return validPrice(p) ? usd(p.usd_lb) : t('Not available'); }
@@ -2347,14 +1555,14 @@ function renderPrices() {
     : PRICES && manualPriceCount ? t`${manualPriceCount} manual quotes selected from data/manual-prices.json. Their own dates and native units are preserved; automatic observations remain in the evidence table.` : '';
   if (!PRICES) {
     if (priceLoadState === 'loading') {
-      $$('.cut-card-price').forEach(el => { el.textContent = t('Loading stored prices…'); });
+      $$('.cut-card-price').forEach(el => { el.hidden = false; el.textContent = t('Loading stored prices…'); });
       $('#market-price').textContent = t('Loading stored prices…'); $('#market-change').textContent = '';
       $('#market-sub').textContent = '';
       $('#data-note').textContent = t('Loading stored price evidence. The atlas does not stream live prices.');
       renderTable('price-table',t('Loading stored prices…'),[t('Status')],[[t('Loading stored prices…')]]);
       renderScatter(); return;
     }
-    $$('.cut-card-price').forEach(el => { el.textContent = t('Price data unavailable'); });
+    $$('.cut-card-price').forEach(el => { el.hidden = true; });
     $('#market-price').textContent = t('Not available'); $('#market-change').textContent = '';
     $('#market-sub').textContent = t('Stored price data could not be validated or loaded.');
     $('#data-note').textContent = t('Price data unavailable. The cut directory remains usable. Restart the public-file launcher and reload to retry.');
@@ -2365,8 +1573,9 @@ function renderPrices() {
   $('#market-price').innerHTML = !validPrice(us) && positiveNumber(us?.ars_kg) && !us.unit_scale_unverified ? `${formatNumber(us.ars_kg)} <span>ARS/kg</span>` : `${safeUsd(us)} <span>/ lb</span>`;
   $('#market-change').textContent = validPrice(us) && positiveNumber(us.prev_usd_lb) ? t`${formatNumber((us.usd_lb/us.prev_usd_lb-1)*100, {minimumFractionDigits:1, maximumFractionDigits:1})}% vs previous available observation (${us.prev_period || t('date unknown')})` : t('Previous observation unavailable');
   const arBenchmark = !validPrice(ar) && positiveNumber(ar?.ars_kg) && !ar.unit_scale_unverified ? `${formatNumber(ar.ars_kg)} ARS/kg` : `${safeUsd(ar)}/lb`;
-  $('#market-sub').textContent = t`US ${safePeriod(us)} · Argentina ${arBenchmark}, ${safePeriod(ar)} · survey context, different geography` + ' · ' + [us, ar].filter(Boolean).map(p => `${p.source || t('Unknown source')}: ${t(coverageLabel(p))}`).join(' · ');
+  $('#market-sub').textContent = [us && priceMeta(us), ar && `${t('Argentina')} ${arBenchmark} · ${priceMeta(ar)}`].filter(Boolean).join(' / ');
   $$('.cut-card-price').forEach(el => {
+    el.hidden = false;
     const cut = BY_ID[el.closest?.('[data-cut]')?.dataset?.cut];
     const p = cut ? priceOf(cut) : {ar:PRICES.ar[el.dataset.ar],us:PRICES.us[el.dataset.us]};
     el.innerHTML = priceLine(p.ar,p.us);
@@ -2390,7 +1599,7 @@ function renderPrices() {
     p.retrieved_at || t('Retrieval unknown')]);
   renderTable('price-table',t('All stored observations; unverified unit scales are withheld from comparisons. Other comparisons require product, geography, method and interval qualifications.'),[t('Observation'),t('USD/lb'),t('Native / retained evidence'),t('Source and status'),t('FX lineage'),t('Retrieval')],rows);
   const attempts = Object.entries(PRICES.source_status || {}).map(([name,p]) => t`${name}: ${t(String(p.status || 'unknown').replaceAll('_',' '))}, attempt ${p.attempted_at || t('unknown')}`).join('; ');
-  $('#data-note').textContent = t`IPCVA AMBA survey prices, BLS U.S. monthly averages, INDEC GBA averages, USDA advertised features and sampled Carrefour references differ in product, method, interval and geography. IPCVA is primary for the Argentine cuts it covers. Read the observation dates and qualifications in the price table. Snapshot assembly is not source retrieval. Latest returned valuation FX: ${PRICES.fx.latest?.date || t('unknown date')}; IPCVA uses its own matching monthly quote mean. Inferred legacy FX is not original receipt proof. Source attempts: ${attempts}. Illustrations, trait scores and value shares are explanatory references. Prices do not establish current availability or interchangeable products.`;
+  $('#data-note').textContent = t`IPCVA AMBA survey prices, BLS U.S. monthly averages, INDEC GBA averages, USDA advertised features and dated retailer listings differ in product, method, interval and geography. IPCVA is primary for the Argentine cuts it covers. Read the observation dates and qualifications in the price table. Snapshot assembly is not source retrieval. Latest returned valuation FX: ${PRICES.fx.latest?.date || t('unknown date')}; IPCVA uses its own matching monthly quote mean. Inferred legacy FX is not original receipt proof. Source attempts: ${attempts}. Illustrations, trait scores and value shares are explanatory references. Prices do not establish current availability or interchangeable products.`;
   renderScatter();
 }
 renderReferenceTables();
@@ -2426,6 +1635,7 @@ function acceptPrices(prices) {
   PRICES = prices;
   priceLoadState = prices ? 'ready' : 'unavailable';
   renderPrices();
+  refreshMapTooltip?.();
   refreshActiveModal();
 }
 async function readPriceFile(path) {
@@ -2439,7 +1649,46 @@ async function readPriceFile(path) {
     try { return JSON.parse(text); } catch { throw new Error('Invalid JSON; check commas and quotation marks'); }
   } finally { clearTimeout(timer); }
 }
+function readBundledPrices() {
+  // Classic scripts can load alongside a local HTML file where fetch cannot.
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'data/prices.js';
+    script.onload = () => {
+      const prices = globalThis.BeefChartSavedPrices;
+      delete globalThis.BeefChartSavedPrices;
+      script.remove();
+      resolve(prices);
+    };
+    script.onerror = () => {
+      script.remove();
+      reject(new Error('Saved prices could not be loaded'));
+    };
+    document.head.append(script);
+  });
+}
 async function loadPriceFiles() {
+  if (location.protocol === 'file:') {
+    let prices;
+    try { prices = validatePrices(await readBundledPrices()); } catch { /* The local server remains available as a fallback. */ }
+    if (prices) {
+      acceptPrices(prices);
+      return;
+    }
+    const link = $('#local-price-link');
+    const preview = new URL(link.href);
+    const syncPreviewLink = () => {
+      preview.search = location.search;
+      preview.hash = location.hash;
+      preview.searchParams.set('lang', language);
+      link.href = preview.href;
+    };
+    syncPreviewLink();
+    link.addEventListener('click', syncPreviewLink);
+    $('#local-price-help').hidden = false;
+    acceptPrices(null);
+    return;
+  }
   const [automatic,manual] = await Promise.allSettled([
     readPriceFile('data/prices.json').then(validatePrices),
     readPriceFile('data/manual-prices.json')
@@ -2467,8 +1716,8 @@ else window.addEventListener('resize', updateHeaderOffset);
 
 const readerViewport = window.matchMedia('(max-width: 600px)');
 function syncReaderView() {
-  // Only open on entering the reader width; preserve choices within a viewport.
-  if (readerViewport.matches) $$('.chart-data').forEach(el => { el.open = true; });
+  // Open the tables that replace hidden charts on narrow screens.
+  if (readerViewport.matches) $$('#price-data, #flow-data').forEach(el => { el.open = true; });
 }
 syncReaderView();
 readerViewport.addEventListener('change', syncReaderView);

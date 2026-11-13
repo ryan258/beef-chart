@@ -1,4 +1,4 @@
-/* English source copy → castellano rioplatense, with light porteño phrasing.
+/* English source copy → castellano rioplatense, with a porteño cook's voice in editorial copy.
  * Cut names and source identifiers remain cross-cultural references.
  * Translation changes presentation only: never mutate the stored price evidence.
  */
@@ -49,7 +49,7 @@ const SPANISH = {
   "See price coverage for all 24 cuts": "Mirá la cobertura de precios de los 24 cortes",
   "Coverage counts connected observations, not equivalent purchase specifications. Retained references keep their original dates. Missing prices are never substituted.": "La cobertura cuenta observaciones conectadas; no establece especificaciones de compra equivalentes. Las referencias conservadas mantienen sus fechas originales. Los precios faltantes nunca se sustituyen.",
   "○ / * Retained reference": "○ / * Referencia conservada",
-  "Only connected USD/lb observations are plotted. Hollow dots and * mark retained references; dashed lines include a retained price. Native-only, withheld and missing prices appear in the coverage table.": "El gráfico muestra solo observaciones conectadas en USD/lb. Los puntos vacíos y el * señalan referencias conservadas; las líneas discontinuas incluyen un precio conservado. La tabla de cobertura muestra precios solo en moneda de origen, no publicados y faltantes.",
+  "Only connected USD/lb observations are plotted. Hollow dots and * mark retained references; dashed lines include a retained price. The coverage table shows native and missing prices. The full price table also includes withheld historical evidence.": "El gráfico muestra solo observaciones conectadas en USD/lb. Los puntos vacíos y el * señalan referencias conservadas; las líneas discontinuas incluyen un precio conservado. La tabla de cobertura muestra los precios en moneda de origen y los faltantes. La tabla completa también conserva la evidencia histórica de los precios no publicados.",
   "Check coverage and missing prices →": "Mirá la cobertura y los precios faltantes →",
   "This illustration does not use the stored cut prices.": "Esta ilustración no utiliza los precios guardados de los cortes.",
   "Cut images are illustrations, not photographs of the surveyed products. Prices retain their source, date and status.": "Las imágenes de los cortes son ilustraciones, no fotografías de los productos relevados. Los precios conservan su fuente, fecha y estado.",
@@ -68,14 +68,78 @@ const SPANISH = {
   "Store-count-weighted national advertised features": "Precios promocionales nacionales ponderados por la cantidad de locales",
   " · Advertisement ending dates {0}–{1}; individual offer dates vary": " · Fechas de finalización de las promociones {0}–{1}; las fechas de cada oferta varían",
   "Monthly arithmetic mean of BCRA published USD quotes": "Promedio aritmético mensual de las cotizaciones del dólar publicadas por el BCRA",
+  "BCRA published daily USD quote": "Cotización diaria del dólar publicada por el BCRA",
+  "Exchange rate source": "Fuente del tipo de cambio",
   "Original Carrefour observation": "Observación original de Carrefour",
   "Monthly survey of butcher shops and supermarkets": "Relevamiento mensual de carnicerías y supermercados",
   "AMBA (Buenos Aires metropolitan area)": "AMBA (Área Metropolitana de Buenos Aires)",
   "IPCVA AMBA monthly survey is primary for covered cuts. Original Carrefour observations keep their own dates and remain available in the table and cut details.": "El relevamiento mensual del IPCVA en el AMBA es la fuente principal para los cortes cubiertos. Las observaciones originales de Carrefour conservan sus propias fechas y siguen disponibles en la tabla y en el detalle de cada corte.",
-  "The Cow, Two Ways — Same Animal. Different Perspective.": "La vaca, de dos maneras — El mismo animal, otra mirada.",
-  "The Cow, Two Ways": "La vaca, de dos maneras",
+  "Meat Cut Atlas": "Atlas de cortes",
   "Skip to the cut explorer": "Saltá al explorador de cortes",
   "Language": "Idioma",
+  "Atlas": "Atlas",
+  "Animal guides": "Guías por animal",
+  "Price tools": "Precios",
+  "Maps": "Mapas",
+  "Cuts": "Cortes",
+  "Anatomy": "Anatomía",
+  "Sources": "Fuentes",
+  "Argentina ↔ United States": "Argentina ↔ Estados Unidos",
+  "Tell me what you're making. I'll show you where the cut comes from, what to ask for in Argentina or the U.S., and how I'd cook it. The prices we've saved are right there with it.": "Vení, que esto te lo cuento bajito. La misma vaca se desposta distinto acá y en Estados Unidos. Elegí un corte y chusmeá cómo pedirlo, cómo cocinarlo y qué precios quedaron anotados.",
+  "Ribeye or entraña": "Bife ancho o entraña",
+  "Search": "Buscar",
+  "Try a cut": "Probá con",
+  "Pick a cut and I'll show you what it's called, how I'd cook it, and what prices we have. Watch where the other map lights up to see where the cuts overlap.": "Tocá un corte y te cuento cómo se llama, qué le va en la cocina y qué precios encontramos. Fijate dónde se pinta el otro mapa. Ahí se pisan los dos despostes.",
+  "Browse cuts": "Ver cortes",
+  "Browse regions": "Ver regiones",
+  "Compare retail prices": "Compará precios minoristas",
+  "Cut gallery": "Galería de cortes",
+  "Anatomy and value": "Anatomía y valor",
+  "About this atlas": "Sobre este atlas",
+  "Stored price evidence": "Precios guardados y sus fuentes",
+  "US dollars per pound": "Dólares estadounidenses por libra",
+  "Hatching marks lomo, entraña and peceto as layered cuts.": "El rayado señala las capas del lomo, la entraña y el peceto.",
+  "Price table": "Tabla de precios",
+  "Price details": "Detalles del precio",
+  "Cut illustration": "Ilustración del corte",
+  "Estimate": "Estimación",
+  "≈ Estimate": "≈ Estimación",
+  "Estimates: {0}.": "Estimaciones: {0}.",
+  "Manual quote": "Precio manual",
+  "Unavailable at listed store": "Sin disponibilidad en el local indicado",
+  "Ads ending {0}–{1}": "Ofertas que terminan entre {0} y {1}",
+  "{0} of {1} cuts have USD/lb prices on both sides.": "{0} de {1} cortes tienen precio en USD/libra en ambos países.",
+  "Estimate from a comparable cut": "Estimación a partir de un corte comparable",
+  "Beef neck (estimate)": "Cogote vacuno (estimación)",
+  "Based on the IPCVA average for carnaza común, which includes cogote.": "Basado en el promedio del IPCVA para carnaza común, que incluye el cogote.",
+  "Based on the BLS average for boneless chuck roast.": "Basado en el promedio del BLS para el asado de aguja deshuesado.",
+  "Frozen Wagyu rose meat from Uruguay. The seller lists the price per pound separately from the estimated piece price.": "Matambre Wagyu congelado de Uruguay. El comercio publica el precio por libra aparte del precio estimado por pieza.",
+  "Raw beef thymus. The default online price is shown. Local price and stock depend on delivery area.": "Timo vacuno crudo. Se muestra el precio general en línea. El precio y el stock locales dependen de la zona de entrega.",
+  "Bone-in fore shank. The listing does not specify cross-cut thickness. H-E-B posted this price but did not sell the item at the displayed store.": "Garrón delantero con hueso. La ficha no indica el espesor del corte. H-E-B publicó el precio y señaló que el producto no se vendía en el local mostrado.",
+  "Prices load through the local server.": "Los precios se cargan desde el servidor local.",
+  "Open Beef Chart with prices": "Abrí Beef Chart con precios",
+  "Open a cut to see the exact product, its observation date, and any withheld price evidence.": "Abrí un corte para ver el producto exacto, la fecha de observación y los precios no publicados.",
+  "Price source": "Fuente del precio",
+  "Listed price from a single retailer": "Precio publicado por un solo comercio",
+  "Strip steak, bone-in": "Bife angosto con hueso",
+  "Raw beef shoulder cut. Bone and trim unspecified.": "Corte vacuno crudo del delantero. Hueso y recorte sin especificar.",
+  "The retailer lists this as an indicative in-store price.": "El comercio indica que este precio en el local es orientativo.",
+  "Whole rump cap with its fat cover.": "Tapa de cuadril entera con su capa de grasa.",
+  "Beef chest cut. Point and flat trim unspecified.": "Corte del pecho vacuno. Recorte de la punta y la parte plana sin especificar.",
+  "Whole bone-in hind shank, French trimmed.": "Garrón trasero entero con hueso y recorte francés.",
+  "Bone-in rear loin. The retailer does not specify whether tenderloin is included.": "Corte trasero del lomo con hueso. El comercio no aclara si incluye solomillo.",
+  "Bone-in rear loin at the posted price. The listing leaves tenderloin inclusion unspecified and its price data marks VAT as excluded.": "Corte trasero del lomo con hueso al precio publicado. La ficha no aclara si incluye solomillo y marca el precio sin IVA.",
+  "Beef kidney listed by the kilogram.": "Riñón vacuno publicado por kilo.",
+  "Raw beef tongue listed by the kilogram and sold by the piece.": "Lengua vacuna cruda publicada por kilo y vendida por pieza.",
+  "The retailer lists this product as molleja de corazón.": "El comercio publica este producto como molleja de corazón.",
+  "Whole frozen picanha roast. The one-time price is charged by actual weight.": "Picaña entera congelada. El precio de compra individual se cobra según el peso real.",
+  "Whole beef kidney. The seller ships its meat frozen.": "Riñón vacuno entero. El comercio envía su carne congelada.",
+  "Whole frozen grass-fed beef tongue.": "Lengua vacuna entera congelada de animales alimentados a pasto.",
+  "Boneless Choice shoulder clod at the Oakland store's regular price.": "Paleta Choice deshuesada al precio regular del local de Oakland.",
+  "Boneless Choice shoulder clod at the Oakland store's posted sale price. The regular price shown is $6.29/lb.": "Paleta Choice deshuesada al precio de oferta publicado por el local de Oakland. El precio regular que figura es US$6,29/lb.",
+  "Boneless Beef Neck Roast": "Cogote vacuno deshuesado",
+  "Boneless grass-fed beef neck roast from one Michigan farm. The shop lists the price per pound.": "Cogote vacuno deshuesado de animales alimentados a pasto en una granja de Michigan. El comercio publica el precio por libra.",
+  "Boneless hind shank in a one-pound package. Kobe is the seller’s wording.": "Garrón trasero deshuesado en un paquete de una libra. Kobe es la denominación del comercio.",
   "Explore": "Explorá",
   "Compare": "Compará",
   "Data": "Datos",
@@ -156,7 +220,7 @@ const SPANISH = {
   "Featured cuts · retail price per lb": "Cortes destacados · precio minorista por libra",
   "Better data.<br>A richer story.": "Más datos.<br>Más charla de sobremesa.",
   "Back to the explorer &nbsp;↗": "Volvé a los cortes &nbsp;↗",
-  "Beyond the usual cuts": "También hay lugar para las achuras",
+  "Bone-in steak and offal": "El bife con hueso y las achuras",
   "Bone-in steak, sweetbreads, kidney, and tongue. Argentine retail listings; US prices are not yet connected.": "Bife con hueso, mollejas, riñón y lengua. Publicaciones minoristas argentinas; todavía no hay precios vinculados de EE. UU.",
   "Bone-in steak": "Bife con hueso",
   "Sweetbreads · gland unverified": "Mollejas · glándula sin verificar",
@@ -269,39 +333,39 @@ const SPANISH = {
   "Bone-in strip / Costeleta / Chuleta": "Costeleta / chuleta / bone-in strip",
   "Sweetbreads / gland unspecified": "Mollejas / glándula sin especificar",
   "Beef kidney / Riñones": "Riñón vacuno / riñones",
-  "Connective-tissue rich neck. Hearty stews, puchero, and flavorful ground chuck.": "Carne del cuello, rica en tejido conectivo. Va bien en guisos, pucheros y carne picada con mucho sabor.",
-  "Shoulder rib-end. Heavily marbled, flavorful roasts, and the chuck-eye steak.": "Zona delantera junto a las costillas, con grasa entreverada. Da piezas sabrosas para cocción lenta y el bife llamado chuck eye.",
-  "Shoulder clod & top blade. Yields the prized flat iron steak.": "Región de la paleta y la parte superior de la escápula. De allí sale el corte conocido como flat iron.",
-  "Chest meat (flat and point). Barbecue smokehouse staple and corned beef.": "Carne del pecho, con las porciones llamadas flat y point. Un clásico del ahumado estadounidense y del corned beef.",
-  "Front leg cross-cut osso buco with marrow.": "Parte baja de la pata delantera. Cortada transversalmente con hueso y caracú, da el osobuco.",
-  "The king of steaks. Generous marbling, ribeye eye (ojo de bife) and spinalis cap.": "Un señor bife: grasa entreverada, ojo de bife y la tapa que lo rodea, formada por el músculo espinal.",
-  "Cross-cut short ribs sawn across bone into long strips. The asado signature.": "Costillas cortadas transversalmente en tiras. Un infaltable de la parrilla.",
-  "Thin superficial muscle over ribs and flank; not flank flap. Preparation and membrane treatment vary.": "Músculo fino y superficial que cubre costillas y flanco; no es flank flap. La preparación y el tratamiento de la membrana varían.",
-  "Strip loin, known as bife de chorizo. Firm bite, rich fat ribbon.": "El bife de chorizo: carne firme y una franja de grasa al costado. En EE. UU. lo vas a encontrar como strip loin.",
-  "Broad abdominal-wall preparation. SENASA distinguishes vacío from bife de vacío; U.S. flank is qualified context, not an exact order equivalent.": "Corte amplio de la pared abdominal. SENASA distingue vacío de bife de vacío; el flank estadounidense sirve como referencia parcial, no como equivalencia exacta para pedir en la carnicería.",
-  "Rump cap with thick fat layer. Brazilian picanha favorite.": "Tapa del cuadril con una capa gruesa de grasa. En Brasil es la famosa picanha.",
-  "Upper rump. Lean, beefy, excellent for everyday grilling and roasts.": "Parte superior del cuarto trasero. Magro y sabroso, rendidor para la parrilla de todos los días o para el horno.",
-  "Triangular muscle at the bottom of the sirloin. Santa Maria BBQ star.": "Músculo triangular de la parte inferior del sirloin. En EE. UU. es el tri-tip, protagonista del asado al estilo Santa María.",
-  "Front of thigh. Lean everyday steaks, milanesa, and stir-fry.": "Parte delantera del muslo. Magra, para bifes de todos los días, milanesas o salteados.",
-  "Inner thigh. Commonly used for milanesas; traditions and preparation vary.": "Cara interna del muslo. Muy usada para milanesas; las costumbres y la preparación varían.",
-  "Outer rear thigh. Lean, suited for pot roasts or deli roast beef.": "Cara externa del muslo trasero. Magra, apta para cocción lenta en olla o roast beef para cortar en fetas.",
-  "Hind leg shank, rich in gelatin for locro and winter stews.": "Parte baja de la pata trasera, rica en gelatina. Va de diez para el locro y los guisos de invierno.",
-  "The tenderest muscle in the animal. Melt-in-mouth filet mignon.": "El músculo más tierno del animal. De acá sale el filet mignon, bien suave al comer.",
-  "Diaphragm steak. Intensely beefy, grilled blazing hot over embers.": "Corte del diafragma, de sabor intenso. Un clásico para cocinar sobre brasas bien fuertes.",
-  "Very lean cylindrical muscle. Sliced paper-thin for vitel toné.": "Músculo cilíndrico y muy magro. Cortado en fetas finitas, un clásico del vitel toné.",
-  "Bone-in steak; regional cutting styles vary. Kept separate from boneless bife de chorizo and T-bone with tenderloin.": "Bife con hueso; la forma de cortarlo cambia según la región. Se distingue del bife de chorizo sin hueso y del T-bone que incluye lomo.",
-  "Sweetbreads; a generic retailer listing does not establish the gland. Thymus-only identity requires product evidence.": "Mollejas: una publicación genérica no identifica la glándula. Para afirmar que son exclusivamente de timo, hace falta evidencia del producto.",
-  "Beef kidney, tracked separately from muscle cuts. Only raw per-kilogram butcher listings qualify.": "Riñón vacuno, registrado aparte de los cortes musculares. Solo se admiten publicaciones de carnicería de producto crudo por kilo.",
-  "Whole raw beef tongue. Prepared tongue, escabeche, and fixed-weight packs are excluded from this price series.": "Lengua vacuna entera y cruda. Esta serie excluye lengua preparada, al escabeche y paquetes de peso fijo.",
-  "Shoulder & neck. Roasts, ground chuck, flat iron.": "Hombro y cuello. Cortes para horno, carne picada de chuck y flat iron.",
-  "Ribs 6–12. Prime rib and ribeye steaks.": "Costillas 6 a 12. De acá salen el prime rib y los bifes ribeye.",
-  "T-bone, porterhouse, strip loin and tenderloin.": "T-bone, porterhouse, strip loin y tenderloin: nombres del desposte estadounidense.",
-  "Top sirloin, tri-tip, and coulotte.": "Incluye top sirloin, tri-tip y coulotte.",
-  "Rear leg muscles. Lean roasts, deli beef, milanesas.": "Músculos de la pata trasera. Cortes magros para horno, carne en fetas y milanesas.",
-  "Short ribs and skirt steak.": "Incluye short ribs y skirt steak.",
-  "Flank steak and bavette.": "Referencias a flank steak y bavette.",
-  "Breast muscle for barbecue smoking.": "Músculo del pecho, usado para ahumar al estilo barbecue.",
-  "Legs for osso buco, soups, and gelatin stocks.": "Parte baja de las patas: osobuco, sopas y caldos con gelatina."
+  "Neck meat's got the seams you want in a stew or puchero. Give it a slow simmer and those seams give the broth some body. If you're having it ground, ask the butcher to trim the toughest bits first.": "Al cogote poca gente le da bola. Es del cuello y tiene mucho tejido conectivo, justo lo que le da cuerpo al puchero cuando lo dejás a fuego manso. También da una picada bien sabrosa.",
+  "Look for the marbling where the shoulder meets the ribs. That end of the chuck makes a good roast. If you're after a chuck-eye steak, ask for it by name. The rest of the chuck has a different job.": "Buscá la aguja donde el hombro se arrima a las costillas. Esa grasa entreverada es la que te salva la pieza en una cocción larga. De esa zona también sale el chuck eye que venden del otro lado.",
+  "There's a good flat iron in the top blade of the shoulder. Ask the butcher to take out the seam down the middle. Leave it in and you'll spend half dinner working around it.": "La paleta se las trae. Cerca de la escápula hay un músculo que los gringos aprovechan para el flat iron. Si te lo ofrecen entero, pedí que te saquen el nervio del medio para hacerlo vuelta y vuelta.",
+  "The brisket flat carves neatly and the point carries more fat. Before the rub goes on, look at which way the grain runs on each. It's easier to find now than under a bark. The flat is a good choice for corned beef, too.": "En el pecho vas a ver una parte más plana, el flat, y una punta más grasa, el point. Los gringos le tienen bien tomada la mano para ahumarlo o hacer corned beef. Antes de cortar, mirá la fibra de cada parte, que cambia de dirección.",
+  "Have the fore shank cut crosswise, bone and all. That's your osso buco. When the meat's ready, put a spoon on the table for the marrow. Bread's a good idea, too.": "Pedí que te corten el brazuelo en ruedas con hueso y ahí tenés el osobuco delantero. El caracú bien cocido guardalo para untar en pan. Esa parte te la digo bajito porque siempre aparece alguien que se lo quiere llevar.",
+  "See that crescent wrapped around the eye? That's the ribeye cap, and it's the bite I save for last. When you're buying bife ancho, look for fine marbling and a good stretch of cap along the edge.": "Cuando te muestren el bife ancho, mirá la tapa que abraza el ojo. Es el músculo espinal y se dora de novela. Pedí un bife con linda grasa entreverada y guardate ese borde para el último bocado.",
+  "Ask for a strip sawn across the ribs, with little rounds of bone showing. Get the thickness even. On the grill, start bone side down over steady coals. Thin ends have a way of beating the rest to dinner.": "La tira cruza las costillas y se lleva un pedacito de cada hueso. Pedila de grosor parejo y arrancá del lado del hueso con brasas mansas. Si te cebás con el fuego, arrebata por fuera antes de que la carne afloje.",
+  "Matambre is the thin sheet over the ribs and flank. Flank flap is a separate cut. Ask how the membrane was trimmed and look for even thickness. A skinny end can dry out before the middle is ready.": "El matambre es esa lámina finita que cubre costillas y flanco. El flank flap es otro corte. Antes de llevártelo, preguntá cómo viene la membrana y mirá si tiene grosor parejo. La punta finita se te puede secar mientras el resto todavía se está haciendo.",
+  "Bife de chorizo is the strip loin, firm to the bite with a ribbon of fat down one side. Hold the steak on that edge with your tongs for a moment and give the fat a chance to brown.": "Al bife de chorizo lo vas a encontrar como strip loin. Tiene mordida firme y una franja de grasa al costado. Mi fija es sostenerlo con la pinza sobre ese canto un ratito para dorarlo bien.",
+  "Vacío takes in a broad stretch of the belly wall. Argentina’s SENASA lists vacío and bife de vacío separately, and U.S. flank overlaps only part of that territory. Ask to see the piece before you order.": "El vacío abarca una porción amplia de la pared abdominal. El SENASA distingue vacío de bife de vacío, y el flank gringo te sirve como referencia parcial. Pedí que te muestren la pieza. Ya en la tabla, fijate para dónde corre la fibra y cortá a contrapelo.",
+  "That's the rump cap the Brazilians call picanha. Keep its blanket of fat and set up a cooler side of the grill. When the drippings kick up a flame, you'll have somewhere to move the meat.": "Si en Brasil pedís picanha, estás hablando de la tapa del cuadril. Esa capa gruesa de grasa la vas a querer conservar para la brasa. Si chorrea y levanta llama, corré la pieza a un costado hasta que se calme.",
+  "This lean cut from the upper rump has a good beefy bite. It'll do you for a roast or weeknight steaks. Have the steaks cut the same thickness so they come off the grill together.": "El cuadril sale de la parte alta del cuarto trasero. Es magro, sabroso y rendidor tanto al horno como a la parrilla. Si vas a hacer bifes, pedilos parejos. Un canto finito siempre se te adelanta.",
+  "That triangle off the bottom sirloin is tri-tip, a Santa Maria barbecue favorite. The grain makes a turn partway across. Find that turn, split the roast there, and carve each piece across its own grain.": "La colita es el triángulo de abajo del cuadril. Los gringos le dicen tri-tip y en Santa María la hacen a la parrilla. Antes de servir, mirá cómo vira la fibra. Si dividís la pieza ahí, podés cortar las dos mitades a contrapelo.",
+  "Lean muscle from the front of the thigh. Have it sliced thin for milanesas or cut into strips for the pan. Brown the strips in batches. Crowd the skillet and you'll steam them.": "La bola de lomo es de adelante del muslo, bien magra. Va joya para bifecitos, milanesas y salteados. Si la cortás en tiritas, saltealas de a tandas para que la sartén mantenga el calor y la carne dore.",
+  "Top round comes from inside the thigh and makes a good milanesa. Ask for thin, even slices. If you're pounding them out at home, work on the thick spots first. The edges can usually fend for themselves.": "La nalga sale de la cara interna del muslo. Para la mila cada casa tiene su maña, pero en la carnicería pedí fetas parejas. Si les das unos golpecitos, emparejá las partes gruesas y cuidá los bordes finitos.",
+  "This lean cut from the outside of the hind leg makes a good pot roast. If you've got sandwiches in mind, chill the cooked roast in the fridge before carving. A cold roast holds together when you shave it thin.": "La cuadrada es de afuera del muslo trasero. Magra como es, se banca una olla tapada con líquido. Si la hacés para sánguches de roast beef, enfriá la pieza antes de cortar y sacás fetas más finitas.",
+  "Hind shank gives locro and winter stews that sticky, rich broth. Keep the pot barely bubbling and give it time. When the meat is tender, taste the broth before you reach for anything to thicken it.": "El garrón es de abajo de la pata trasera. Tiene gelatina de sobra para un locro o un guiso de invierno. Dejá que la olla apenas murmure y vas a ver cómo el caldo toma cuerpo.",
+  "Tenderloin comes by its name honestly, and there's hardly any fat to spare. Ask for center-cut medallions if you want even rounds. For a whole roast, have the butcher tuck the narrow tail under and tie it so the end cooks more evenly.": "Del lomo, el músculo más tierno, sale el filet mignon. Tiene poca grasa y si te colgás se seca enseguida. Pedí medallones de grosor parejo y tené el termómetro a mano.",
+  "That's the diaphragm. Big beef flavor, thin piece of meat. Pat it dry, give it hot coals, and have the board ready. Slice it across the grain before anybody starts picking at it.": "La entraña es del diafragma y tiene un gusto a carne bárbaro. Secala bien antes de tirarla a brasas fuertes. Cuando la saques, cortala a contrapelo y picá un pedacito ahí nomás, entre nosotros.",
+  "A clean, lean cylinder from the round. For vitel toné, chill the cooked roast in the fridge before carving. Shave it thin enough that the tuna sauce gets a say in every bite.": "Al peceto lo reconocés por el cilindro parejito y magro. Para el vitel toné, una vez cocido, enfrialo bien en la heladera antes de cortarlo. Las fetas finitas se dejan bañar enteras en la salsa.",
+  "Ask to see the bone before the steak goes on the scale. Bife de costilla varies by region. A T-bone has tenderloin on one side of the bone, and a boneless strip goes by bife de chorizo here.": "Pedí bife de costilla con hueso y que te muestren el corte. Según la zona cambia la forma de sacarlo. Si pedís T-bone, fijate si lleva lomo, y si querés bife de chorizo deshuesado, nombralo así.",
+  "At the counter, ask which gland you're getting. A tag that says sweetbreads leaves that open. For a thymus-only price we need the seller to identify it. At the grill, turn the pieces for an even crust.": "En la carnicería preguntá de qué glándula son las mollejas. Si la ficha dice solamente «molleja», hace falta que el comercio confirme el timo para anotarlas como tal. A la parrilla, dales tiempo de dorarse parejo por fuera.",
+  "Kidney is an organ cut. Split it and trim out the white center before you cook it. The price here is for raw kidney at the butcher, sold by the kilo.": "El riñón juega de achura. Para el precio, mirá las fichas de carnicería que lo venden crudo por kilo. Si lo vas a hacer a la parrilla, abrilo y sacale el centro blanco antes de cocinarlo.",
+  "Ask for a whole raw beef tongue. After cooking, peel it while it's warm. The skin comes away easier then. The price here follows the whole raw tongue sold by weight. Prepared tongue, escabeche, and fixed-weight packs are separate products.": "Pedí lengua vacuna entera y cruda. Para este precio cuentan las piezas crudas por kilo. La preparada, el escabeche y los paquetes de peso fijo van aparte. Después de hervirla, pelala mientras sigue tibia y sale mucho más fácil.",
+  "Shoulder and neck. Tell the butcher what you've got in mind. Chuck for a pot roast, chuck to grind, and a trimmed flat iron for the grill all come out of this neighborhood.": "El chuck abarca hombro y cuello. De ahí salen piezas para horno, picada de chuck y el flat iron. Pedí que te muestren el corte si tenés una cocción en mente.",
+  "Count from the sixth rib through the twelfth. That's where you get a prime rib for the whole table or ribeyes to grill one at a time. Either way, ask how much of the cap is still on.": "Contá de la sexta costilla a la duodécima y ahí tenés la región rib. De acá sale tanto el prime rib para hacer entero como el ribeye para hacer de a un bife.",
+  "The strip loin and tenderloin run along here. On a T-bone or porterhouse, check the little piece across the bone from the strip. That's the tenderloin, and its size matters when you're splitting a steak.": "En el short loin entran T-bone, porterhouse, strip loin y tenderloin. Si te muestran el hueso en T, mirá cuánto lomo quedó de un lado. Eso cambia lo que llevás a casa.",
+  "Top sirloin, tri-tip, and coulotte all come out of this stretch. If you see 'sirloin' on the tag, ask which piece it is. A tri-tip roast and a top sirloin steak have different plans for your fire.": "En el sirloin buscá top sirloin, tri-tip y coulotte. Ahí tenés tres nombres útiles para que te muestren el corte entero antes de decidir cómo llevarlo.",
+  "These are the lean muscles of the rear leg. They'll do for an oven roast, deli slices, or milanesas. Decide whether you're carving or breading before you ask for a thickness.": "Round quiere decir que estás en la pata trasera. De esos músculos magros salen piezas para horno, carne para fetear y buenas milanesas. Pedí el grosor según lo que vayas a cocinar.",
+  "Short ribs and skirt come off this part of the belly. For the ribs, ask whether the saw goes across the bones or the knife goes between them. That decision changes what lands on your grill.": "En el plate encontrás short ribs y skirt steak. Antes de pedir costillas como las de acá, averiguá si te las van a serruchar a través del hueso o a separar de a una.",
+  "Flank steak comes from along the belly wall. You may hear 'bavette' at the counter, so ask to see the piece. Once it's cooked, a slice across the long fibers makes for an easier bite.": "En esta zona vas a oír flank steak y bavette. Si tenés un vacío en la cabeza, pedí que te muestren la pieza antes de encargarla y mirá dónde están la fibra y la grasa.",
+  "The breast muscle is the one the smokehouse wants. Buying a whole brisket? Pick it up and check the thin end of the flat. A flat that stays fairly thick is easier to cook evenly.": "Brisket es el pecho, el que va al ahumador en el barbecue de allá. Si estás pensando en cortarlo en fetas, mirá la dirección de la fibra antes de meterlo al fuego.",
+  "The bottom of the front or rear leg. Ask for crosscut rounds if you're making osso buco. For soup, simmer the pieces gently. There's plenty of connective tissue here to give the broth a little heft.": "Shank es la parte baja de las patas, de adelante o de atrás. Pedí ruedas para osobuco o dejá que la olla te saque de ahí un caldo con cuerpo. Ese caldito vale la espera."
 };
 
 Object.assign(SPANISH, {
@@ -385,7 +449,7 @@ Object.assign(SPANISH, {
 Object.assign(SPANISH, {
   'Resume last cut: {0}': 'Retomá el último corte: {0}',
   'Butcher note': 'Nota para la carnicería',
-  'Names and preparation context to discuss with your butcher. Confirm bone, trim and portioning.': 'Nombres y contexto de preparación para conversar en la carnicería. Confirmá hueso, recorte y porciones.',
+  'Take this to the counter. Ask to see the piece, then tell the butcher whether to leave the bone in, what to trim, and how thick to cut it.': 'Llevate esta nota a la carnicería. Pedí que te muestren la pieza y arreglá ahí si la querés con hueso, cómo va el recorte y de qué tamaño las porciones.',
   'Copy note': 'Copiá la nota',
   'Copy cut link': 'Copiá el enlace del corte',
   'Cut link': 'Enlace del corte',
@@ -395,7 +459,7 @@ Object.assign(SPANISH, {
   'That cut link is unknown. Search or browse the directory.': 'Ese enlace no corresponde a un corte. Buscá por nombre o recorré el directorio.',
   'Read Value Shares →': 'Leé las proporciones de valor →',
   'Sources and methods': 'Fuentes y métodos',
-  'IPCVA AMBA survey prices, BLS U.S. monthly averages, INDEC GBA averages, USDA advertised features and sampled Carrefour references differ in product, method, interval and geography. IPCVA is primary for the Argentine cuts it covers. Read the observation dates and qualifications in the price table. Snapshot assembly is not source retrieval. Latest returned valuation FX: {0}; IPCVA uses its own matching monthly quote mean. Inferred legacy FX is not original receipt proof. Source attempts: {1}. Illustrations, trait scores and value shares are explanatory references. Prices do not establish current availability or interchangeable products.': 'Los precios relevados por el IPCVA en el AMBA, los promedios mensuales del BLS de EE. UU., los del INDEC para el GBA, las ofertas anunciadas del USDA y la muestra de referencias de Carrefour difieren en producto, método, período y región. El IPCVA es la fuente principal para los cortes argentinos que cubre. Leé las fechas y aclaraciones de cada observación en la tabla. Armar el conjunto de datos no equivale a consultar las fuentes. Último tipo de cambio de valuación devuelto: {0}; el IPCVA usa su propio promedio mensual de cotizaciones del mismo mes. Un tipo de cambio histórico inferido no prueba el registro original. Intentos de consulta: {1}. Las ilustraciones, los puntajes y las proporciones de valor son referencias explicativas. Los precios no confirman disponibilidad actual ni productos intercambiables.'
+  'IPCVA AMBA survey prices, BLS U.S. monthly averages, INDEC GBA averages, USDA advertised features and dated retailer listings differ in product, method, interval and geography. IPCVA is primary for the Argentine cuts it covers. Read the observation dates and qualifications in the price table. Snapshot assembly is not source retrieval. Latest returned valuation FX: {0}; IPCVA uses its own matching monthly quote mean. Inferred legacy FX is not original receipt proof. Source attempts: {1}. Illustrations, trait scores and value shares are explanatory references. Prices do not establish current availability or interchangeable products.': 'Los precios relevados por el IPCVA en el AMBA, los promedios mensuales del BLS de EE. UU., los del INDEC para el GBA, las ofertas anunciadas del USDA y los precios fechados de comercios minoristas difieren en producto, método, período y región. El IPCVA es la fuente principal para los cortes argentinos que cubre. Leé las fechas y aclaraciones de cada observación en la tabla. Armar el conjunto de datos no equivale a consultar las fuentes. Último tipo de cambio de valuación devuelto: {0}; el IPCVA usa su propio promedio mensual de cotizaciones del mismo mes. Un tipo de cambio histórico inferido no prueba el registro original. Intentos de consulta: {1}. Las ilustraciones, los puntajes y las proporciones de valor son referencias explicativas. Los precios no confirman disponibilidad actual ni productos intercambiables.'
 });
 
 let language = 'en';
@@ -422,10 +486,24 @@ function formatNumber(value, options = {}) {
 function currencyTick(value) {
   return `${language === 'es-AR' ? 'US$' : '$'}${formatNumber(value)}`;
 }
+function atlasGuideUrl(species) {
+  const path = species === 'beef' ? 'index.html' : species === 'compare' ? 'compare.html' : 'animals.html';
+  const url = new URL(path, location.href);
+  if (path === 'animals.html') url.searchParams.set('animal', species);
+  url.searchParams.set('lang', language);
+  return url;
+}
+function syncAtlasGuideLinks(current, section) {
+  for (const link of document.querySelectorAll('[data-species]')) {
+    const active = link.dataset.species === current;
+    link.href = active ? section : atlasGuideUrl(link.dataset.species).href;
+    if (active) link.setAttribute('aria-current', 'page');
+  }
+}
 const originalCopy = new WeakMap();
 function translateStaticPage() {
   document.documentElement.lang = language;
-  document.title = t('The Cow, Two Ways — Same Animal. Different Perspective.');
+  document.title = 'La Vaca · Beef Chart';
   document.querySelectorAll('[data-i18n]').forEach(el => {
     if (!originalCopy.has(el)) originalCopy.set(el, el.innerHTML);
     const original = originalCopy.get(el);
@@ -440,4 +518,5 @@ function translateStaticPage() {
   document.querySelectorAll('[data-language]').forEach(button => {
     button.setAttribute('aria-pressed', String(button.dataset.language === language));
   });
+  syncAtlasGuideLinks('beef', '#hero');
 }
