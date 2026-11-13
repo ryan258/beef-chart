@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5efdf">
+  <title>Price tools · Beef Chart</title>
+  <link rel="icon" href="assets/beef-chart-favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/bauhaus.css">
+  <link rel="stylesheet" href="assets/animals.css">
+  <link rel="stylesheet" href="assets/compare.css">
+  <link rel="stylesheet" href="assets/atlas-brand.css">
+  <script src="assets/i18n.js" defer></script>
+  <script src="data/atlas-compare.js" defer></script>
+  <script src="assets/compare-discovery.js" defer></script>
+  <script src="assets/compare-basket.js" defer></script>
+  <script src="assets/compare.js" defer></script>
+</head>
+<body class="compare-page">
+  <a class="skip-link" href="#compare-heading" data-copy="skip">Skip to price tools</a>
+  <header class="site-header">
+    <div class="nav-wrap atlas-nav">
+      <a class="brand" href="index.html" data-species="beef">
+        <picture>
+          <source media="(max-width: 480px)" srcset="assets/beef-chart-mark.svg">
+          <img class="brand-logo" src="assets/beef-chart-horizontal.svg" alt="" width="342" height="64">
+        </picture>
+        <span class="brand-name" lang="en">Beef Chart</span>
+        <span class="brand-descriptor" data-copy="brandDescriptor">Meat Cut Atlas</span>
+      </a>
+      <nav class="species-links" aria-label="Animal guides" id="compare-guides">
+        <a href="index.html" data-species="beef"><img class="species-glyph" src="assets/beef-chart-beef.svg" alt="" width="24" height="24"><span lang="es-AR">La Vaca</span></a>
+        <a href="animals.html?animal=pork" data-species="pork"><img class="species-glyph" src="assets/beef-chart-pork.svg" alt="" width="24" height="24"><span lang="es-AR">El Cerdo</span></a>
+        <a href="animals.html?animal=duck" data-species="duck"><img class="species-glyph" src="assets/beef-chart-duck.svg" alt="" width="24" height="24"><span lang="es-AR">El Pato</span></a>
+        <a href="animals.html?animal=chicken" data-species="chicken"><img class="species-glyph" src="assets/beef-chart-chicken.svg" alt="" width="24" height="24"><span lang="es-AR">El Pollo</span></a>
+        <a href="animals.html?animal=lamb" data-species="lamb"><img class="species-glyph" src="assets/beef-chart-lamb.svg" alt="" width="24" height="24"><span lang="es-AR">El Cordero</span></a>
+      </nav>
+      <div class="atlas-actions">
+        <a class="atlas-tools-link" href="#compare-heading" data-species="compare" aria-current="page"><img class="species-glyph" src="assets/beef-chart-compare.svg" alt="" width="24" height="24"><span data-copy="tools">Price tools</span></a>
+        <div class="language-toggle" role="group" aria-label="Language" id="compare-language">
+          <button type="button" data-compare-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+          <button type="button" data-compare-language="es-AR" lang="es-AR" aria-label="Español argentino" aria-pressed="false">ES</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap compare-main">
+    <div class="compare-hero">
+      <p class="eyebrow" data-copy="markets">Argentina ↔ United States</p>
+      <h1 id="compare-heading" tabindex="-1" data-copy="heading">Compare prices</h1>
+    </div>
+    <noscript><p class="reference-note">Enable JavaScript to use the price tools. · Activá JavaScript para usar las herramientas de precios.</p></noscript>
+    <p id="compare-unavailable" class="reference-note" data-copy="unavailable" role="alert" hidden>The price data could not load. Reload the page to try again.</p>
+    <nav class="compare-tabs" aria-label="Price tools" id="compare-tabs">
+      <a href="#ladder" data-view="ladder" data-copy="ladder">Local price ladder</a>
+      <a href="#basket" data-view="basket" data-copy="basket">Build an asado</a>
+      <a href="#shortlist" data-view="shortlist" data-copy="shortlist">Cook on a budget</a>
+      <a href="#history" data-view="history" data-copy="history">Price history</a>
+    </nav>
+    <section class="compare-panel" id="ladder" data-view-panel="ladder" aria-labelledby="ladder-heading">
+      <h2 id="ladder-heading" data-copy="ladder">Local price ladder</h2>
+      <p class="reference-note" data-copy="ladderIntro">Pick one cut as your yardstick. It’s 1× in each market, so you can see what costs more or less at either counter.</p>
+      <div data-view-content></div>
+    </section>
+    <section class="compare-panel" id="basket" data-view-panel="basket" aria-labelledby="basket-heading" hidden>
+      <h2 id="basket-heading" data-copy="basket">Build an asado</h2>
+      <p class="reference-note" data-copy="basketIntro">Decide how much of each cut you’re taking home. Use the same weights on both sides and see what each bill comes to.</p>
+      <div data-view-content></div>
+    </section>
+    <section class="compare-panel" id="shortlist" data-view-panel="shortlist" aria-labelledby="shortlist-heading" hidden>
+      <h2 id="shortlist-heading" data-copy="shortlist">Cook on a budget</h2>
+      <p class="reference-note" data-copy="shortlistIntro">Tell me where you’re shopping, how you’re cooking, and what you’ll pay per pound or kilo. That’ll narrow it down.</p>
+      <div data-view-content></div>
+    </section>
+    <section class="compare-panel" id="history" data-view-panel="history" aria-labelledby="history-heading" hidden>
+      <h2 id="history-heading" data-copy="history">Price history</h2>
+      <p class="reference-note" data-copy="historyIntro">Want to see whether a price moved? Each line follows the same cut, seller, and product form over time.</p>
+      <div data-view-content></div>
+    </section>
+  </main>
+</body>
+</html>
