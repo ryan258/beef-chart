@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5efdf">
+  <title>El Cerdo · Beef Chart</title>
+  <link rel="icon" href="assets/beef-chart-favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/bauhaus.css">
+  <link rel="stylesheet" href="assets/animals.css">
+  <link rel="stylesheet" href="assets/atlas-brand.css">
+  <script src="assets/i18n.js" defer></script>
+  <script src="assets/animal-maps.js" defer></script>
+  <script src="assets/pork-data.js" defer></script>
+  <script src="assets/duck-data.js" defer></script>
+  <script src="assets/chicken-data.js" defer></script>
+  <script src="assets/lamb-data.js" defer></script>
+  <script src="assets/animals.js" defer></script>
+</head>
+<body class="animal-page">
+  <a class="skip-link" href="#animal-title" data-copy="skip">Skip to the cut guide</a>
+  <header class="site-header">
+    <div class="nav-wrap atlas-nav">
+      <a class="brand" href="index.html" data-species="beef">
+        <picture>
+          <source media="(max-width: 480px)" srcset="assets/beef-chart-mark.svg">
+          <img class="brand-logo" src="assets/beef-chart-horizontal.svg" alt="" width="342" height="64">
+        </picture>
+        <span class="brand-name" lang="en">Beef Chart</span>
+        <span class="brand-descriptor" data-copy="brandDescriptor">Meat Cut Atlas</span>
+      </a>
+      <nav class="species-links" aria-label="Animal guides">
+        <a href="index.html" data-species="beef"><img class="species-glyph" src="assets/beef-chart-beef.svg" alt="" width="24" height="24"><span lang="es-AR">La Vaca</span></a>
+        <a href="animals.html?animal=pork" data-species="pork"><img class="species-glyph" src="assets/beef-chart-pork.svg" alt="" width="24" height="24"><span lang="es-AR">El Cerdo</span></a>
+        <a href="animals.html?animal=duck" data-species="duck"><img class="species-glyph" src="assets/beef-chart-duck.svg" alt="" width="24" height="24"><span lang="es-AR">El Pato</span></a>
+        <a href="animals.html?animal=chicken" data-species="chicken"><img class="species-glyph" src="assets/beef-chart-chicken.svg" alt="" width="24" height="24"><span lang="es-AR">El Pollo</span></a>
+        <a href="animals.html?animal=lamb" data-species="lamb"><img class="species-glyph" src="assets/beef-chart-lamb.svg" alt="" width="24" height="24"><span lang="es-AR">El Cordero</span></a>
+      </nav>
+      <div class="atlas-actions">
+        <a class="atlas-tools-link" href="compare.html" data-species="compare"><img class="species-glyph" src="assets/beef-chart-compare.svg" alt="" width="24" height="24"><span data-copy="tools">Price tools</span></a>
+        <div class="language-toggle" role="group" aria-label="Language" id="animal-language">
+          <button type="button" data-animal-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+          <button type="button" data-animal-language="es-AR" lang="es-AR" aria-label="Español argentino" aria-pressed="false">ES</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap animal-atlas">
+    <noscript><p class="reference-note">Enable JavaScript to explore the cut map and prices. · Activá JavaScript para ver el mapa de cortes y los precios.</p></noscript>
+    <div class="animal-hero">
+      <div>
+        <p class="eyebrow" data-copy="markets">Argentina ↔ United States</p>
+        <h1 id="animal-title" tabindex="-1" lang="es-AR">El Cerdo</h1>
+        <p id="animal-intro" class="animal-intro"></p>
+      </div>
+      <div class="animal-jumps">
+        <a class="animal-jump" href="#animal-directory" data-copy="findCut">Find a cut</a>
+        <a class="animal-jump" href="#animal-prices" data-copy="jump">Compare prices ↓</a>
+      </div>
+    </div>
+
+    <div class="animal-workspace">
+      <section class="animal-map-card" aria-labelledby="animal-map-heading">
+        <div class="animal-map-heading">
+          <h2 id="animal-map-heading" data-copy="map">Cut map</h2>
+          <p class="reference-note" data-copy="mapHelp">Pick a cut on the map, or look it up by the name you’d use at either counter.</p>
+        </div>
+        <div id="animal-map" class="animal-map-stage"></div>
+        <div class="animal-directory" id="animal-directory">
+          <label for="animal-cut-search" data-copy="findCut">Find a cut</label>
+          <input id="animal-cut-search" type="search" autocomplete="off" aria-controls="animal-cut-list" aria-describedby="animal-cut-search-status">
+          <p id="animal-cut-search-status" class="reference-note" role="status"></p>
+          <div id="animal-cut-list" class="animal-cut-list"></div>
+        </div>
+      </section>
+
+      <section id="animal-cut" class="animal-cut-card" aria-labelledby="animal-cut-name">
+        <p id="animal-selection-status" class="sr-only" role="status"></p>
+        <header class="animal-cut-heading">
+          <p id="animal-cut-method" class="eyebrow"></p>
+          <h2 id="animal-cut-name" tabindex="-1"></h2>
+          <p id="animal-cut-other-name" class="animal-cut-other-name"></p>
+        </header>
+        <p id="animal-cut-description" class="animal-cut-description"></p>
+        <dl id="animal-cut-reference" class="animal-cut-reference"></dl>
+        <div id="animal-cut-prices" class="animal-cut-prices"></div>
+        <div id="animal-cut-sources" class="animal-cut-sources"></div>
+      </section>
+    </div>
+
+    <section id="animal-prices" class="animal-comparison" aria-labelledby="animal-prices-heading">
+      <header>
+        <h2 id="animal-prices-heading" class="section-title" data-copy="compare">Compare retail prices</h2>
+        <p class="animal-price-coverage" id="animal-price-coverage"></p>
+        <p class="reference-note" data-copy="scale">Bars use the same US dollars per pound scale. Argentine prices also show pesos per kilo.</p>
+      </header>
+      <div class="animal-table-wrap">
+        <table class="animal-table">
+          <caption class="sr-only" data-copy="compare">Compare retail prices</caption>
+          <thead><tr><th scope="col" data-copy="cut">Cut</th><th scope="col" data-copy="ar">Argentina</th><th scope="col" data-copy="us">United States</th></tr></thead>
+          <tbody id="animal-price-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
