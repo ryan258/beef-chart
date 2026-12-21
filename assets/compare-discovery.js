@@ -63,7 +63,7 @@
     const {data, text, animalName, cutName, priceLabel, quoteEvidence, el} = api;
     const animals = [...new Set(data.cuts.map(cut => cut.animal))];
     const references = new Map();
-    let animal = animals.includes('pork') ? 'pork' : animals[0];
+    let animal = animals.includes('beef') ? 'beef' : animals[0];
     let sortMarket = '';
     const controls = el('div', 'compare-controls');
     const animalField = field(el, 'select');
@@ -90,7 +90,7 @@
 
     function render() {
       const cuts = data.cuts.filter(cut => cut.animal === animal);
-      const preferred = references.get(animal) ?? (animal === 'pork' ? 'pork:carre' : null);
+      const preferred = references.get(animal) ?? {beef: 'beef:bife-ancho', pork: 'pork:carre'}[animal] ?? null;
       const reference = cuts.find(cut => cut.id === preferred) ??
         cuts.find(cut => localQuote(cut, 'ar') && localQuote(cut, 'us')) ?? cuts[0];
       animalField.caption.textContent = text('Animal', 'Animal');
