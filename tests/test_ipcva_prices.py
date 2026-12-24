@@ -10,8 +10,8 @@ from unittest.mock import patch
 import ipcva_prices as ipcva
 import official_prices as official
 import bcra_fx as bcra
-from price_contract import (enable_ar_sources, merge_records, qualify_snapshot,
-                            select_ar_sources, validate_snapshot)
+from price_contract import (merge_records, qualify_snapshot,
+                            validate_snapshot)
 
 ROOT = Path(__file__).resolve().parents[1]
 ATTEMPT = '2026-10-15T18:00:00Z'

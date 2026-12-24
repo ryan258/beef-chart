@@ -10,11 +10,11 @@
       Carrefour records use the latest returned BCRA observation, which can lag. Each AR record stores fx_ars_per_usd,
       fx_date, and fx_basis so the page can display provenance without mixing bases.
 """
-import argparse, os, math, json, re, statistics, subprocess, sys, tempfile, time, unicodedata, urllib.parse, urllib.request, hashlib
+import argparse, os, json, re, statistics, subprocess, sys, tempfile, time, unicodedata, urllib.parse, urllib.request, hashlib
 from http.client import HTTPException
 from urllib.error import HTTPError
 from html.parser import HTMLParser
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 from price_contract import positive, valid_period, qualify_snapshot, validate_snapshot, merge_records, write_snapshot, timestamp, enable_ar_sources, source_records, select_ar_sources
 from official_prices import fetch_official, merge_official

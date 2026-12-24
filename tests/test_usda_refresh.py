@@ -1,5 +1,4 @@
 """Real USDA PDF acceptance and transport isolation, without live providers."""
-import copy
 import importlib.util
 import json
 from pathlib import Path
