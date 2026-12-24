@@ -42,7 +42,7 @@ These rules apply to completed rows. Unfinished rows are skipped, as described b
 - **currency:** `"ARS"` for Argentine pesos or `"USD"` for U.S. dollars. Currency symbols and mixed amount-and-unit strings are rejected.
 - **unit:** `"kg"` or `"lb"`. Only `"ARS"` with `"kg"` and `"USD"` with `"lb"` are supported. Any other combination is rejected explicitly; no conversion is guessed.
 
-Save the file and reload the page. The local server reads manual prices fresh on every request and disables caching for that route. A server that was already running before this feature needs one restart; after that, a page reload is enough.
+Save the file and reload the page. The local server reads manual prices fresh on every request and disables caching for that route. A server that was already running before this feature needs one restart; after that, a page reload is enough. Manual quotes apply to the La Vaca beef guide (`index.html`); the cross-species tools in `compare.html` read the compiled `data/atlas-compare.js` snapshot.
 
 ## Fill the ten cuts gradually
 

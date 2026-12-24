@@ -2,7 +2,7 @@
 
 **English** · [Español (Argentina)](README.es.md)
 
-An interactive atlas that sets Argentine and U.S. beef cuts side by side, with a stored, dated snapshot of retail prices and room for your own local quotes. It helps you explore and compare in context. It does not stream live prices, and it does not tell you what a supplier is offering today.
+An interactive **Meat Cut Atlas** (*Atlas de cortes*) anchored by La Vaca (Argentine and U.S. beef cuts side by side), expanded with four additional species guides (*El Cerdo*, *El Pato*, *El Pollo*, *El Cordero*) and cross-species price comparison tools across 82 cuts. It pairs stored, dated snapshots of retail prices with room for your own local beef quotes. It helps you explore and compare in context. It does not stream live prices, and it does not tell you what a supplier is offering today.
 
 Argentine asado culture and the American steakhouse divide the same animal differently. Names, trim, bone, and preparation vary on both sides, so the maps and illustrations here are guides to *understanding* a cut, not purchasing specifications. The page uses an editorial field-guide layout with vintage halftone art, cut-paper SVG maps, and D3 charts.
 
@@ -10,7 +10,8 @@ Argentine asado culture and the American steakhouse divide the same animal diffe
 
 ## What you can do
 
-- **Explore two maps of one cow.** Twenty Argentine cut controls and nine U.S. region controls share hover and focus highlighting, show full names, and work by keyboard. A complete directory is the alternative to the map. Hatching marks lomo, entraña, and peceto as layered references.
+- **Explore two maps of one cow — plus four more species guides.** On La Vaca (`index.html`), twenty Argentine cut controls and nine U.S. region controls share hover and focus highlighting, show full names, and work by keyboard. A complete directory is the alternative to the map. Hatching marks lomo, entraña, and peceto as layered references. Switch to `animals.html` for interactive SVG cut maps, butcher terminology, and dated prices across Pork (*El Cerdo*), Duck (*El Pato*), Chicken (*El Pollo*), and Lamb (*El Cordero*).
+- **Compare prices across all 82 cuts (`compare.html`).** Use the Relative Price Ladder (anchored to any reference cut, defaulting to beef *bife ancho*), the Build an Asado basket calculator, the Cook on a Budget shortlist, and per-series Price History charts.
 - **Open a dossier for any of 24 cuts.** Each has a halftone illustration, a cooking context, and its stored price evidence. Cards cover six popular cuts and four specialty cuts (*bife de costilla*, *mollejas*, *riñón*, *lengua*).
 - **Return to a cut and take a note with you.** Every dossier has **Copy cut link** and a copyable **Butcher note** with both reference names, the existing relationship caution and preparation context. Valid selected manual quotes keep their native amount, unit and date. **Resume last cut** offers the last opened cut and its language when browser storage is available; it never opens an old cut automatically.
 - **Read it in English or in castellano porteño.** The header toggle translates the whole page: dossiers, charts, tables, search feedback, and price qualifications. The Spanish uses Rioplatense voseo and a little lunfardo, and U.S. names stay visible as cross-references. Search understands both vocabularies, with or without accents, plus aliases such as *ojo de bife* and *tira de asado*.
@@ -159,6 +160,9 @@ Run only what your change touches. None of these contact live providers.
 ```bash
 # Cut links, optional resume storage, butcher notes, snapshot summary and UI integration
 node --test tests/test_reference_tools.cjs tests/test_snapshot_summary.cjs tests/test_v1_finish.cjs
+
+# Multi-species datasets, atlas-compare parity, and compare ladder/shortlist/basket tools
+node --test tests/test_atlas_expansion.cjs
 ```
 
 ```bash

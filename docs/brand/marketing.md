@@ -35,7 +35,7 @@ The umbrella name is **Beef Chart**. Pair it with **Meat Cut Atlas** or **Atlas 
 | Partners and earned media | Offer one relevant reference, one image, and one specific reader use case to an existing contact. | Up to three selected contacts in the first month if capacity allows. | A useful referral, independently written mention, or specific correction. |
 | Printable counter reference | Pilot a single cut card with a butcher or cooking teacher when there is interest. Put a written destination beside any verified QR code. | Print a proof for one actual use before reprinting. | A reader can find the cut and repeat the counter question from the card. |
 
-Start with organic channels Ryan already uses. The [English post bank](../social/tweets-en.md), [Argentine Spanish post bank](../social/tweets-es-ar.md), and [existing posting calendar](../../outputs/01a1cbf8-7c33-7323-aa82-81840a06f880/Beef%20Chart%20Posting%20Calendar.xlsx) provide drafts to draw from when capacity permits.
+Start with organic channels Ryan already uses. The [English post bank](../social/tweets-en.md), [Argentine Spanish post bank](../social/tweets-es-ar.md), and [existing posting calendar](../social/Beef%20Chart%20Posting%20Calendar.xlsx) provide drafts to draw from when capacity permits.
 
 ## First four weeks
 

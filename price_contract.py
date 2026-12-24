@@ -3,6 +3,9 @@ import copy
 import json
 import math
 import re
+import shutil
+import subprocess
+import sys
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
@@ -439,6 +442,20 @@ def write_bundled_prices(path, data):
     write_snapshot_text(path, script)
 
 
+def rebuild_atlas_compare(root):
+    """Rebuild data/atlas-compare.js and data/atlas-history.json when Node.js is available."""
+    script = root / 'build-atlas-data.cjs'
+    node = shutil.which('node')
+    if not script.is_file() or not node:
+        return False
+    result = subprocess.run([node, str(script)], cwd=str(root), capture_output=True, text=True)
+    if result.returncode != 0:
+        detail = (result.stderr or result.stdout or '').strip()
+        print(f'Warning: build-atlas-data.cjs failed ({result.returncode}): {detail}', file=sys.stderr)
+        return False
+    return True
+
+
 def write_snapshot(path, data):
     data = qualify_snapshot(data)
     data['generated_at'] = timestamp()
@@ -446,5 +463,7 @@ def write_snapshot(path, data):
     path = Path(path)
     content = json.dumps(data, indent=1, ensure_ascii=False, allow_nan=False) + '\n'
     write_snapshot_text(path, content)
-    if path.resolve() == Path(__file__).resolve().parent / 'data' / 'prices.json':
+    root = Path(__file__).resolve().parent
+    if path.resolve() == root / 'data' / 'prices.json':
         write_bundled_prices(path.with_suffix('.js'), data)
+        rebuild_atlas_compare(root)

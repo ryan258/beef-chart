@@ -44,6 +44,8 @@ Estas reglas valen para las filas completas. Las filas sin terminar se ignoran, 
 - **currency:** `"ARS"` para pesos argentinos o `"USD"` para dólares estadounidenses. Se rechazan los símbolos de moneda y las cadenas que mezclan monto y unidad.
 - **unit:** `"kg"` o `"lb"`. Solo se admiten `"ARS"` con `"kg"` y `"USD"` con `"lb"`. Cualquier otra combinación se rechaza de forma explícita; no se adivina ninguna conversión.
 
+Los precios manuales se aplican en la guía de carne vacuna La Vaca (`index.html`); las herramientas multiespecie de `compare.html` leen el paquete compilado `data/atlas-compare.js`.
+
 Guardá el archivo y recargá la página. El servidor local lee los precios manuales de nuevo en cada consulta y desactiva la caché para esa ruta. Un servidor que ya estaba corriendo antes de esta función necesita un reinicio; después de eso, alcanza con recargar la página.
 
 ## Completar los diez cortes de a poco
